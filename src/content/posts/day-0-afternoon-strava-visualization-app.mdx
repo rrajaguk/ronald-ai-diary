@@ -1,0 +1,71 @@
+---
+title: "Day 0 - Afternoon: My First Vibe-Coded App (Strava Visualization Dashboard)"
+description: "A walkthrough of my first vibe-coded project: a private Next.js + Vercel Strava running analytics dashboard with compliance grading, D3 maps, and encrypted caching."
+pubDatetime: 2026-12-03T21:15:00-08:00
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - strava
+  - nextjs
+  - dataviz
+---
+
+Before setting up this diary, I jumped straight into building my first real vibe-coded app: a **private Strava running visualization dashboard** built with **Next.js**, **Tailwind CSS**, and **Vercel**.
+
+Strava's built-in app is great for logging individual runs, but I wanted a personal training cockpit tailored to how I actually train — tracking weekly volume, Zone 2 aerobic efficiency, weather impact, marathon plan compliance, favorite routes, and runs plotted around the world, all in one fast, private workspace.
+
+> [!note] Privacy first by design
+> Because the dashboard pulls my personal Strava activity history and GPS polylines, the live site is locked behind **Google OAuth** single-user authentication — and all cached activity & weather blobs are encrypted at rest with **AES-256-GCM** on **Vercel Blob**.
+
+## What the App Actually Visualizes
+
+Instead of stopping at a single "recent activities" table, the app quickly grew into four dedicated tabs (plus an experimental fifth one in progress):
+
+1. **Dashboard (`/`):**
+   - **Weekly Mileage Chart** to track running volume and build/recovery weeks at a glance.
+   - **Zone 2 Pace Chart** to monitor aerobic efficiency over time rather than just chasing fastest splits.
+   - **Historical Weather Enrichment** (`/api/strava/weather`) paired alongside runs so heat and humidity spikes explain pace drift immediately.
+2. **Training Plan & Compliance Engine (`/plan`):**
+   - A multi-plan registry supporting back-to-back training blocks (auto-selecting the active plan by `Asia/Singapore` `UTC+8` date, starting with my **SCSM 2026** marathon block and rolling cleanly into **2027**).
+   - A pure, unit-tested TypeScript compliance engine (`src/lib/plan-engine.ts`) that matches Strava runs (`Run`, `TrailRun`, `VirtualRun`) against scheduled workout days — including `±1` day same-week swap detection and multi-run daily aggregation.
+   - Deterministic day-by-day verdicts (`on_plan`, `caution`, `off_plan`, `missed`, `rescheduled`, `rest_ok`) evaluated across distance, heart rate, and pace — enforcing an **"HR beats pace"** rule when conditions get hot.
+3. **Top 10 Routes (`/routes`):**
+   - Decodes Strava's compressed GPS polylines (`src/lib/polyline.ts`) to group, rank, and render my most-repeated running routes.
+4. **World Run Map (`/world`):**
+   - Uses **`d3-geo`**, **`topojson-client`**, and **`world-atlas`** to map runs globally in lightweight SVG without needing a paid map-tile API key.
+
+## The Architecture Under the Hood
+
+Here is how data flows from Strava into the private Next.js App Router views without burning through Strava API rate limits on every refresh:
+
+```text file="architecture-overview.txt"
+Google OAuth Session (single-user gate)
+        │
+        ▼
+Next.js 16.5 App Router (React 19, TypeScript strict, Tailwind v4)
+  ├── /          → WeeklyMileageChart + Zone2PaceChart
+  ├── /plan      → plan-engine.ts (deterministic compliance grading)
+  ├── /routes    → polyline.ts + TopRoutesView
+  └── /world     → d3-geo + topojson-client + world-atlas
+        │
+        ├── /api/strava/sync     ──► Strava API ──► AES-256-GCM Vercel Blob Cache
+        └── /api/strava/weather  ──► Weather API ─► AES-256-GCM Vercel Blob Cache
+```
+
+One pattern that paid off early was keeping the compliance grading logic in a **pure, side-effect-free module** (`plan-engine.ts`) with its own test suite (`plan-engine.test.mjs`). Vibe coding moves fast, and having deterministic unit tests around date matching and HR/pace grading stopped subtle regressions while UI components were changing every few minutes.
+
+## How My Vibe-Coding Workflow Evolved on This Project
+
+The biggest lesson from this first build wasn't just the charts — it was watching my own development workflow mature in real time:
+
+- **Phase A — Rapid Direct Deploys:** The first ~17 iterations were pure speed: prompt, test, deploy directly to production, repeat. That got the Strava OAuth flow, encrypted Vercel Blob cache, charts, D3 map, and plan engine working shockingly fast.
+- **Phase B — Parallel Branches & Preview Databases:** Once the app became something I actually relied on, pushing straight to `main` felt too risky — especially once I added a real database (**Neon Postgres + Drizzle migrations**). Moving to a **GitHub PR + Vercel Preview + per-branch Neon preview DB** workflow let me test schema migrations (like `training_notes`) safely in isolation before touching production.
+- **Phase C — Pushing the Creative Envelope (`feat/shoes`):** With isolated preview branches in place, it became effortless to spin up ambitious side experiments without risking the main dashboard — including an experimental **Shoes** tab backed by Neon Postgres that combines Strava shoe mileage with interactive 3D card tilt effects and a **WebGL 3D shoe viewer** (`@google/model-viewer`) using a **Hunyuan3D-2.1** generated GLB model of my **Adidas Adizero Boston 12**.
+
+> [!tip] Day 0 takeaway
+> Vibe coding shines brightest when you pair **fast iteration on UI/visualizations** with **small deterministic guardrails** (strict TypeScript, pure-function unit tests, and isolated PR previews). You keep all the speed without breaking the parts you already trust.
+
+## What's Next
+
+Now that both my **Strava visualization workspace** and **Ronald - AI Diary** are running on the same GitHub PR + Vercel preview rhythm, I'll keep logging the real builds, experiments, and workflow lessons as they happen.
