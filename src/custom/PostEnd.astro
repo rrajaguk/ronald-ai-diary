@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import config from "@/config";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+};
+
+const { post } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const mdHref = `${getPostUrl(post.id, post.filePath, locale).replace(/\/+$/, "")}/index.md`;
+---
+
+<div
+  class="text-muted-foreground mt-4 flex flex-wrap items-center justify-between gap-2 text-xs"
+>
+  <a
+    href={mdHref}
+    class="hover:text-accent underline decoration-dashed underline-offset-4"
+  >
+    View raw Markdown (.md)
+  </a>
+  <span class="hidden sm:inline">
+    Tip: Press <kbd class="border-border rounded border px-1 py-0.5">J</kbd> /{
+      " "
+    }
+    <kbd class="border-border rounded border px-1 py-0.5">K</kbd> to jump between
+    entries
+  </span>
+</div>

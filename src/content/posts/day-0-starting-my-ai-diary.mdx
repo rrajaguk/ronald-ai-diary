@@ -1,0 +1,48 @@
+---
+title: "Day 0: Starting Ronald - AI Diary"
+description: "Kicking off my build-in-public vibe coding diary using Astro, GitHub PR previews, and Vercel."
+pubDatetime: 2026-12-03T20:00:00-08:00
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - ai
+  - astro
+  - buildinpublic
+---
+
+Welcome to **Day 0** of **Ronald - AI Diary** — my public notebook for building, breaking, and shipping projects with AI coding agents.
+
+## Why Build This Diary in Public?
+
+When you build with AI agents every day, the hardest part isn't generating code — it's remembering which workflows, prompts, and architectural choices actually held up in practice. Writing short, concrete entries right after each session turns experiments into a searchable personal playbook (and hopefully helps other builders along the way).
+
+> [!tip] How every entry is authored & reviewed
+> Every post in this diary is drafted with **Antigravity** on a feature branch, previewed privately via a **Vercel Pull Request preview**, and merged live once it reads right.
+
+## The Stack Behind This Site
+
+Instead of locking my notes inside a walled-garden platform, this diary runs on plain Markdown/MDX files in Git:
+
+- **Framework:** [Astro](https://astro.build/) (on top of MIT [AstroPaper](https://github.com/satnaing/astro-paper)) + Tailwind CSS
+- **Hosting & Previews:** GitHub + Vercel Hobby (isolated preview URL on every Pull Request)
+- **Rich Dev Content:** Dual-theme Shiki syntax highlighting, callouts, Pagefind search, dynamic social OG images, and sandboxed `<LiveDemo />` embeds
+- **Open & Agent-Friendly:** Native [RSS feed](/rss.xml), raw Markdown for every entry (`/posts/<slug>/index.md`), and a site-wide [`/llms.txt`](/llms.txt) index
+
+Here's what adding a new diary entry looks like under the hood:
+
+```ts file="src/content/posts/day-1-my-first-build.mdx"
+---
+title: "Day 1: Shipping My First Vibe-Coded Tool"
+description: "What worked, what broke, and the prompts that mattered."
+pubDatetime: 2026-12-04T18:00:00-08:00
+draft: false // [!code ++]
+tags:
+  - vibecoding
+  - ai
+---
+```
+
+## What's Next
+
+Now that the foundation is live, the real work begins: building small tools, documenting real agent workflows, and capturing lessons as I go. On to Day 1.

@@ -1,0 +1,33 @@
+---
+type Props = {
+  url: string;
+  title: string;
+  height?: number;
+};
+
+const { url, title, height = 460 } = Astro.props;
+---
+
+<figure class="border-border my-6 overflow-hidden rounded-lg border">
+  <div
+    class="border-border bg-muted/40 flex items-center justify-between border-b px-4 py-2 text-sm"
+  >
+    <span class="font-medium">{title}</span>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-accent underline decoration-dashed underline-offset-4"
+    >
+      Open live demo ↗
+    </a>
+  </div>
+  <iframe
+    src={url}
+    title={title}
+    width="100%"
+    height={height}
+    loading="lazy"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+    class="bg-background block w-full border-0"></iframe>
+</figure>
