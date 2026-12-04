@@ -18,6 +18,35 @@ Strava's built-in app is great for logging individual runs, but I wanted a perso
 > [!note] Privacy first by design
 > Because the dashboard pulls my personal Strava activity history and GPS polylines, the live site is locked behind **Google OAuth** single-user authentication — and all cached activity & weather blobs are encrypted at rest with **AES-256-GCM** on **Vercel Blob**.
 
+## Live App Walkthrough
+
+Here is a quick 54-second tour recorded directly from the live preview build — walking through my **Running Shoe Rotation** (1,243 Strava runs synced with Neon Postgres), the interactive **360° WebGL 3D Shoe Studio** (Hunyuan3D-2.1 GLB of my Adizero Boston 12), the **30-Week Marathon Training Plan & Volume Ramp**, the **D3 World Run Map**, and **Top 10 Routes**:
+
+<figure class="my-6">
+  <video
+    controls
+    playsinline
+    muted
+    preload="metadata"
+    poster="/media/day-0-afternoon-strava-visualization-app/showcase-poster.webp"
+    class="border-border w-full rounded-xl border shadow-sm"
+  >
+    <source
+      src="/media/day-0-afternoon-strava-visualization-app/strava-app-showcase.mp4"
+      type="video/mp4"
+    />
+    Your browser does not support embedded MP4 videos. You can{" "}
+    <a href="/media/day-0-afternoon-strava-visualization-app/strava-app-showcase.mp4">
+      download the walkthrough video here
+    </a>
+    .
+  </video>
+  <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+    54-second live walkthrough of the Strava Running Workspace (Shoes + 360° 3D
+    Studio, 30-Week Marathon Plan, D3 World Map &amp; Top 10 Routes).
+  </figcaption>
+</figure>
+
 ## What the App Actually Visualizes
 
 Instead of stopping at a single "recent activities" table, the app quickly grew into four dedicated tabs (plus an experimental fifth one in progress):
