@@ -1,0 +1,133 @@
+---
+title: "Day 1: Launching VibeRun — Individual Run Analysis, COROS MCP Sync & GPS Route Clustering"
+description: "Day 1 shipping spree on VibeRun: dedicated Integrations hub, COROS MCP OAuth & 1:1 watch telemetry, Metrics vs. Gemini AI Coach, Neon Postgres cache migration, and GPS-clustered Top 10 routes."
+pubDatetime: 2026-12-04T17:45:00-08:00
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - strava
+  - coros
+  - gemini
+---
+
+Day 1 turned into a marathon shipping spree — 20+ merged pull requests that transformed my Strava dashboard into a real named product: **VibeRun** (`run · code`, complete with a custom black-and-red running-coder header logo and favicons in PR #18).
+
+Yesterday the app gave me macro trends — weekly mileage, marathon plan compliance, favorite routes, and a shoe rotation tab. Today I pushed it all the way down to the **single-workout level** with **Individual Run Analysis**, integrated **official COROS MCP OAuth 2.0** for exact workout prescriptions and 1:1 native watch telemetry, organized all sync controls into a dedicated **Integrations** hub, migrated activity/weather caching off Vercel Blob onto **Neon Postgres**, and upgraded **Top 10 Running Routes** to cluster repeated runs by actual **GPS polyline geometry**.
+
+## Narrated Live Feature Demo
+
+Here is a narrated live walkthrough of everything shipped on Day 1 in **VibeRun** — covering the **VibeRun Brand & Dedicated Integrations Hub**, **Official COROS MCP OAuth 2.0 & 1:1 Watch Telemetry**, the **Clean Route-Mapped Run Log with COROS/Gemini Status Filters**, **Training Segment Splits & Dual-Mode `Metrics` vs. `Gemini AI Coach`**, the **Keyless OpenStreetMap & Esri Satellite Route Map Overlay** with **Kilometer Splits & Cardiac Drift**, and **GPS-Clustered Top 10 Running Routes**:
+
+<figure class="my-6">
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster="/media/day-1-individual-run-analysis/demo-poster.webp"
+    class="border-border w-full rounded-xl border shadow-sm"
+  >
+    <source
+      src="/media/day-1-individual-run-analysis/day-1-run-analysis-demo.mp4"
+      type="video/mp4"
+    />
+    Your browser does not support embedded MP4 videos. You can{" "}
+    <a href="/media/day-1-individual-run-analysis/day-1-run-analysis-demo.mp4">
+      download the Day 1 walkthrough video here
+    </a>
+    .
+  </video>
+  <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+    Narrated live walkthrough of VibeRun Day 1 features — Integrations Hub,
+    COROS MCP OAuth 2.0, Individual Run Analysis, keyless maps, and
+    GPS-clustered Top 10 routes (recorded on synthetic preview sample runs).
+  </figcaption>
+</figure>
+
+## A Dedicated Integrations Hub & Official COROS MCP Integration
+
+Halfway through Day 1, stacking Strava sync buttons, COROS OAuth controls, and Gemini batch backfill banners at the top of the Dashboard and Run Log started creating visual clutter. In **PR #16**, I moved all three data pipelines into a dedicated **`Integrations`** tab (`/integrations`), and in **PR #22** I stripped backend infrastructure jargon ("Neon Postgres", "Formula-Based", "No API Key") out of the runner-facing UI so every screen speaks plain running language.
+
+![VibeRun Integrations & Sync hub showing Strava, COROS, and Gemini AI Coach Backfill](/media/day-1-individual-run-analysis/integrations-hub.webp)
+
+Inside **Integrations & Sync**, **COROS Training Plan Sync** (`Official COROS Login`, PR #14) solves a problem Strava alone can't: Strava stays my single activity log, while COROS holds both the **exact structured workout steps** scheduled on my watch and **watch-native running dynamics** that Strava's standard feed drops.
+
+- **Official COROS MCP OAuth 2.0 (Auto / US / EU / CN):** Backed by four API routes (`/api/coros/connect`, `/api/coros/callback`, `/api/coros/sync`, and `/api/coros/disconnect`), with region auto-detection and zero manual API keys.
+- **Zero Duplicate Runs — Exact Workout Prescriptions in Segment Analysis:** Syncing pulls structured workouts from COROS training plans and matches them onto Strava runs by date. On `/runs/[id]`, synced COROS workouts take top priority (`COROS Plan`) ahead of static marathon templates or generic laps, with a collapsible **`View exact COROS workout prescription`** panel, a **`COROS Synced Workouts`** override group, and automatic forwarding of `overrideCorosWorkoutId` into **Gemini AI Coach**.
+- **1:1 Watch Native Telemetry Enrichment:** Alongside planned workouts, `/api/coros/sync` matches COROS activities 1:1 onto Strava runs (`Matched 1:1 · N laps · no duplicate run`) and surfaces four watch-native metrics inside `/runs/[id]`: **Avg Power (`W`)**, **Ground Contact (`ms`)**, **Stride Length (`cm`)**, and **COROS Adj Pace**.
+- **Real-World COROS MCP Hardening (PR #17 & PR #20):** Connecting a live COROS account immediately uncovered two subtle edge cases — watch-lap Work Rep misclassification and **double-JSON-encoded text responses** coming back from the COROS MCP endpoint. PR #17 hardened the lap classifier and parsers, and PR #20 added double-JSON unwrapping plus **batched historical sync** so older COROS workouts backfill cleanly.
+
+## Individual Run Analysis (`/runs` & `/runs/[id]`)
+
+Moving sync controls to `/integrations` left the **Run Log & Analysis** tab (`/runs`) super clean. Every cached Strava run now renders with an **OpenStreetMap mini-map thumbnail** (PR #15), a unified **`GEMINI & COROS`** status counter, and instant filters by year, shoe, run type (`Easy / Daily`, `Long Run`, `Workout`, `Race`, `Trail`, `Treadmill`), heart-rate zone (`Z1`–`Z5`), **`In COROS`**, or **`Gemini Analyzed`** (PR #19).
+
+![VibeRun Run Log with OpenStreetMap mini-map thumbnails, COROS & Gemini status indicators, and instant filters](/media/day-1-individual-run-analysis/run-log-and-filters.webp)
+
+Clicking into any run (`/runs/[id]`) shows per-run COROS and Gemini status pills at the top, then breaks the session down around four questions:
+
+### 1. How Did the Heat Affect Pace? (Weather-Adjusted Pace & EF)
+Every run pairs its historical temperature, humidity, and dew point against pace drag — so an extreme-heat session (`28°C`, `86% RH`, `+7.4%` pace drag) immediately surfaces both raw pace (`6:27/km`) and cool-weather equivalent pace (`6:01/km`), alongside **Aerobic Efficiency (`EF = Speed ÷ Avg HR`)** and the exact shoe worn.
+
+### 2. Did I Hit Each Block of the Workout? (`Training Segment Splits`)
+Average pace across a 20 km session gets distorted by easy warm-ups and cool-downs. With **Training Segment Splits** (PR #11 + PR #14 + PR #17), each run automatically matches against its **COROS synced workout**, its **Gold Coast Marathon training-plan session** (like `3.0 WU + 9k Z2 + 5k MP Gate 2 + 3.0 CD`), or watch-recorded structured laps — with a dropdown to override the template on demand.
+
+Instead of grading the whole run as one blob, it strips out warm-up and cool-down to score the **main block's pace, average HR, and EF drift** individually — marking each segment `On Target`, `Pace Hit · HR High`, or `HR Above Cap`.
+
+### 3. Formula Math vs. AI Coaching (`Run Analysis Studio` Dual-Mode)
+Rather than relying blindly on an LLM for every click, **Run Analysis Studio** gives three toggles: **`Metrics`**, **`AI Coach`**, and **`Compare Both`**.
+
+![Training Segment Splits and side-by-side Metrics vs Gemini AI Coach comparison](/media/day-1-individual-run-analysis/segment-splits-and-compare-both.webp)
+
+- **Metrics Mode (Instant · Formula-Based · \$0):** Zero latency, zero token cost. Computes the plan execution score, main-block split & drift, heat-drag equivalence, and similar-distance / same-shoe benchmarks cleanly from math.
+- **AI Coach Mode (Google Gemini):** Calls Google Gemini directly via `@ai-sdk/google` (hardened in PR #13 with timeout fixes and structured error-code diagnostics with strict secret redaction) to produce a structured coaching debrief — overall letter grade (e.g., `A+`), Effort Verdict, Pacing & Drift critique, and concrete recovery guidance.
+- **Side-by-Side Comparison (`Compare Both`):** Sanity-checks the AI coach directly against the hard numbers so hallucinations never slip past unnoticed.
+
+> [!tip] Why persist AI analyses in Postgres & run Newest → Oldest backfill?
+> Re-generating an LLM critique every time you revisit an old run wastes both latency and free-tier quota. In PR #10 (moved to `/integrations` in PR #16), every Gemini debrief is persisted in Neon Postgres alongside a **Newest → Oldest batch backfill runner**. Click **Analyze Recent Runs Until Quota**, and it silently analyzes historical runs in reverse chronological order, saves each review immediately, and stops cleanly when the daily free quota is reached.
+
+### 4. Keyless Route Map Overlay, Kilometer Splits & Cardiac Drift
+Below the coaching studio sits an interactive Leaflet **Route Map Overlay** (PR #12) with keyless **OpenStreetMap** (Street + CSS Dark) and **Esri Satellite** layers, numbered KM pins, and color-coded training-segment polylines (`Warm-Up`, `Main`, `Cool-Down`). Below that, the dual-axis split chart (`KM Splits` + `Laps` toggle) pairs pace bars against a heart-rate trend line, with automatic **Positive / Negative Split** detection and **Cardiac Drift (`Pa:Hr` aerobic decoupling %)**.
+
+![Kilometer Splits, Pacing Strategy, and Cardiac Drift chart](/media/day-1-individual-run-analysis/kilometer-splits-and-cardiac-drift.webp)
+
+## GPS Polyline Geometry Clustering on Top 10 Routes (`/routes`)
+
+Previously, grouping favorite running routes by title or rough start coordinates could split the exact same loop into multiple entries (or lump different runs together). In **PR #23**, I upgraded **Top 10 Running Routes** (`/routes`) to cluster repeated runs by their actual **GPS polyline geometry**.
+
+![Top 10 Running Routes clustered by GPS polyline geometry with expandable matched runs](/media/day-1-individual-run-analysis/top-routes-gps-clustering.webp)
+
+Each route card now renders an expandable OpenStreetMap preview, rankings across `Most Run`, `Longest`, `Fastest (≥3km)`, and `Most Climb`, an expandable **`View N Runs`** drawer labeled **`GPS PATH VERIFIED`** showing every matched effort, and a direct **`Analyze Run →`** link straight into `/runs/[id]`.
+
+## Under the Hood: Migrating Caches to Neon Postgres & Everything Else
+
+A few foundational PRs made the backend significantly cleaner, faster, and cheaper to operate:
+
+- **Moved Strava, Weather & Run-Detail Caches to Neon Postgres (PR #21):** Migrated Strava activity, weather, and run-detail caches off Vercel Blob into **Neon Postgres**, eliminating expensive Vercel Blob `list()` operations while keeping all queries fast and relational.
+- **Merged Shoes Tab (PR #2) + Auto-Sync Shoe Mileage (PR #7) + Daily ZeroGPU 3D Builds (`feat/shoes-3d-automation`):** The Neon-backed shoe rotation dashboard now auto-syncs mileage whenever new Strava runs arrive, paired with a daily GitHub Actions workflow that generates 3D `.glb` shoe models via free **Hugging Face ZeroGPU**.
+- **Synthetic Preview Sample Runs (PR #11):** Preview branches don't hold production Strava/COROS tokens, so realistic synthetic sample runs make every Vercel PR preview immediately testable — and double as privacy-safe screenshots and video demos for this diary.
+
+## Architecture Snapshot After Day 1
+
+```text file="day-1-pipeline.txt"
+Integrations & Sync (`/integrations`)
+  ├── Strava Activity & Gear Sync ──► Neon Postgres (activities, weather, run details, shoes — zero Blob list() ops)
+  ├── COROS MCP OAuth 2.0 (`/api/coros/{connect,callback,sync,disconnect}`)
+  │     ├── Unwraps double-JSON MCP responses + batched historical sync
+  │     ├── Exact Structured Workout Prescriptions (matched by date · zero duplicate runs)
+  │     └── 1:1 Watch Native Telemetry (Avg Power, Ground Contact, Stride Length, COROS Adj Pace)
+  └── Gemini AI Coach Backfill ─────► Neon Postgres (Newest → Oldest until daily quota)
+                │
+                ▼
+VibeRun Analytics & Maps
+  ├── /runs      → Clean Run Log, OSM mini-maps, In COROS & Gemini Analyzed filters
+  ├── /runs/[id] → COROS/Plan Segment Splits, Metrics ($0) vs. Gemini AI Coach, Keyless Route Map, Pa:Hr Drift
+  └── /routes    → Top 10 Running Routes clustered by GPS polyline geometry (GPS Path Verified)
+```
+
+## Day 1 Takeaway
+
+Three lessons stood out across today's 20+ PRs:
+
+1. **Enrich 1:1 instead of duplicating data:** Connecting COROS via official MCP OAuth 2.0 while keeping Strava as the single run log gives exact workout targets and native watch power/GCT/stride telemetry without fighting duplicate activities — and moving all caches into Neon Postgres simplified the whole storage layer.
+2. **Pair deterministic math with LLM synthesis:** Computing segment targets, heat drag, and `Pa:Hr` drift deterministically first — and feeding those exact numbers (plus COROS prescriptions) into Gemini — makes the AI coach dramatically sharper and easier to trust.
+3. **Keep the runner's UI free of plumbing:** Moving Strava, COROS, and Gemini backfill into `/integrations` and stripping infrastructure jargon out of the UI made **VibeRun** feel like a focused product instead of a developer dashboard.
