@@ -1,0 +1,75 @@
+---
+title: "Day 1: Shipping Individual Run Analysis, Dual-Mode AI Coaching & Automated 3D Gear"
+description: "A big Day 1 shipping spree on my Strava app: per-run splits and cardiac drift, training segment grading, Deterministic vs. Gemini AI Coach backed by Neon Postgres, and automated 3D shoe builds."
+pubDatetime: 2026-12-04T17:45:00-08:00
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - strava
+  - gemini
+  - nextjs
+---
+
+Day 1 turned into a full-on shipping spree on my Strava workspace (`vibe-site`). Yesterday the app gave me macro trends — weekly mileage, marathon plan compliance, favorite routes, and a shoe rotation tab. Today I pushed it down to the **single-workout level** with a brand-new **Runs** tab and deep **Individual Run Analysis**, alongside several quality-of-life upgrades across the whole stack.
+
+## The Headliner: Individual Run Analysis (`/runs` & `/runs/[id]`)
+
+Scrolling through Strava's activity feed tells you distance, average pace, and average heart rate, but it hides *how* a workout actually unfolded — especially in tropical heat where a 30-second pace slowdown might actually be textbook aerobic execution.
+
+I shipped a dedicated **Run Log & Analysis** tab (`/runs`) where every cached activity can be filtered by year, shoe, run type (`Easy / Daily`, `Long Run`, `Workout`, `Race`, `Trail`, `Treadmill`), heart-rate zone (`Z1`–`Z5`), or whether an AI debrief is already cached in Postgres.
+
+![Run Log and Gemini batch backfill view](/media/day-1-individual-run-analysis/run-log-and-gemini-batch.webp)
+
+Clicking into any run (`/runs/[id]`) opens a structured breakdown built around four questions I ask after every key session:
+
+### 1. How Did the Heat Affect Pace? (Weather-Adjusted Pace & EF)
+Every run pairs its historical temperature, humidity, and dew point against pace drag — so an extreme-heat session (`28°C`, `86% RH`, `+7.4%` pace drag) immediately surfaces both raw pace (`6:27/km`) and cool-weather equivalent pace (`6:01/km`), alongside **Aerobic Efficiency (`EF = Speed ÷ Avg HR`)** and the exact shoe worn.
+
+### 2. Did I Hit Each Block of the Workout? (`Training Segment Splits`)
+Average pace across a 20 km session gets distorted by easy warm-ups and cool-downs. On the `feat/training-segment-splits` branch, I added **Training Segment Splits** that automatically match a run against its structured training plan workout (like `3.0 WU + 9k Z2 + 5k MP Gate 2 + 3.0 CD`) or watch-recorded structured laps, with a dropdown to override the template on demand.
+
+Instead of grading the whole run as one blob, it strips out warm-up and cool-down to score the **main block's pace, average HR, and EF drift** individually — marking each segment `On Target`, `Pace Hit · HR High`, or `HR Above Cap`.
+
+### 3. Formula Math vs. AI Coaching (`Run Analysis Studio` Dual-Mode)
+Rather than relying blindly on an LLM for every click, I built **Dual-Mode Run Analysis** with three toggles: **`Deterministic`**, **`AI Coach`**, and **`Compare Both`**.
+
+![Training Segment Splits and side-by-side Deterministic vs Gemini AI Coach comparison](/media/day-1-individual-run-analysis/segment-splits-and-compare-both.webp)
+
+- **Deterministic Mode (`Instant · Formula-Based · $0`):** Zero latency, zero token cost. Computes the plan execution score, main-block split & drift, heat-drag equivalence, and similar-distance / same-shoe benchmarks cleanly from math.
+- **AI Coach Mode (Google Gemini):** Calls the Google Gemini API directly via `@ai-sdk/google` (after first prototyping through Vercel AI Gateway) to produce a structured coaching debrief — an overall letter grade (e.g., `A+`), Effort Verdict, Pacing & Drift critique, and concrete recovery guidance for the next session.
+- **Side-by-Side Comparison (`Compare Both`):** Lets me sanity-check the AI coach directly against the hard numbers so hallucinations never slip past unnoticed.
+
+> [!tip] Why persist AI analyses in Neon Postgres?
+> Re-generating an LLM critique every time you revisit an old run wastes both latency and free-tier quota. In PR #10, I added **Neon Postgres persistence** for every Gemini debrief (recording model, token counts, and timestamp) plus a **Newest → Oldest batch backfill runner** right on `/runs`. Click **Continue Until Quota**, and it silently analyzes historical runs in reverse chronological order, saves each one immediately to Postgres, and stops cleanly when the daily free quota is reached.
+
+### 4. Kilometer Splits, Pacing Strategy & Cardiac Drift
+At the bottom of each run sits an interactive dual-axis split chart (`KM Splits` + `Laps` toggle) pairing pace bars against a heart-rate trend line, with automatic **Positive / Negative Split** detection and **Cardiac Drift (`Pa:Hr` aerobic decoupling %)** so I can see whether aerobic base stayed locked in (`< 5%` drift) or faded late in the heat.
+
+![Kilometer Splits, Pacing Strategy, and Cardiac Drift chart](/media/day-1-individual-run-analysis/kilometer-splits-and-cardiac-drift.webp)
+
+## Everything Else Shipped Today
+
+Individual run analysis was the centerpiece, but a few supporting PRs made the whole workspace feel much more cohesive:
+
+- **Merged the Shoes Tab to Production (PR #2) + Auto-Sync Shoe Mileage (PR #7):** The Neon-backed shoe rotation dashboard (with Drizzle migration `0003` for `shoes` and `shoe_analyses`) is now live on `main` — and whenever new Strava runs sync, shoe mileage and usage insights update automatically.
+- **Daily ZeroGPU 3D Shoe Automation (`feat/shoes-3d-automation`):** Instead of manually generating 3D `.glb` models one pair at a time, I wired a daily GitHub Actions workflow to generate the remaining shoe 3D models via free **Hugging Face ZeroGPU**.
+- **Synthetic Preview Sample Runs (`feat/training-segment-splits`):** Preview branches don't have production Strava OAuth or encrypted Blob tokens, which previously left `/runs`, `/world`, and `/routes` looking empty during PR reviews. Adding realistic synthetic preview sample runs (and hiding the dead "Connect Strava" button on previews) means every PR preview is now immediately inspectable — and doubles as privacy-safe screenshots for this diary!
+
+## Architecture Snapshot After Day 1
+
+```text file="day-1-pipeline.txt"
+Strava Activity Sync
+  ├──► AES-256-GCM Vercel Blob Cache (activities + weather)
+  ├──► Auto-sync Shoe Mileage & Usage Analysis ──► Neon Postgres (`shoes`, `shoe_analyses`)
+  └──► /runs/[id] Individual Run Analysis
+         ├── Deterministic Engine ($0, instant) → Splits, Cardiac Drift, Heat Drag, Segment Grading
+         └── Gemini AI Coach (@ai-sdk/google)   → Persisted in Neon Postgres + Newest→Oldest Backfill
+```
+
+## Day 1 Takeaway
+
+Two patterns stood out today:
+
+1. **Pair deterministic math with LLM synthesis:** Computing segment targets, heat drag, and `Pa:Hr` drift deterministically first — and feeding those exact numbers into Gemini — makes the AI coach dramatically sharper and easier to trust.
+2. **Design for preview environments early:** Seeding realistic synthetic preview runs took one small commit and unlocked effortless visual testing on every Vercel PR preview without ever touching production credentials or private Strava data.
