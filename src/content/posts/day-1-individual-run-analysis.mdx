@@ -15,7 +15,7 @@ Day 1 turned into a full-on shipping spree on my Strava workspace (`vibe-site`).
 
 ## Narrated Live Feature Demo
 
-Here is a narrated 64-second tour of everything shipped on Day 1 — walking through the **Run Log & Gemini Batch Backfill**, **Heat-Adjusted Pace & Training Segment Splits**, **Dual-Mode Run Analysis Studio (`Deterministic` vs. `Gemini AI Coach`)**, and **Kilometer Splits & Cardiac Drift**:
+Here is a narrated 66-second tour of everything shipped on Day 1 — walking through the **Run Log & Gemini Batch Backfill**, **Heat-Adjusted Pace & Training Segment Splits**, **Dual-Mode Run Analysis Studio (`Deterministic` vs. `Gemini AI Coach`)**, the **Interactive Route Map Overlay** (keyless OpenStreetMap Street/Dark + Esri Satellite with color-coded training segments and KM pins), and **Kilometer Splits & Cardiac Drift**:
 
 <figure class="my-6">
   <video
@@ -36,8 +36,9 @@ Here is a narrated 64-second tour of everything shipped on Day 1 — walking thr
     .
   </video>
   <figcaption class="text-muted-foreground mt-2 text-center text-sm">
-    Narrated 64-second live walkthrough of Day 1 features (recorded on synthetic
-    preview sample runs for privacy).
+    Narrated 66-second live walkthrough of Day 1 features (including the keyless
+    OpenStreetMap &amp; Esri Satellite Route Map Overlay, recorded on synthetic
+    preview sample runs).
   </figcaption>
 </figure>
 
@@ -82,7 +83,7 @@ Individual run analysis was the centerpiece, but a few supporting PRs made the w
 
 - **Merged the Shoes Tab to Production (PR #2) + Auto-Sync Shoe Mileage (PR #7):** The Neon-backed shoe rotation dashboard (with Drizzle migration `0003` for `shoes` and `shoe_analyses`) is now live on `main` — and whenever new Strava runs sync, shoe mileage and usage insights update automatically.
 - **Daily ZeroGPU 3D Shoe Automation (`feat/shoes-3d-automation`):** Instead of manually generating 3D `.glb` models one pair at a time, I wired a daily GitHub Actions workflow to generate the remaining shoe 3D models via free **Hugging Face ZeroGPU**.
-- **Interactive Leaflet Route Overlays (`feat/route-map-overlay`):** Upgraded the route trace on `/runs/[id]` and `/routes` with interactive **Leaflet** map overlays and color-coded training-segment polylines (`Warm-Up`, `Main`, `Cool-Down`).
+- **Interactive Leaflet Route Overlays (PR #12):** Upgraded the route trace on `/runs/[id]` and `/routes` with keyless **OpenStreetMap** (Street + CSS Dark) and **Esri Satellite** map layers, numbered KM pins, and color-coded training-segment polylines (`Warm-Up`, `Main`, `Cool-Down`).
 - **Synthetic Preview Sample Runs (`feat/training-segment-splits`, merged in PR #11):** Preview branches don't have production Strava OAuth or encrypted Blob tokens, which previously left `/runs`, `/world`, and `/routes` looking empty during PR reviews. Adding realistic synthetic preview sample runs (and hiding the dead "Connect Strava" button on previews) means every PR preview is now immediately inspectable — and doubles as privacy-safe screenshots and video demos for this diary!
 
 ## Architecture Snapshot After Day 1
