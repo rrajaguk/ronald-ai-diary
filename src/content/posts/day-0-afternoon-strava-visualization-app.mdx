@@ -1,6 +1,6 @@
 ---
 title: "Day 0 - Afternoon: My First Vibe-Coded App (Strava Visualization Dashboard)"
-description: "A walkthrough of my first vibe-coded project: a private Next.js + Vercel Strava running analytics dashboard with compliance grading, D3 maps, and encrypted caching."
+description: "A walkthrough of my first vibe-coded project: a private Strava running cockpit with marathon plan grading, 3D shoe rotation, world map, and encrypted Next.js + Vercel caching."
 pubDatetime: 2026-12-03T21:15:00-08:00
 featured: true
 draft: false
@@ -11,16 +11,25 @@ tags:
   - dataviz
 ---
 
-Before setting up this diary, I jumped straight into building my first real vibe-coded app: a **private Strava running visualization dashboard** built with **Next.js**, **Tailwind CSS**, and **Vercel**.
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
 
-Strava's built-in app is great for logging individual runs, but I wanted a personal training cockpit tailored to how I actually train — tracking weekly volume, Zone 2 aerobic efficiency, weather impact, marathon plan compliance, favorite routes, and runs plotted around the world, all in one fast, private workspace.
+Before setting up this diary, I jumped straight into building my first real vibe-coded app: a private Strava running cockpit tailored to how I actually train. Instead of stopping at a basic activity list, it brings weekly volume, Zone 2 efficiency, marathon plan compliance, favorite routes, shoes, and global runs into one fast workspace.
 
-> [!note] Privacy first by design
-> Because the dashboard pulls my personal Strava activity history and GPS polylines, the live site is locked behind **Google OAuth** single-user authentication — and all cached activity & weather blobs are encrypted at rest with **AES-256-GCM** on **Vercel Blob**.
+> **Jump to:** [Part 1: What the App Does (For Everyone)](#part-1-what-the-app-does-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
 
-## Live App Walkthrough
+<CollapsibleSection
+  panelId="day-0-part-1-panel"
+  badge="For Everyone"
+  subtitle="56-second walkthrough video & what the running cockpit shows — no tech jargon"
+  open
+>
+  <Fragment slot="heading">
 
-Here is a narrated 56-second tour recorded directly from the live preview build — walking through my **Running Shoe Rotation** (1,243 Strava runs synced with Neon Postgres), the interactive **360° WebGL 3D Shoe Studio** (Hunyuan3D-2.1 GLB of my Adizero Boston 12), the **30-Week Marathon Training Plan & Volume Ramp**, the **D3 World Run Map**, and **Top 10 Routes**:
+## Part 1: What the App Does (For Everyone)
+
+  </Fragment>
+
+Watch a narrated 56-second tour of the app in action:
 
 <figure class="my-6">
   <video
@@ -41,31 +50,42 @@ Here is a narrated 56-second tour recorded directly from the live preview build 
     .
   </video>
   <figcaption class="text-muted-foreground mt-2 text-center text-sm">
-    Narrated 56-second live walkthrough of the Strava Running Workspace (Shoes +
-    360° 3D Studio, 30-Week Marathon Plan, D3 World Map &amp; Top 10 Routes).
+    Narrated 56-second live walkthrough of the Strava Running Workspace — Shoes
+    &amp; 360° 3D Studio, 30-Week Marathon Plan, World Run Map, and Top 10
+    Routes.
   </figcaption>
 </figure>
 
-## What the App Actually Visualizes
+### Five Views Built Around How I Train
 
-Instead of stopping at a single "recent activities" table, the app quickly grew into four dedicated tabs (plus an experimental fifth one in progress):
+1. **Dashboard:** Tracks weekly mileage (to spot build vs. recovery weeks), Zone 2 pace trends (aerobic efficiency over time), and historical weather paired with every run so heat spikes immediately explain pace drift.
+2. **Marathon Training Plan:** Follows my 30-week marathon block (starting with **SCSM 2026** and rolling cleanly into **2027**). It automatically detects `±1` day workout swaps and multi-run days, then grades each day (`On Plan`, `Caution`, `Off Plan`, `Missed`, `Rescheduled`, `Rest OK`) with an **"HR beats pace"** rule when conditions get hot.
+3. **Top 10 Routes:** Groups and ranks my most-repeated running loops so I can compare efforts on familiar roads.
+4. **World Run Map:** Plots every run I've logged around the globe on a clean interactive map.
+5. **Running Shoe Rotation & 3D Studio:** Tracks mileage across my shoes (from 1,243 synced Strava runs) with interactive 3D tilt cards and a rotatable 360° 3D model of my **Adidas Adizero Boston 12**.
 
-1. **Dashboard (`/`):**
-   - **Weekly Mileage Chart** to track running volume and build/recovery weeks at a glance.
-   - **Zone 2 Pace Chart** to monitor aerobic efficiency over time rather than just chasing fastest splits.
-   - **Historical Weather Enrichment** (`/api/strava/weather`) paired alongside runs so heat and humidity spikes explain pace drift immediately.
-2. **Training Plan & Compliance Engine (`/plan`):**
-   - A multi-plan registry supporting back-to-back training blocks (auto-selecting the active plan by `Asia/Singapore` `UTC+8` date, starting with my **SCSM 2026** marathon block and rolling cleanly into **2027**).
-   - A pure, unit-tested TypeScript compliance engine (`src/lib/plan-engine.ts`) that matches Strava runs (`Run`, `TrailRun`, `VirtualRun`) against scheduled workout days — including `±1` day same-week swap detection and multi-run daily aggregation.
-   - Deterministic day-by-day verdicts (`on_plan`, `caution`, `off_plan`, `missed`, `rescheduled`, `rest_ok`) evaluated across distance, heart rate, and pace — enforcing an **"HR beats pace"** rule when conditions get hot.
-3. **Top 10 Routes (`/routes`):**
-   - Decodes Strava's compressed GPS polylines (`src/lib/polyline.ts`) to group, rank, and render my most-repeated running routes.
-4. **World Run Map (`/world`):**
-   - Uses **`d3-geo`**, **`topojson-client`**, and **`world-atlas`** to map runs globally in lightweight SVG without needing a paid map-tile API key.
+> [!note] Private by design
+> Because the dashboard displays my personal running history and GPS routes, the live app is locked behind a private Google sign-in.
 
-## The Architecture Under the Hood
+</CollapsibleSection>
 
-Here is how data flows from Strava into the private Next.js App Router views without burning through Strava API rate limits on every refresh:
+<CollapsibleSection
+  panelId="day-0-part-2-panel"
+  badge="For Engineers"
+  subtitle="Next.js + Vercel architecture, unit-tested compliance engine & vibe-coding workflow"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+### Architecture & Key Technical Choices
+
+- **Stack & Encrypted Cache:** Built with **Next.js 16.5 App Router** (React 19, strict TypeScript, Tailwind v4) on **Vercel**, gated behind single-user **Google OAuth**. Activity and weather responses (`/api/strava/sync`, `/api/strava/weather`) are cached with **AES-256-GCM** encryption on **Vercel Blob** so refreshes don't burn through Strava API rate limits.
+- **Pure, Unit-Tested Compliance Engine (`src/lib/plan-engine.ts` + `plan-engine.test.mjs`):** Keeps multi-plan selection (`Asia/Singapore` `UTC+8`), `±1` day same-week swap detection, multi-run aggregation (`Run`, `TrailRun`, `VirtualRun`), and HR/pace grading completely side-effect-free. Having deterministic unit tests stopped subtle regressions while UI components changed every few minutes.
+- **Keyless Maps & Route Decoding:** `/routes` decodes Strava's compressed GPS polylines (`src/lib/polyline.ts`), while `/world` uses **`d3-geo`**, **`topojson-client`**, and **`world-atlas`** to render global runs in lightweight SVG without any paid map-tile API key.
+- **Experimental 3D Shoe Studio (`feat/shoes`):** Backed by **Neon Postgres + Drizzle migrations**, pairing Strava shoe mileage with interactive 3D card tilt effects and `@google/model-viewer` rendering a **Hunyuan3D-2.1** generated `.glb` model.
 
 ```text file="architecture-overview.txt"
 Google OAuth Session (single-user gate)
@@ -81,19 +101,14 @@ Next.js 16.5 App Router (React 19, TypeScript strict, Tailwind v4)
         └── /api/strava/weather  ──► Weather API ─► AES-256-GCM Vercel Blob Cache
 ```
 
-One pattern that paid off early was keeping the compliance grading logic in a **pure, side-effect-free module** (`plan-engine.ts`) with its own test suite (`plan-engine.test.mjs`). Vibe coding moves fast, and having deterministic unit tests around date matching and HR/pace grading stopped subtle regressions while UI components were changing every few minutes.
+### How My Vibe-Coding Workflow Evolved
 
-## How My Vibe-Coding Workflow Evolved on This Project
+- **Phase A — Rapid Direct Deploys:** The first ~17 iterations pushed straight to production—standing up Strava OAuth, encrypted Blob caching, charts, the D3 world map, and the plan engine shockingly fast.
+- **Phase B — Parallel Branches & Preview DBs:** Once I relied on the app (and introduced Neon Postgres + Drizzle migrations like `training_notes`), I switched to **GitHub PRs + Vercel Previews + per-branch Neon preview DBs** to test schema changes safely in isolation.
+- **Phase C — Isolated Experiments (`feat/shoes`):** Preview branches made it effortless to build ambitious experiments like the 3D WebGL shoe viewer without risking the main dashboard.
 
-The biggest lesson from this first build wasn't just the charts — it was watching my own development workflow mature in real time:
+### Day 0 Takeaway
 
-- **Phase A — Rapid Direct Deploys:** The first ~17 iterations were pure speed: prompt, test, deploy directly to production, repeat. That got the Strava OAuth flow, encrypted Vercel Blob cache, charts, D3 map, and plan engine working shockingly fast.
-- **Phase B — Parallel Branches & Preview Databases:** Once the app became something I actually relied on, pushing straight to `main` felt too risky — especially once I added a real database (**Neon Postgres + Drizzle migrations**). Moving to a **GitHub PR + Vercel Preview + per-branch Neon preview DB** workflow let me test schema migrations (like `training_notes`) safely in isolation before touching production.
-- **Phase C — Pushing the Creative Envelope (`feat/shoes`):** With isolated preview branches in place, it became effortless to spin up ambitious side experiments without risking the main dashboard — including an experimental **Shoes** tab backed by Neon Postgres that combines Strava shoe mileage with interactive 3D card tilt effects and a **WebGL 3D shoe viewer** (`@google/model-viewer`) using a **Hunyuan3D-2.1** generated GLB model of my **Adidas Adizero Boston 12**.
+Vibe coding shines brightest when you pair **fast UI/visualization iteration** with **small deterministic guardrails** (strict TypeScript, pure-function unit tests, and isolated PR previews)—keeping all the speed without breaking the parts you already trust.
 
-> [!tip] Day 0 takeaway
-> Vibe coding shines brightest when you pair **fast iteration on UI/visualizations** with **small deterministic guardrails** (strict TypeScript, pure-function unit tests, and isolated PR previews). You keep all the speed without breaking the parts you already trust.
-
-## What's Next
-
-Now that both my **Strava visualization workspace** and **Ronald - AI Diary** are running on the same GitHub PR + Vercel preview rhythm, I'll keep logging the real builds, experiments, and workflow lessons as they happen.
+</CollapsibleSection>

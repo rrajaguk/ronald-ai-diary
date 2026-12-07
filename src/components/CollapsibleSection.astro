@@ -1,0 +1,213 @@
+---
+type Props = {
+  panelId: string;
+  badge?: string;
+  subtitle?: string;
+  open?: boolean;
+};
+
+const { panelId, badge, subtitle, open = false } = Astro.props;
+---
+
+<section
+  class="collapsible-section border-border bg-background my-6 overflow-hidden rounded-xl border shadow-sm"
+  data-collapsible-section
+  data-open={open ? "true" : "false"}
+>
+  <div
+    class="collapsible-header bg-muted/30 hover:bg-muted/50 flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5 transition-colors sm:px-5 sm:py-4"
+    data-collapsible-trigger
+  >
+    <div class="min-w-0 flex-1">
+      {
+        badge && (
+          <span class="border-accent/30 bg-accent/10 text-accent mb-1.5 inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide">
+            {badge}
+          </span>
+        )
+      }
+      <div class="collapsible-heading">
+        <slot name="heading" />
+      </div>
+      {
+        subtitle && (
+          <p class="collapsible-subtitle text-muted-foreground mt-1 mb-0 text-sm leading-snug">
+            {subtitle}
+          </p>
+        )
+      }
+    </div>
+
+    <button
+      type="button"
+      class="border-border bg-background text-foreground hover:border-accent hover:text-accent inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors"
+      aria-expanded={open ? "true" : "false"}
+      aria-controls={panelId}
+      data-collapsible-button
+    >
+      <span data-collapsible-label>{open ? "Hide" : "Show"}</span>
+      <svg
+        aria-hidden="true"
+        class="collapsible-chevron size-4 transition-transform duration-200"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 9l6 6l6-6"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id={panelId}
+    class="collapsible-panel border-border border-t px-4 py-5 sm:px-6 sm:py-6"
+    hidden={!open}
+    data-collapsible-panel
+  >
+    <div class="collapsible-content">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .collapsible-heading :global(:is(h2, h3, h4)) {
+    margin: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    color: var(--foreground);
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 640px) {
+    .collapsible-heading :global(:is(h2, h3, h4)) {
+      font-size: 1.35rem;
+    }
+  }
+
+  .collapsible-subtitle {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0 !important;
+    color: var(--muted-foreground) !important;
+  }
+
+  .collapsible-section[data-open="true"] .collapsible-chevron {
+    transform: rotate(180deg);
+  }
+
+  .collapsible-content > :global(:first-child) {
+    margin-top: 0 !important;
+  }
+
+  .collapsible-content > :global(:last-child) {
+    margin-bottom: 0 !important;
+  }
+</style>
+
+<script>
+  function setSectionOpen(section: HTMLElement, isOpen: boolean) {
+    const button = section.querySelector<HTMLButtonElement>(
+      "[data-collapsible-button]"
+    );
+    const label = section.querySelector<HTMLElement>(
+      "[data-collapsible-label]"
+    );
+    const panel = section.querySelector<HTMLElement>(
+      "[data-collapsible-panel]"
+    );
+
+    section.dataset.open = isOpen ? "true" : "false";
+    if (button) button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (label) label.textContent = isOpen ? "Hide" : "Show";
+    if (panel) panel.hidden = !isOpen;
+  }
+
+  function revealTargetForHash(hash: string) {
+    const rawId = hash.replace(/^#/, "");
+    if (!rawId) return;
+
+    let target: HTMLElement | null = null;
+    try {
+      target = document.getElementById(decodeURIComponent(rawId));
+    } catch {
+      target = document.getElementById(rawId);
+    }
+    if (!target) return;
+
+    const section = target.closest<HTMLElement>("[data-collapsible-section]");
+    if (!section) return;
+
+    const wasClosed = section.dataset.open !== "true";
+    if (wasClosed) {
+      setSectionOpen(section, true);
+      requestAnimationFrame(() => {
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
+  function initCollapsibleSections() {
+    const sections = document.querySelectorAll<HTMLElement>(
+      "[data-collapsible-section]"
+    );
+
+    for (const section of sections) {
+      if (section.dataset.collapsibleBound === "true") continue;
+      section.dataset.collapsibleBound = "true";
+
+      const trigger = section.querySelector<HTMLElement>(
+        "[data-collapsible-trigger]"
+      );
+      const button = section.querySelector<HTMLButtonElement>(
+        "[data-collapsible-button]"
+      );
+
+      const toggle = () => {
+        const nextOpen = section.dataset.open !== "true";
+        setSectionOpen(section, nextOpen);
+      };
+
+      button?.addEventListener("click", event => {
+        event.stopPropagation();
+        toggle();
+      });
+
+      trigger?.addEventListener("click", event => {
+        const el = event.target as HTMLElement | null;
+        if (el?.closest("a, button")) return;
+        toggle();
+      });
+    }
+
+    if (window.location.hash) {
+      revealTargetForHash(window.location.hash);
+    }
+
+    if (!document.documentElement.dataset.collapsibleHashBound) {
+      document.documentElement.dataset.collapsibleHashBound = "true";
+
+      window.addEventListener("hashchange", () => {
+        revealTargetForHash(window.location.hash);
+      });
+
+      document.addEventListener("click", event => {
+        const link = (
+          event.target as HTMLElement | null
+        )?.closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!link) return;
+        const href = link.getAttribute("href");
+        if (href && href.length > 1) {
+          revealTargetForHash(href);
+        }
+      });
+    }
+  }
+
+  initCollapsibleSections();
+  document.addEventListener("astro:page-load", initCollapsibleSections);
+</script>
