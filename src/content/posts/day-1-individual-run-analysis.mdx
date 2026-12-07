@@ -11,6 +11,8 @@ tags:
   - gemini
 ---
 
+import SlideDeck from "@/components/SlideDeck.astro";
+
 Day 1 turned into a marathon shipping spree — 20+ merged pull requests that transformed my Strava dashboard into a real named product: **VibeRun** (`run · code`, complete with a custom black-and-red running-coder header logo and favicons in PR #18).
 
 Yesterday the app gave me macro trends — weekly mileage, marathon plan compliance, favorite routes, and a shoe rotation tab. Today I pushed it all the way down to the **single-workout level** with **Individual Run Analysis**, integrated **official COROS MCP OAuth 2.0** for exact workout prescriptions and 1:1 native watch telemetry, organized all sync controls into a dedicated **Integrations** hub, migrated activity/weather caching off Vercel Blob onto **Neon Postgres**, and upgraded **Top 10 Running Routes** to cluster repeated runs by actual **GPS polyline geometry**.
@@ -123,6 +125,56 @@ VibeRun Analytics & Maps
   ├── /runs/[id] → COROS/Plan Segment Splits, Metrics ($0) vs. Gemini AI Coach, Keyless Route Map, Pa:Hr Drift
   └── /routes    → Top 10 Running Routes clustered by GPS polyline geometry (GPS Path Verified)
 ```
+
+For a deeper visual breakdown of where every byte of VibeRun data lives after PR #21 and PR #22 — across **Neon Postgres**, **Vercel Blob**, **HTTP-only cookies**, **browser `localStorage`**, and **static Git files**, plus **Preview vs. Production isolation** — flip through the 7-slide architecture deck below:
+
+<SlideDeck
+  title="VibeRun Data Storage Architecture (7 Slides)"
+  slides={[
+    {
+      src: "/media/day-1-individual-run-analysis/storage-slides/slide-01.webp",
+      alt: "Slide 1: Where All VibeRun Data Lives — overview of VibeRun's data storage architecture across 5 storage layers, 7 Neon Postgres tables with AES-256-GCM app_cache, and 0 Vercel Blob list() operations.",
+      caption:
+        "Where All VibeRun Data Lives — 5 storage layers, 7 Neon Postgres tables (PR #21), and 0 Vercel Blob list() ops.",
+    },
+    {
+      src: "/media/day-1-individual-run-analysis/storage-slides/slide-02.webp",
+      alt: "Slide 2: High-Level Architecture showing how external data sources (Strava OAuth & API v3, COROS MCP OAuth 2.0, Gemini AI Coach, Open-Meteo + Geocode, Google OAuth & 3D AI) flow through the VibeRun Next.js server runtime into 5 storage layers.",
+      caption:
+        "01 · High-Level Architecture — How Strava, COROS MCP, Gemini AI Coach, Open-Meteo, and 3D AI flow into VibeRun's 5 storage layers.",
+    },
+    {
+      src: "/media/day-1-individual-run-analysis/storage-slides/slide-03.webp",
+      alt: "Slide 3: Storage Map Summary table comparing Neon Postgres, Vercel Blob, HTTP-Only Cookies, Browser localStorage, and Static Git Files across location, stored data, security scope, and Production vs. Preview behavior.",
+      caption:
+        "02 · Storage Map Summary — Side-by-side comparison of Neon Postgres, Vercel Blob, HTTP-only cookies, localStorage, and static Git files.",
+    },
+    {
+      src: "/media/day-1-individual-run-analysis/storage-slides/slide-04.webp",
+      alt: "Slide 4: Neon Postgres Deep Dive detailing all 7 Drizzle ORM tables (app_cache, shoes, shoe_analyses, run_ai_analyses, coros_planned_workouts, coros_run_enrichments, training_notes) alongside production, main, and ephemeral preview/<branch> copy-on-write branch isolation.",
+      caption:
+        "03 · Neon Postgres Deep Dive — All 7 Drizzle tables (including AES-256-GCM app_cache) and production/main/preview branch isolation.",
+    },
+    {
+      src: "/media/day-1-individual-run-analysis/storage-slides/slide-05.webp",
+      alt: "Slide 5: Vercel Blob Deep Dive comparing Before vs. After PR #21 — moving JSON caches out of Blob to achieve zero list() operations, focusing Blob strictly on 3D .glb shoe models via direct public CDN paths and one-time legacy backfill.",
+      caption:
+        "04 · Vercel Blob Deep Dive — Focused strictly on 3D .glb shoe models after PR #21 with zero list() ops and one-time legacy backfill.",
+    },
+    {
+      src: "/media/day-1-individual-run-analysis/storage-slides/slide-06.webp",
+      alt: "Slide 6: Auth, Tokens & Client State comparing hardened HTTP-only cookies (vibe_session, vibe_strava, vibe_coros, PKCE state), non-sensitive browser localStorage UI preferences, and versioned static Git reference files.",
+      caption:
+        "05 · Auth, Tokens & Client State — Hardened HTTP-only OAuth cookies vs. non-sensitive localStorage UI prefs vs. static Git seeds.",
+    },
+    {
+      src: "/media/day-1-individual-run-analysis/storage-slides/slide-07.webp",
+      alt: "Slide 7: Preview vs. Production Safety illustrating the 5-step parallel workflow (Branch Push, Neon Fork, Migrate & Seed, Merge to main, Auto-Cleanup), zero live data in previews, and GitHub Actions automatic branch cleanup.",
+      caption:
+        "06 · Preview vs. Production Safety — Parallel branch isolation, zero live data in previews, migration guardrails, and automatic Neon cleanup.",
+    },
+  ]}
+/>
 
 ## Day 1 Takeaway
 
