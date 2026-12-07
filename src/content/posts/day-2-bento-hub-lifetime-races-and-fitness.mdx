@@ -1,0 +1,120 @@
+---
+title: "Day 2: VibeRun Bento Redesign, Lifetime Races, AI Contracts & Fitness Progression"
+description: "Day 2 build log: Bento Run Hub with dark mode, Lifetime Races & Head-to-Head AI debriefs, Kinetic Aero SVG loader, Astro slide deck carousel, plus COROS HRV & /fitness previews."
+pubDatetime: 2026-12-06T18:30:00-08:00
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - nextjs
+  - gemini
+  - coros
+---
+
+After taking a quick breather on December 5, Day 2 kicked off another parallel shipping session across both **VibeRun** (`vibe-site`) and this diary (`ronald-ai-diary`). Today was all about elevating **VibeRun** from a single-run analyzer into a cohesive multi-season running cockpit — starting with a full **Bento Run Hub** redesign and **Light/Dark mode**, shipping a dedicated **Lifetime Races** analyzer with **Head-to-Head** comparisons, turning a Gemini response-parsing bug into **shared AI response contracts + CI tests**, iterating on a **60fps SVG runner loader**, building an interactive **Astro slide deck carousel** for this blog, and spinning up two big **COROS readiness & `/fitness` progression** branches already live on Vercel Previews.
+
+*(As on Day 1, all screenshots below are captured from isolated Vercel Preview builds running on synthetic sample data so personal Strava/COROS records stay private.)*
+
+## Bento Run Hub Redesign & Light/Dark Mode (`PR #24`)
+
+Day 1 added so many features — `Runs`, `Plan`, `Top 10`, `World`, `Shoes`, and `Integrations` — that the original layout was starting to feel stretched. **PR #24** redesigned the workspace into a modular **Bento Run Hub** paired with a persistent **Light / Dark mode toggle** right in the top bar.
+
+![VibeRun Bento Run Hub dashboard in Dark Mode showing KPI bento cards, workspace navigation, and collapsible Weekly Distance chart](/media/day-2-bento-hub-lifetime-races-and-fitness/bento-hub-dark.webp)
+
+- **At-a-Glance Hero KPI Bento Row:** Four high-contrast cards surface `Recent 7 Days`, `Recent Zone 2` pace & average HR, a signature red `YTD Runs` highlight card, and `Total Runs` with a one-click `Log →` jump straight into `/runs`.
+- **Clean Workspace Navigation & Collapsible Sections:** Every section lives inside a unified pill nav bar, while heavier analytics (`Weekly Distance`, `Zone 2 Pace Progression`, `Recent Activities`) sit inside clean collapsible bento cards with crisp contrast in both light and dark themes.
+
+## Lifetime Races: Medal Wall, Career Chapters & Head-to-Head (`PR #26`)
+
+Daily training runs only tell half the story — runners remember their seasons through race days. In **PR #26**, I shipped a dedicated **`/races`** workspace built around three complementary views: **`Career Chapters`**, **`Time Progression`**, and **`Compare Races`**.
+
+![VibeRun Lifetime Races page showing the Lifetime Medal Wall across Marathon, Half Marathon, 10K, and 5K plus 2026 Career Chapters](/media/day-2-bento-hub-lifetime-races-and-fitness/lifetime-races-chapters.webp)
+
+- **Lifetime Medal Wall:** Pins all-time personal bests across `Marathon (42.2K)`, `Half Marathon (21.1K)`, `10K`, and `5K` with finish time, pace, PB count, and VDOT score — plus distance filter pills and a **`Tag More Races`** utility for catching untagged race efforts.
+- **Season-Based Career Chapters:** Automatically groups race history into narrative chapters (e.g., *Peak Form & Negative Splits*, *Breakthrough PB Season*, *Speed & Endurance Gains*). Expanding any race card reveals Avg/Max HR, Cardiac Drift, temperature/humidity, elevation, **`Segment Split Pacing`** (`1st half → 2nd half`), **`Set Chip Time`**, and a per-race **`Gemini Race Debrief`**.
+- **Time Progression (All-Distance VDOT):** Plots cross-distance fitness over time alongside Peak Lifetime VDOT, **Riegel 42.2K Equivalent** (with conversion %), next milestone countdown, and a **`Gemini Lifetime Progression Coach`** for multi-season career analysis.
+
+### Head-to-Head Race Comparison (`Compare Races`)
+
+My favorite view on `/races` is **`Compare Races`** — pick any two races of the same distance (`Race A` vs. `Race B`, with one-click `A ↔ B` swap) to see exactly where minutes were won or lost:
+
+![Head-to-Head Race Comparison showing Race A vs Race B delta, S1 through S8 segment pace overlay, and Gemini Head-to-Head Verdict](/media/day-2-bento-hub-lifetime-races-and-fitness/races-head-to-head.webp)
+
+- **Side-by-Side Delta Card:** Instant diffs across finish time (`-35m 09s`), average pace (`-50s/km`), VDOT (`+8`), average HR (`-3 bpm`), and cardiac drift (`-7.7%`), alongside conditions and shoe worn.
+- **Segment-by-Segment Pace Overlay (`S1`–`S8`):** Compares normalized eighth-of-race splits side by side so negative splits vs. late-race fades jump off the screen immediately.
+- **Gemini Head-to-Head Verdict:** Feeds both races' splits, HR drift, weather, and footwear into Gemini AI for a tactical explanation of what separated the two performances.
+
+## Fixing Gemini Race Debrief Hydration — & Enforcing Shared AI Contracts (`PR #29`)
+
+Right after merging **PR #26**, clicking **Analyze Race with Gemini** exposed a subtle mismatch: the client component wasn't reading the `aiAnalysis` response key properly during debrief parsing and hydration.
+
+Instead of shipping a one-line patch and moving on, **PR #29** fixed the immediate bug and locked down the entire failure mode:
+
+- **Fixed Race Debrief Parsing & Hydration:** Aligned client parsing with the exact `aiAnalysis` payload returned by the Gemini race debrief API route.
+- **Shared AI Response Contracts:** Centralized AI JSON payload schemas so backend API routes and frontend components reference the same typed contract instead of ad-hoc inline object shapes.
+- **Automated Tests in CI & Agent Guardrails:** Wired contract tests directly into GitHub Actions CI and added explicit agent guardrails so future AI endpoints can't drift silently between server serialization and client rendering.
+
+> [!tip] Fix the bug class, not just the symptom
+> When multiple AI coding agents work in parallel on feature branches, mismatched JSON keys between an API route and a UI component are one of the easiest regressions to introduce. Turning a single hydration bug into a shared typed contract + CI test means every future branch gets caught before merge — not after production deploy.
+
+## Iterating Live to a 60fps Kinetic Aero SVG Runner Loader (`PR #28`)
+
+Loading states matter a lot when an app fetches telemetry and streams Gemini AI critiques. Rather than settling for plain spinning circles, **PR #28** built a branded animated `RunningLoader` used across page loads (`Lacing up VibeRun`, `Loading lifetime races`) and AI analysis waits — refined through three rapid iterations on a live Vercel Preview:
+
+1. **Pass 1:** Replaced generic spinners across pages and AI states with an animated VibeRun running-logo loader.
+2. **Pass 2:** Upgraded the SVG kinematics to a sculpted geometric origami 60fps runner (`Option 2`).
+3. **Final Shipped Pass:** Switched to **Option C — Kinetic Aero Edge**, a sharper, sleeker 60fps SVG runner that matches VibeRun's red-and-black visual language in both Light and Dark modes (then rebased cleanly onto `main` after PR #26 and PR #29).
+
+## Diary Upgrade: Interactive `<SlideDeck />` Carousel (`ronald-ai-diary` PR #6)
+
+Over on this blog, I wanted to embed the 7-slide **VibeRun Data Storage Architecture** deck directly inside [Day 1's Architecture Snapshot](/posts/day-1-individual-run-analysis/#architecture-snapshot-after-day-1) without dropping readers into an external Google Slides tab. In **Diary PR #6**:
+
+- Exported all 7 slides from Google Slides as crisp `1600×900` WebP images (`78–162 KB` each).
+- Built a reusable [`SlideDeck.astro`](https://github.com/rrajaguk/ronald-ai-diary/blob/main/src/components/SlideDeck.astro) component styled with AstroPaper's Tailwind v4 light/dark theme tokens — complete with Prev/Next controls, a clickable thumbnail strip, keyboard arrow navigation (`←` / `→`, `Home`/`End`, `F`, `Esc`), touch swipe support, Fullscreen API with CSS modal fallback, Astro `ClientRouter` cleanup, and clean isolation from the post image lightbox.
+
+## In-Flight on Preview Branches: COROS Wellness & `/fitness` Progression
+
+Thanks to isolated Vercel Previews + ephemeral copy-on-write Neon branches, two major features are already running end-to-end on preview builds while I review them before merging to `main`:
+
+### 1. COROS Recovery, Sleep, HRV & EvoLab Readiness (`feat/coros-wellness-readiness`)
+
+Until now, VibeRun knew *what* I ran, but not how recovered my body was going into the session. The **`feat/coros-wellness-readiness`** branch brings COROS daily readiness telemetry directly onto the Bento Dashboard — and shares it with **Gemini AI Coach** as readiness context:
+
+![COROS Recovery, Sleep, HRV and EvoLab readiness dashboard running on synthetic preview sample data](/media/day-2-bento-hub-lifetime-races-and-fitness/coros-wellness-readiness.webp)
+
+- **Four Readiness Cards:** **Recovery** (`86% · Ready · 6h to full recovery`), **Sleep** (`Score 88 · 7h 52m` with `Deep 26% · REM 29% · Light 45%` bar), **Overnight HRV & RHR** (`68 ms` vs. `Normal 56–76 ms`, `49 bpm` vs. 7d RHR), and **EvoLab Fitness** (`VO₂ 52`, `Base 58 · Load 485`, `LT 4:56/km @ 166 bpm`, plus 5K–Marathon predictions).
+- **7-Day Sleep, HRV & Resting HR Strip:** A compact daily trend row (`Tue`–`Mon`) summarizing 7-day average sleep, HRV, and resting heart rate at a glance.
+
+### 2. Dedicated `/fitness` Progression Tab & Weight vs. Performance (`feat/fitness-progression-tab`)
+
+To track whether body-weight shifts and training load actually translate into faster race predictions over 4W / 12W / 6M / All horizons, **`feat/fitness-progression-tab`** introduces a dedicated **`/fitness`** workspace with six sub-tabs (`Overview`, `Weight vs. Performance`, `Race Predictions`, `EvoLab Fitness`, `Weight Log`, and `Sleep & Recovery`):
+
+![Dedicated /fitness Progression tab showing Race Speed, Body Weight, EvoLab Fitness sparklines, and the dual-axis Weight vs Performance correlation chart](/media/day-2-bento-hub-lifetime-races-and-fitness/fitness-weight-vs-performance.webp)
+
+- **Three Top Progression Cards:** `1 · Race Speed` (Marathon estimate trend + Half/5K snapshot), `2 · Body Weight` (current weight vs. race target line), and `3 · EvoLab Fitness` (VO₂max, threshold pace, base fitness gain, and HRV).
+- **Dual-Axis `Weight vs. Performance` Overlay:** Plots body weight against `Marathon`, `Half Marathon`, `10K`, `5K`, `VO₂max`, `Base Fitness`, `Threshold Pace`, or `Resting HR` with live Pearson correlation (`r = 0.98`), per-kilogram pace gain (`~-7:07 per 1 kg`), and interactive date inspection — followed by a cleanup refactor deduplicating the chart cleanly between `Overview` and `Weight Log`.
+
+## Day 2 Shipped vs. Preview Snapshot
+
+```text file="day-2-status.txt"
+VibeRun (`vibe-site`) — Merged to Production (`main`)
+  ├── PR #24 → Bento Run Hub redesign + persistent Light/Dark mode toggle
+  ├── PR #26 → Lifetime Races (`/races`): Medal Wall, Career Chapters, VDOT Progression & Head-to-Head
+  ├── PR #29 → Gemini race debrief `aiAnalysis` fix + shared AI response contracts, CI tests & guardrails
+  └── PR #28 → 60fps Kinetic Aero Edge SVG RunningLoader across pages & AI analysis states
+
+Ronald - AI Diary (`ronald-ai-diary`) — Merged to Production (`main`)
+  └── PR #6  → Reusable `SlideDeck.astro` carousel + 7-slide VibeRun Storage Architecture WebP deck
+
+VibeRun (`vibe-site`) — Active Vercel Preview Branches (Next Up to Merge)
+  ├── feat/coros-wellness-readiness → COROS Recovery, Sleep, HRV & EvoLab dashboard + AI readiness context
+  └── feat/fitness-progression-tab  → `/fitness` 6-tab progression hub + Weight vs. Performance correlation
+```
+
+## Day 2 Takeaway
+
+Three patterns really clicked today:
+
+1. **Harden the contract right when a bug bites:** Fixing the Gemini race debrief parsing bug in PR #29 took minutes; adding shared AI response contracts, CI tests, and agent guardrails in the same PR prevents an entire category of regressions across future branches.
+2. **Iterate visual craft on live previews:** Going from a basic loader → geometric origami → **Kinetic Aero Edge 60fps SVG** in PR #28 happened effortlessly because every commit produced an isolated preview URL to eyeball immediately.
+3. **Parallel branches keep momentum high without risking `main`:** Having `feat/coros-wellness-readiness` and `feat/fitness-progression-tab` running side by side on synthetic preview data lets me ship completed features (`#24`, `#26`, `#28`, `#29`) to production continuously while bigger multi-tab dashboards bake cleanly in isolation.
