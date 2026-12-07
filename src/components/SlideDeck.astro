@@ -1,0 +1,607 @@
+---
+export type SlideItem = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+type Props = {
+  slides: SlideItem[];
+  title?: string;
+};
+
+const { slides, title = "Slide Deck" } = Astro.props;
+const totalSlides = slides.length;
+const initialSlide = slides[0];
+const initialCaption = initialSlide?.caption ?? initialSlide?.alt ?? "";
+---
+
+{
+  totalSlides > 0 && (
+    <figure
+      class="slide-deck not-prose border-border bg-background text-foreground my-6 flex flex-col overflow-hidden rounded-xl border shadow-sm"
+      data-slide-deck
+      data-fullscreen="false"
+      tabindex="0"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={title}
+    >
+      {/* Top toolbar */}
+      <div class="border-border bg-muted/40 flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 sm:px-4">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span class="truncate text-sm font-medium">{title}</span>
+          <span
+            class="border-border bg-background text-muted-foreground shrink-0 rounded-md border px-2 py-0.5 text-xs font-medium tabular-nums"
+            data-slide-counter
+          >
+            1 / {totalSlides}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            class="border-border bg-background text-foreground hover:border-accent hover:text-accent inline-flex h-8 items-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors"
+            aria-label="Previous slide"
+            data-slide-prev
+          >
+            <svg
+              aria-hidden="true"
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 6l-6 6l6 6" />
+            </svg>
+            <span class="hidden sm:inline">Prev</span>
+          </button>
+
+          <button
+            type="button"
+            class="border-border bg-background text-foreground hover:border-accent hover:text-accent inline-flex h-8 items-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors"
+            aria-label="Next slide"
+            data-slide-next
+          >
+            <span class="hidden sm:inline">Next</span>
+            <svg
+              aria-hidden="true"
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 6l6 6l-6 6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="border-border bg-background text-foreground hover:border-accent hover:text-accent inline-flex size-8 items-center justify-center rounded-md border transition-colors"
+            aria-label="Enter fullscreen"
+            aria-pressed="false"
+            title="Toggle fullscreen (F)"
+            data-slide-fullscreen
+          >
+            <svg
+              aria-hidden="true"
+              class="size-4"
+              data-icon-expand
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 8V4h4" />
+              <path d="M4 4l5 5" />
+              <path d="M20 8V4h-4" />
+              <path d="M20 4l-5 5" />
+              <path d="M4 16v4h4" />
+              <path d="M4 20l5-5" />
+              <path d="M20 16v4h-4" />
+              <path d="M20 20l-5-5" />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="hidden size-4"
+              data-icon-compress
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 9h4V5" />
+              <path d="M3 3l6 6" />
+              <path d="M19 9h-4V5" />
+              <path d="M21 3l-6 6" />
+              <path d="M5 15h4v4" />
+              <path d="M3 21l6-6" />
+              <path d="M19 15h-4v4" />
+              <path d="M21 21l-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Main slide stage */}
+      <div
+        class="slide-stage bg-muted/20 relative aspect-video w-full touch-pan-y overflow-hidden select-none"
+        data-slide-stage
+      >
+        {slides.map((slide, index) => (
+          <div
+            class:list={[
+              "slide-panel absolute inset-0 flex items-center justify-center",
+              index === 0 ? "block" : "hidden",
+            ]}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`Slide ${index + 1} of ${totalSlides}`}
+            aria-hidden={index === 0 ? "false" : "true"}
+            data-slide-panel={index}
+            data-caption={slide.caption ?? slide.alt}
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              width="1600"
+              height="900"
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+              draggable="false"
+              class="slide-image pointer-events-none h-full w-full object-contain"
+            />
+          </div>
+        ))}
+
+        {/* Edge quick-navigation buttons on hover/focus */}
+        <button
+          type="button"
+          class="bg-background/80 text-foreground hover:bg-background hover:text-accent border-border absolute start-2.5 top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border shadow-sm backdrop-blur-xs transition-opacity sm:inline-flex sm:opacity-75 sm:hover:opacity-100 sm:focus-visible:opacity-100"
+          aria-label="Previous slide"
+          tabindex="-1"
+          data-slide-prev
+        >
+          <svg
+            aria-hidden="true"
+            class="size-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 6l-6 6l6 6" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="bg-background/80 text-foreground hover:bg-background hover:text-accent border-border absolute end-2.5 top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border shadow-sm backdrop-blur-xs transition-opacity sm:inline-flex sm:opacity-75 sm:hover:opacity-100 sm:focus-visible:opacity-100"
+          aria-label="Next slide"
+          tabindex="-1"
+          data-slide-next
+        >
+          <svg
+            aria-hidden="true"
+            class="size-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 6l6 6l-6 6" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Caption bar */}
+      <figcaption class="border-border bg-muted/20 flex items-baseline justify-between gap-4 border-t px-3 py-2.5 text-sm sm:px-4">
+        <span
+          class="text-foreground/90 leading-snug"
+          aria-live="polite"
+          data-slide-caption
+        >
+          {initialCaption}
+        </span>
+        <span
+          class="text-muted-foreground hidden shrink-0 text-xs whitespace-nowrap md:inline"
+          data-slide-hint
+        >
+          ← / → navigate · F fullscreen
+        </span>
+      </figcaption>
+
+      {/* Clickable thumbnail strip */}
+      <div
+        class="border-border bg-muted/30 flex gap-2 overflow-x-auto border-t p-2.5 sm:p-3"
+        role="tablist"
+        aria-label="Slide thumbnails"
+        data-slide-thumbs
+      >
+        {slides.map((slide, index) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-label={`Go to slide ${index + 1}: ${slide.caption ?? slide.alt}`}
+            class:list={[
+              "group relative aspect-video min-w-22 flex-1 overflow-hidden rounded-md border transition-all sm:min-w-0",
+              index === 0
+                ? "border-accent ring-accent opacity-100 ring-2"
+                : "border-border hover:border-accent/60 opacity-65 hover:opacity-100",
+            ]}
+            data-slide-thumb={index}
+          >
+            <img
+              src={slide.src}
+              alt=""
+              width="320"
+              height="180"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              class="pointer-events-none block h-full w-full object-cover"
+            />
+            <span
+              aria-hidden="true"
+              class="bg-background/85 text-foreground border-border absolute end-1 bottom-1 rounded border px-1 text-[10px] leading-tight font-semibold tabular-nums"
+            >
+              {index + 1}
+            </span>
+          </button>
+        ))}
+      </div>
+    </figure>
+  )
+}
+
+<style>
+  .slide-deck:fullscreen,
+  .slide-deck[data-fullscreen="true"] {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    margin: 0;
+    height: 100dvh;
+    width: 100vw;
+    max-width: none;
+    border-radius: 0;
+    border-width: 0;
+  }
+
+  .slide-deck:fullscreen .slide-stage,
+  .slide-deck[data-fullscreen="true"] .slide-stage {
+    aspect-ratio: auto;
+    min-height: 0;
+    flex: 1 1 0%;
+    background-color: rgb(9 11 16 / 0.96);
+  }
+</style>
+
+<script>
+  const cleanups: Array<() => void> = [];
+
+  function initSlideDecks() {
+    while (cleanups.length > 0) {
+      cleanups.pop()?.();
+    }
+
+    const decks = document.querySelectorAll<HTMLElement>("[data-slide-deck]");
+
+    for (const deck of decks) {
+      const panels = Array.from(
+        deck.querySelectorAll<HTMLElement>("[data-slide-panel]")
+      );
+      const thumbs = Array.from(
+        deck.querySelectorAll<HTMLButtonElement>("[data-slide-thumb]")
+      );
+      const prevButtons = Array.from(
+        deck.querySelectorAll<HTMLButtonElement>("[data-slide-prev]")
+      );
+      const nextButtons = Array.from(
+        deck.querySelectorAll<HTMLButtonElement>("[data-slide-next]")
+      );
+      const fullscreenBtn = deck.querySelector<HTMLButtonElement>(
+        "[data-slide-fullscreen]"
+      );
+      const expandIcon = deck.querySelector<SVGElement>("[data-icon-expand]");
+      const compressIcon = deck.querySelector<SVGElement>(
+        "[data-icon-compress]"
+      );
+      const counterEl = deck.querySelector<HTMLElement>("[data-slide-counter]");
+      const captionEl = deck.querySelector<HTMLElement>("[data-slide-caption]");
+      const hintEl = deck.querySelector<HTMLElement>("[data-slide-hint]");
+      const stage = deck.querySelector<HTMLElement>("[data-slide-stage]");
+
+      const total = panels.length;
+      if (total === 0) continue;
+
+      let currentIndex = 0;
+      let isCssFullscreen = false;
+
+      // Strip attributes injected by AstroPaper's article image lightbox so
+      // thumbnails and slides remain clean and accessible.
+      const stripLightboxAttrs = () => {
+        for (const img of deck.querySelectorAll("img")) {
+          if (img.hasAttribute("role")) img.removeAttribute("role");
+          if (img.hasAttribute("tabindex")) img.removeAttribute("tabindex");
+          if (img.hasAttribute("aria-haspopup")) {
+            img.removeAttribute("aria-haspopup");
+          }
+          if (img.hasAttribute("aria-label")) img.removeAttribute("aria-label");
+        }
+      };
+      stripLightboxAttrs();
+
+      const observer = new MutationObserver(stripLightboxAttrs);
+      observer.observe(deck, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["role", "tabindex", "aria-haspopup", "aria-label"],
+      });
+
+      const isFullscreen = () =>
+        document.fullscreenElement === deck || isCssFullscreen;
+
+      const syncFullscreenUi = () => {
+        const active = isFullscreen();
+        deck.dataset.fullscreen = active ? "true" : "false";
+        document.documentElement.style.overflow = active ? "hidden" : "";
+
+        if (fullscreenBtn) {
+          fullscreenBtn.setAttribute("aria-pressed", String(active));
+          fullscreenBtn.setAttribute(
+            "aria-label",
+            active ? "Exit fullscreen" : "Enter fullscreen"
+          );
+          fullscreenBtn.title = active
+            ? "Exit fullscreen (Esc)"
+            : "Toggle fullscreen (F)";
+        }
+        expandIcon?.classList.toggle("hidden", active);
+        compressIcon?.classList.toggle("hidden", !active);
+
+        if (hintEl) {
+          hintEl.textContent = active
+            ? "← / → navigate · Esc exit fullscreen"
+            : "← / → navigate · F fullscreen";
+        }
+      };
+
+      const enterFullscreen = async () => {
+        if (typeof deck.requestFullscreen === "function") {
+          try {
+            await deck.requestFullscreen();
+            syncFullscreenUi();
+            deck.focus({ preventScroll: true });
+            return;
+          } catch {
+            // Fall through to CSS fullscreen fallback.
+          }
+        }
+        isCssFullscreen = true;
+        syncFullscreenUi();
+        deck.focus({ preventScroll: true });
+      };
+
+      const exitFullscreen = async () => {
+        if (document.fullscreenElement === deck) {
+          try {
+            await document.exitFullscreen();
+          } catch {
+            // Ignore exit errors and reset state below.
+          }
+        }
+        isCssFullscreen = false;
+        syncFullscreenUi();
+      };
+
+      const toggleFullscreen = () => {
+        if (isFullscreen()) {
+          void exitFullscreen();
+        } else {
+          void enterFullscreen();
+        }
+      };
+
+      const goTo = (nextIdx: number, scrollThumb = true) => {
+        const normalized = ((nextIdx % total) + total) % total;
+        currentIndex = normalized;
+
+        panels.forEach((panel, idx) => {
+          const active = idx === normalized;
+          panel.classList.toggle("hidden", !active);
+          panel.classList.toggle("block", active);
+          panel.setAttribute("aria-hidden", String(!active));
+        });
+
+        thumbs.forEach((thumb, idx) => {
+          const active = idx === normalized;
+          thumb.setAttribute("aria-selected", String(active));
+          thumb.classList.toggle("border-accent", active);
+          thumb.classList.toggle("ring-2", active);
+          thumb.classList.toggle("ring-accent", active);
+          thumb.classList.toggle("opacity-100", active);
+          thumb.classList.toggle("border-border", !active);
+          thumb.classList.toggle("opacity-65", !active);
+
+          if (active && scrollThumb) {
+            thumb.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+              inline: "nearest",
+            });
+          }
+        });
+
+        if (counterEl) {
+          counterEl.textContent = `${normalized + 1} / ${total}`;
+        }
+
+        const activePanel = panels[normalized];
+        if (captionEl && activePanel) {
+          captionEl.textContent = activePanel.dataset.caption ?? "";
+        }
+
+        // Preload adjacent slide for instant navigation.
+        const preloadIdx = (normalized + 1) % total;
+        const nextImg = panels[preloadIdx]?.querySelector("img");
+        if (nextImg && nextImg.loading === "lazy") {
+          nextImg.loading = "eager";
+        }
+      };
+
+      const onPrev = (e: Event) => {
+        e.stopPropagation();
+        goTo(currentIndex - 1);
+      };
+
+      const onNext = (e: Event) => {
+        e.stopPropagation();
+        goTo(currentIndex + 1);
+      };
+
+      const onFullscreenClick = (e: Event) => {
+        e.stopPropagation();
+        toggleFullscreen();
+      };
+
+      prevButtons.forEach(btn => btn.addEventListener("click", onPrev));
+      nextButtons.forEach(btn => btn.addEventListener("click", onNext));
+      fullscreenBtn?.addEventListener("click", onFullscreenClick);
+
+      const thumbHandlers: Array<() => void> = [];
+      thumbs.forEach((thumb, idx) => {
+        const handler = (e: Event) => {
+          e.stopPropagation();
+          goTo(idx);
+        };
+        thumb.addEventListener("click", handler);
+        thumbHandlers.push(() => thumb.removeEventListener("click", handler));
+      });
+
+      const onDeckKeyDown = (e: KeyboardEvent) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          e.stopPropagation();
+          goTo(currentIndex + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          e.stopPropagation();
+          goTo(currentIndex - 1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          e.stopPropagation();
+          goTo(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          e.stopPropagation();
+          goTo(total - 1);
+        } else if (e.key === "f" || e.key === "F") {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFullscreen();
+        } else if (e.key === "Escape" && isFullscreen()) {
+          e.preventDefault();
+          e.stopPropagation();
+          void exitFullscreen();
+        }
+      };
+      deck.addEventListener("keydown", onDeckKeyDown);
+
+      const onDocumentKeyDown = (e: KeyboardEvent) => {
+        if (!isFullscreen()) return;
+        if (deck.contains(document.activeElement)) return;
+        onDeckKeyDown(e);
+      };
+      document.addEventListener("keydown", onDocumentKeyDown);
+
+      const onFullscreenChange = () => {
+        if (document.fullscreenElement !== deck) {
+          isCssFullscreen = false;
+        }
+        syncFullscreenUi();
+      };
+      document.addEventListener("fullscreenchange", onFullscreenChange);
+
+      // Touch swipe support on the slide stage
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let trackingTouch = false;
+
+      const onTouchStart = (e: TouchEvent) => {
+        if (e.touches.length !== 1) {
+          trackingTouch = false;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        trackingTouch = true;
+      };
+
+      const onTouchEnd = (e: TouchEvent) => {
+        if (!trackingTouch || e.changedTouches.length !== 1) return;
+        trackingTouch = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) {
+            goTo(currentIndex + 1);
+          } else {
+            goTo(currentIndex - 1);
+          }
+        }
+      };
+
+      const onStageClick = () => {
+        deck.focus({ preventScroll: true });
+      };
+
+      stage?.addEventListener("touchstart", onTouchStart, { passive: true });
+      stage?.addEventListener("touchend", onTouchEnd, { passive: true });
+      stage?.addEventListener("click", onStageClick);
+
+      cleanups.push(() => {
+        observer.disconnect();
+        prevButtons.forEach(btn => btn.removeEventListener("click", onPrev));
+        nextButtons.forEach(btn => btn.removeEventListener("click", onNext));
+        fullscreenBtn?.removeEventListener("click", onFullscreenClick);
+        thumbHandlers.forEach(fn => fn());
+        deck.removeEventListener("keydown", onDeckKeyDown);
+        document.removeEventListener("keydown", onDocumentKeyDown);
+        document.removeEventListener("fullscreenchange", onFullscreenChange);
+        stage?.removeEventListener("touchstart", onTouchStart);
+        stage?.removeEventListener("touchend", onTouchEnd);
+        stage?.removeEventListener("click", onStageClick);
+        if (isCssFullscreen) {
+          document.documentElement.style.overflow = "";
+        }
+      });
+    }
+  }
+
+  document.addEventListener("astro:page-load", initSlideDecks);
+  document.addEventListener("astro:before-swap", () => {
+    while (cleanups.length > 0) {
+      cleanups.pop()?.();
+    }
+  });
+</script>
