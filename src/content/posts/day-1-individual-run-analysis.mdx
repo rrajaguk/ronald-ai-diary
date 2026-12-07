@@ -11,13 +11,24 @@ tags:
   - gemini
 ---
 
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
 import SlideDeck from "@/components/SlideDeck.astro";
 
 Day 1 turned my Strava dashboard into a named product: **VibeRun** (`run · code`). Yesterday was about macro trends; today zooms all the way down to **single-run coaching**, **COROS watch sync**, and **GPS-matched routes**.
 
 > **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
 
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
+  open
+>
+  <Fragment slot="heading">
+
 ## Part 1: What's New (For Everyone)
+
+  </Fragment>
 
 Watch a quick narrated tour of everything new in **VibeRun**:
 
@@ -80,9 +91,18 @@ Instead of grouping favorite loops by run title, **Top 10 Running Routes** now m
 
 ![Top 10 Running Routes clustered by GPS polyline geometry with expandable matched runs](/media/day-1-individual-run-analysis/top-routes-gps-clustering.webp)
 
----
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="PR decisions, COROS MCP gotchas, pipeline diagram & 7-slide storage deck"
+>
+  <Fragment slot="heading">
 
 ## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
 
 Everything above shipped across 20+ merged pull requests—including VibeRun branding and favicons (PR #18) and stripping infrastructure jargon like "Neon Postgres" and "No API Key" out of the runner UI (PR #16, PR #22). Here is how the pieces fit together.
 
@@ -169,3 +189,5 @@ For the full breakdown of where every byte lives after PR #21 and PR #22—acros
 1. **Enrich 1:1 instead of duplicating data:** Keeping Strava as the single activity log and layering COROS prescriptions and watch telemetry on top avoids duplicate-run chaos.
 2. **Compute deterministically before calling an LLM:** Feeding exact segment targets, heat drag, and `Pa:Hr` drift into Gemini makes the AI coach sharper and easy to sanity-check via `Compare Both`.
 3. **Keep plumbing out of the runner's UI:** Moving sync controls to `/integrations` and removing infrastructure jargon made **VibeRun** feel like a focused product instead of a developer dashboard.
+
+</CollapsibleSection>
