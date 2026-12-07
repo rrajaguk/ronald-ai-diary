@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.728
+Welcome to Day 3 of VibeRun.
+
+00:00:01.931 --> 00:00:04.535
+Today brings automatic post-run webhook syncing,
+
+00:00:04.693 --> 00:00:07.666
+a World Marathon Majors and Singapore legacy tracker,
+
+00:00:07.800 --> 00:00:10.700
+forensic training-block audits, Race Phase Breakdowns,
+
+00:00:10.740 --> 00:00:12.750
+and historical shoe mileage at run time.
+
+00:00:13.710 --> 00:00:16.491
+First, the Integrations hub now includes an Automatic
+
+00:00:16.531 --> 00:00:18.017
+Post-Run Webhook Pipeline.
+
+00:00:18.220 --> 00:00:20.229
+As soon as Strava records a new run,
+
+00:00:20.374 --> 00:00:22.776
+VibeRun automatically chains Strava splits,
+
+00:00:22.850 --> 00:00:26.049
+weather, and gear into COROS lap matching and Gemini AI
+
+00:00:26.089 --> 00:00:27.776
+Coach without manual clicks.
+
+00:00:28.740 --> 00:00:30.249
+Over on Lifetime Races,
+
+00:00:30.347 --> 00:00:32.926
+a slim expandable quest strip tracks your Abbott World
+
+00:00:32.966 --> 00:00:35.676
+Marathon Majors seven-star progress alongside your
+
+00:00:35.716 --> 00:00:37.809
+Singapore Marathon home legacy,
+
+00:00:37.954 --> 00:00:39.487
+complete with finish timings,
+
+00:00:39.621 --> 00:00:41.963
+target pickers, and direct race links.
+
+00:00:42.930 --> 00:00:45.521
+Inside every race card sits the new Training Block
+
+00:00:45.561 --> 00:00:45.987
+Audit.
+
+00:00:46.190 --> 00:00:48.209
+It correlates race-day performance against your
+
+00:00:48.249 --> 00:00:50.520
+preceding build—covering covering weekly volume,
+
+00:00:50.618 --> 00:00:52.068
+clock and heat overlap,
+
+00:00:52.166 --> 00:00:55.449
+qualifying long runs, calibrated taper ratios,
+
+00:00:55.523 --> 00:00:57.532
+and a de-biased Gemini forensic audit.
+
+00:00:58.480 --> 00:01:01.452
+Opening any race in Individual Run Analysis no longer
+
+00:01:01.492 --> 00:01:03.644
+mislabels laps as workout recoveries.
+
+00:01:03.847 --> 00:01:06.926
+Instead, Race Phase Breakdown grades each battleground
+
+00:01:06.966 --> 00:01:09.594
+from Opening Restraint through The Wall and Final Push,
+
+00:01:09.656 --> 00:01:12.582
+with instant toggles for halves and 5K checkpoints.
+
+00:01:13.550 --> 00:01:16.534
+Finally, the Shoe Worn card now shows exact historical
+
+00:01:16.574 --> 00:01:19.058
+mileage at the time of the run next to current lifetime
+
+00:01:19.098 --> 00:01:22.343
+wear, keeping both your race review and Gemini AI Coach
+
+00:01:22.383 --> 00:01:24.748
+grounded in how fresh the shoe actually was on race
+
+00:01:24.788 --> 00:01:25.154
+day.
+
+00:01:25.357 --> 00:01:26.604
+That wraps up Day 3!
