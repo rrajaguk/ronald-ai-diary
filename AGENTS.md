@@ -19,9 +19,9 @@ When Ronald asks to write or publish a new diary entry:
 3. **Article Structure & Tone (Default Two-Section Collapsible Model):**
    - Keep posts **crisp and scannable**—avoid chatty walls of text and never repeat the same feature list across the intro and video caption.
    - Start with a tight **2-sentence intro** followed by a `> **Jump to:**` anchor line linking to both sections.
-   - Split feature/build posts into **two `<CollapsibleSection>` cards** imported from `@/components/CollapsibleSection.astro`, placing each Markdown `##` heading inside `<Fragment slot="heading">` so Astro's Table of Contents and `/posts/<slug>/index.md` remain intact:
-     - **Part 1 (`badge="For Everyone"`, `open` by default):** Focus strictly on **what it does and why it matters** in plain English—walkthrough video, screenshots, and user-facing features. **Keep out PR numbers, route paths, file names, library names, and backend/infrastructure jargon.**
-     - **Part 2 (`badge="For Engineers"`, collapsed by default):** Focus on **how it's built**—PR references, engineering decisions and gotchas, architecture diagrams, `<SlideDeck />` decks, workflow evolution, and technical takeaways. Clicking the top jump link or any nested TOC link auto-expands Part 2.
+   - Split feature/build posts into **two `<CollapsibleSection>` cards** imported from `@/components/CollapsibleSection.astro`, **both collapsed by default** (clicking the top jump link, card header, or any nested TOC link auto-expands the target section), placing each Markdown `##` heading inside `<Fragment slot="heading">` so Astro's Table of Contents and `/posts/<slug>/index.md` remain intact:
+     - **Part 1 (`badge="For Everyone"`, collapsed by default):** Focus strictly on **what it does and why it matters** in plain English—walkthrough video, screenshots, and user-facing features. **Keep out PR numbers, route paths, file names, library names, and backend/infrastructure jargon.**
+     - **Part 2 (`badge="For Engineers"`, collapsed by default):** Focus on **how it's built**—PR references, engineering decisions and gotchas, architecture diagrams, `<SlideDeck />` decks, workflow evolution, and technical takeaways.
    - Reference template:
      ```mdx
      import CollapsibleSection from "@/components/CollapsibleSection.astro";
@@ -34,7 +34,6 @@ When Ronald asks to write or publish a new diary entry:
        panelId="part-1-panel"
        badge="For Everyone"
        subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
-       open
      >
        <Fragment slot="heading">
 
