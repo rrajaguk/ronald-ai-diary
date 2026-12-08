@@ -1,6 +1,6 @@
 ---
-title: "Day 3: Webhook Auto-Sync, WMM 7-Star Legacy & Race-to-Training-Block Forensics"
-description: "Day 3 on VibeRun: automatic Strava-to-COROS-to-Gemini webhook syncing, WMM 7-Star & Singapore legacy strip, calibrated training-block audits, Race Phase Breakdowns, and run-time shoe mileage."
+title: "Day 3: Soft Bento Daily Briefing, 5-Coach AI Lab, Plan Lifecycles & Race Forensics"
+description: "Day 3 on VibeRun (20 merged PRs): Soft Bento KPIs & Daily Briefing, 5-Coach AI Lab & per-block audits, Active/Archive plans, /fitness live, webhook auto-sync, WMM 7-Star strip & race forensics."
 pubDatetime: 2026-12-08T09:00:00+08:00
 timezone: "Asia/Singapore"
 featured: true
@@ -14,7 +14,7 @@ tags:
 
 import CollapsibleSection from "@/components/CollapsibleSection.astro";
 
-Day 3 made **VibeRun** feel truly hands-off and marathon-smart: finishing a run now kicks off automatic syncing straight through Strava, COROS, and Gemini AI Coach without a single manual click. On the racing side, I added a **World Marathon Majors & Singapore Legacy** tracker, forensic **Race-to-Training-Block** audits, proper **Race Phase Breakdowns** on race runs, and historical shoe mileage as of race day.
+Day 3 turned into a 20-PR milestone that tied **VibeRun** together from daily training to multi-season racing—launching a **Soft Bento Dashboard** with a shared **Daily Briefing**, an extensible **5-Coach AI Running Lab**, and **Active / Future / Archive** training plan lifecycles. Under the hood, finishing a run now triggers hands-off syncing across Strava, COROS, and Gemini, while **Lifetime Races** gained a **WMM 7-Star & Singapore Legacy** tracker, calibrated **10-Week Training-Block Audits**, **Race Phase Breakdowns**, and historical shoe mileage as of race day.
 
 > **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
 
@@ -29,7 +29,7 @@ Day 3 made **VibeRun** feel truly hands-off and marathon-smart: finishing a run 
 
   </Fragment>
 
-Watch a narrated walkthrough (with subtitles) of everything shipped on Day 3:
+Watch a narrated walkthrough (with subtitles) of everything shipped across Day 3:
 
 <figure class="my-6">
   <video
@@ -56,52 +56,67 @@ Watch a narrated walkthrough (with subtitles) of everything shipped on Day 3:
     .
   </video>
   <figcaption class="text-muted-foreground mt-2 text-center text-sm">
-    Narrated live walkthrough with subtitles — automatic post-run syncing, WMM
-    7-Star &amp; Singapore legacy tracker, forensic training-block audits, Race
-    Phase Breakdowns, and run-time shoe mileage (recorded on sample runs).
+    Narrated live walkthrough with subtitles — Soft Bento Dashboard &amp; Daily
+    Briefing, 5-Coach AI Running Lab, Active/Archive plan post-mortems,
+    hands-off post-run syncing, WMM 7-Star legacy, and race forensics (recorded
+    on sample runs).
   </figcaption>
 </figure>
 
-### Hands-Off Post-Run Syncing
+### Soft Bento Dashboard & Shared Daily Briefing
 
-Until today, logging a fresh run meant opening the Integrations screen and tapping sync buttons by hand. A new **Automatic Post-Run Pipeline** listens for new Strava uploads and automatically pulls splits, weather, and shoe mileage, matches COROS watch laps, and runs a **Gemini AI Coach** debrief—so your full analysis is already waiting by the time you finish stretching.
+Opening **VibeRun** now greets you with a calm **Soft Rose Blush Daily Briefing** pinned at the top of the home screen—showing today's session, tomorrow's run, fueling guidance, and an expandable *"Why we do it"* note. Right underneath, every headline metric card uses a unified **Soft Bento** color palette paired with a compact **Readiness & EvoLab** bar that links straight into the newly live **Fitness & Progression** tab.
 
-![VibeRun Integrations hub showing the Automatic Post-Run Webhook Pipeline chaining Strava, COROS, and Gemini AI Coach](/media/day-3-webhook-autosync-wmm-and-race-forensics/integrations-webhook-autosync.webp)
+![VibeRun Dashboard featuring the Soft Rose Blush Daily Briefing card, uniform Soft Bento metric cards, and compact COROS Readiness bar](/media/day-3-webhook-autosync-wmm-and-race-forensics/dashboard-soft-bento-briefing.webp)
 
-### World Marathon Majors 7-Star & Singapore Legacy Strip
+### 5-Coach AI Running Lab & Per-Block Plan Audits
 
-Right below the **Lifetime Medal Wall**, a compact quest strip tracks two long-term goals at a glance: your **Abbott World Marathon Majors** 7-Star chase (`Tokyo`, `Boston`, `London`, `Sydney`, `Berlin`, `Chicago`, `New York`) and your **Singapore Marathon Home Legacy**. Tap **Details** to expand target pickers for every major alongside yearly Singapore attendance, best time, cumulative home distance, and one-click links straight into each race.
+Instead of relying on a single coaching voice, a new **AI Coach** workspace compares **five distinct coaching methodologies** side by side across **5K, 10K, Half Marathon, and Marathon** predictions—benchmarked right against your personal bests and COROS EvoLab estimates.
+
+![AI Running Coaches workspace showing the Multi-Coach 4-Distance Prediction Matrix across five coaching methodologies](/media/day-3-webhook-autosync-wmm-and-race-forensics/ai-coaches-panel.webp)
+
+Switch to **Training Plan Evaluation** and all five coaches grade each upcoming race block on its own—such as your **2XU Half Marathon** or **Gold Coast Marathon** build—scoring ramp rate, long runs, pace fit, recovery, and durability at a glance.
+
+![5-Coach Plan Audit Scorecard grading the 2XU Half Marathon and Gold Coast Marathon training blocks across ramp rate, long runs, pace fit, recovery, and durability](/media/day-3-webhook-autosync-wmm-and-race-forensics/ai-coaches-plan-eval.webp)
+
+### Active, Future & Archived Training Plans (With Post-Mortems)
+
+**Training Plans** now organize your racing calendar into **Active**, **Future**, and **Archive** tabs. The active tab pins the same **Today & Tomorrow** briefing and a slim countdown bar at the top, while completed blocks move cleanly into **Archive** with build-volume summaries, a **5-Coach Consensus** grade, and concrete **Carry Forward** lessons for your next race.
+
+![Archived Training Plan execution overview showing 12-week build metrics, 5-Coach Consensus grade, and Carry Forward lessons](/media/day-3-webhook-autosync-wmm-and-race-forensics/plan-lifecycle-archive.webp)
+
+### Hands-Off Post-Run Syncing & Clearer Watch Workouts
+
+Logging a fresh run no longer means tapping manual sync buttons. A new **Automatic Post-Run Pipeline** listens for new Strava uploads and automatically pulls splits, weather, and shoe mileage, matches COROS watch laps, and generates a **Gemini AI Coach** debrief—while COROS workouts now decode into plain-English steps and every Gemini review lets you inspect the exact data sent to the coach.
+
+![VibeRun Integrations hub showing the Automatic Post-Run Pipeline chaining Strava, COROS, and Gemini AI Coach](/media/day-3-webhook-autosync-wmm-and-race-forensics/integrations-webhook-autosync.webp)
+
+### WMM 7-Star Legacy, Training-Block Forensics & Smarter Race Reviews
+
+On **Lifetime Races** and individual race pages, four upgrades make race reviews dramatically more honest and actionable:
+
+- **WMM 7-Star & Singapore Legacy Strip:** A slim expandable bar right under the Medal Wall tracks your **Abbott World Marathon Majors** 7-Star chase alongside yearly **Singapore Marathon** attendance, best times, and direct links to every race.
 
 ![Lifetime Races page showing the expanded WMM 7-Star tracker and Singapore Marathon Home Legacy timeline with finish times and race links](/media/day-3-webhook-autosync-wmm-and-race-forensics/wmm-sg-legacy-strip.webp)
 
-### Race-to-Training-Block Forensic Audits
-
-A marathon time rarely makes sense in isolation—it is the result of the 10 weeks leading into the start line. Every race card now includes a **Training Block Audit** that maps your race result directly against the build behind it:
-
-- **Weekly Volume & Longest Run Progression:** Highlights peak mileage weeks and longest runs across the full build.
-- **Clock & Heat Overlap:** Checks whether your training runs actually happened during the same early-morning or hot-and-humid window as race day.
-- **Long Runs, Taper & Aerobic Durability:** Tracks qualifying long runs, your final two-week taper drop-off, and aerobic decoupling—and feeds all of it into **Gemini AI** for a fair, evidence-backed block audit.
+- **Calibrated 10-Week Training-Block Audits:** Every race card maps your result against the 10-week build behind it—checking weekly volume, race-hour heat overlap, qualifying long runs, two-week taper drop-off, and aerobic durability before running a fair **Gemini** forensic audit.
 
 ![10-Week Training Block Audit card showing weekly volume progression, clock and heat overlap, qualifying long runs, taper ratio, and aerobic durability](/media/day-3-webhook-autosync-wmm-and-race-forensics/race-training-block-forensics.webp)
 
-### Proper Race Phase Breakdowns (No More Recovery-Lap Confusion)
-
-Previously, opening a marathon inside individual run analysis could confuse race splits with structured workout recovery laps. Race activities now render a dedicated **Race Phase Breakdown** tailored to race battlegrounds—**Opening Restraint** (`0–10K`), **Cruise to Halfway** (`10–21.1K`), **The Transition** (`21.1–30K`), **The Wall / Grit Zone** (`30–38K`), and **Final Push to Finish** (`38–42.2K`)—with quick toggles for **1st vs 2nd Half**, **5K Checkpoints**, and **Quarters**.
+- **Proper Race Phase Breakdowns:** Opening a marathon no longer confuses race splits with workout recovery laps—instead, **Race Phase Breakdown** grades **Opening Restraint**, **Cruise to Halfway**, **The Transition**, **The Wall / Grit Zone**, and **Final Push to Finish** (plus 1st vs 2nd Half, 5K Checkpoints, and Quarters).
 
 ![Individual Run Analysis showing the Marathon Race Phase Breakdown table from Opening Restraint through The Wall and Final Push](/media/day-3-webhook-autosync-wmm-and-race-forensics/race-phase-breakdown.webp)
 
-### Exact Shoe Mileage on Race Day
+- **Historical Shoe Mileage as of Race Day:** Looking back at an older race now shows the exact distance your shoes had **at the time of that race** alongside their current lifetime wear, while keeping intervals and races out of your shoe's easy-run share.
 
-When looking back at an older race, showing how many kilometers your shoes have *today* can be misleading—both for you and for AI coaching feedback. The **Shoe Worn** card now displays the shoe's exact mileage **at the time of that run** alongside its current lifetime total (for example, `405 km then · 415 / 650 km now`).
-
-![Individual Run Analysis hero metrics showing the Shoe Worn card with historical mileage at the time of the run next to current lifetime wear](/media/day-3-webhook-autosync-wmm-and-race-forensics/race-run-shoe-mileage-top.webp)
+![Individual Run Analysis header showing the Shoe Worn card with historical mileage at the time of the race alongside current lifetime wear](/media/day-3-webhook-autosync-wmm-and-race-forensics/race-run-shoe-mileage-top.webp)
 
 </CollapsibleSection>
 
 <CollapsibleSection
   panelId="part-2-panel"
   badge="For Engineers"
-  subtitle="PR #32/#34/#35/#36 decisions, calibration fixes, pipeline diagram & takeaways"
+  subtitle="All 20 merged PRs (#27, #32, #34–#51): Soft Bento, AI Coaches, COROS MCP hardening & forensics"
 >
   <Fragment slot="heading">
 
@@ -109,39 +124,63 @@ When looking back at an older race, showing how many kilometers your shoes have 
 
   </Fragment>
 
-Day 3 shipped four merged PRs on `vibe-site` (PR #32, PR #34, PR #35, PR #36) plus two targeted calibration fixes already live on isolated preview branches (`fix/race-block-audit-calibration` and `fix/shoe-mileage-at-run-time`).
+Day 3 shipped **20 merged PRs** on `vibe-site` (`PR #27`, `PR #32`, and `PR #34`–`PR #51`), graduating `/fitness` to production, adding the `/coaches` multi-coach lab and `/plan` lifecycle tabs, hardening COROS MCP parsing, and locking down AI prompt transparency and telemetry accuracy.
 
-### Key Engineering Decisions & Gotchas
+### 1. Soft Bento Design System, Daily Briefing & Plan Lifecycles (`PR #47`, `#48`, `#49`, `#51`)
 
-- **Strava → COROS → Gemini Webhook Pipeline (`vibe-site` PR #32):** Added `/api/strava/webhook` plus an on-demand **Automatic Post-Run Webhook Pipeline** panel in `/integrations` (`Check Status`, `Register Webhook`, and readiness badges for `STRAVA_WEBHOOK_VERIFY_TOKEN`, server Strava/COROS tokens, and Gemini API key). On incoming Strava activity events, the pipeline fetches splits, weather, and gear mileage, chains COROS lap enrichment (with a **12-second lap retry** so watch uploads finishing slightly behind Strava still match 1:1), and triggers Gemini AI Coach using the encrypted tokens persisted in Neon Postgres (PR #33).
-- **WMM 7-Star & Singapore Legacy Slim Strip (`vibe-site` PR #34):** Started with a full-height Bento strip (`Option A`), then refactored it in the same PR into a **slim expandable Details bar** directly below the Lifetime Medal Wall—keeping `/races` scannable by default while expanding into the 7-Star Abbott tracker (`TKY`, `BOS`, `LDN`, `SYD`, `BER`, `CHI`, `NYC` + `Set target`) and yearly Singapore Marathon attendance with direct `/runs/[id]` links.
-- **Race-to-Training-Block Forensics + Calibration (`vibe-site` PR #35 + `fix/race-block-audit-calibration`):** Built a 10-week pre-race forensic aggregator across all lifetime races (plus an `Audit All Training Blocks` batch trigger) computing weekly volume/longest-run progression, clock & heat overlap (`Train` vs `Race` hours), qualifying long runs (`≥ 18 km`), final 2-week taper & ACR, and long-run aerobic decoupling. Real-data review immediately caught edge cases—leading to `fix/race-block-audit-calibration` to tighten **ISO week boundaries**, calibrate taper & heat/pace warning flags, and **de-bias the Gemini prompt** so low-data or heat-adjusted builds aren't unfairly penalized.
-- **Race Phase Breakdown Replacing Misclassified Recovery Laps (`vibe-site` PR #36):** Race runs on `/runs/[id]` were previously falling into the workout-lap segment classifier, mislabeling steady race splits as "recovery" laps. PR #36 detects race activities and swaps in the distance-adapted **Race Phase Breakdown** (`Marathon Phases`, `1st vs 2nd Half`, `5K Checkpoints`, `Quarters`) with heat-adjusted pace, mat split times, execution badges (`Controlled`, `On-Pace`, `Strong Finish`), and race-aware deterministic summary bullets inside **Metrics Analysis** (while keeping `Compare against workout plan…` optional).
-- **Historical Shoe Mileage at Run Time (`fix/shoe-mileage-at-run-time`):** Passing a shoe's *current* cumulative mileage to older runs caused Gemini to comment on "retired" or "high-mileage" foam during races run months earlier. Recomputing cumulative shoe distance up to each run's timestamp surfaces `405 km then (415 / 650 km now)` in `/runs/[id]` and passes the true historical wear figure to Gemini prompts.
+- **Uniform Soft Bento Color System + CI Guardrails (PR #49):** Replaced harsh high-saturation KPI fills with a consistent Soft Bento token palette across Dashboard KPIs and added CI design-system guardrails so future PRs don't reintroduce off-palette colors.
+- **Shared Soft Rose Blush Daily Briefing (PR #51):** Extracted the `Today | Tomorrow` briefing card (`DAILY BRIEFING · Wk -1`, fueling, and collapsible *"Why we do it"*) into a shared component pinned at the top of both `/` (with `Full Plan →`) and `/plan`.
+- **Plan Lifecycle Tabs & Archived Post-Mortem Review (PR #47, PR #48):** Split `/plan` into `Active`, `Future`, and `Archive` sub-tabs with a slim race countdown progress bar on Active, and built the archived execution overview (`12-Wk Build Volume`, `Sessions & Endurance`, `Intensity & Pace`, `5-Coach Consensus`, `Carry Forward to Active Plan`, and `Quick Review All 5 Here`).
 
-> [!tip] Calibrate telemetry before blaming the LLM
-> Both `fix/race-block-audit-calibration` and `fix/shoe-mileage-at-run-time` trace back to the same lesson: an LLM coach is only as trustworthy as the temporal accuracy of the telemetry you hand it. Fixing ISO week bounds, taper thresholds, and point-in-time shoe wear makes Gemini's debrief dramatically sharper without touching model weights.
+### 2. Extensible 5-Coach AI Lab & Per-Block Audits (`PR #46`, `#50`)
 
-### Day 3 Pipeline & Shipped Snapshot
+- **Pluggable AI Coaches Registry (PR #46):** Shipped `/coaches` with a top-5 active coach registry sorted by GitHub stars (displaying star counts, last-updated dates, deterministic 4-distance prediction matrix vs. Lifetime PBs & COROS EvoLab, and last-evaluated timestamps), hardened with strict input validation, shared contract parsing, 500 error redaction, and warnings UI.
+- **Per-Block Training Plan Evaluation (PR #50):** Upgraded the 5-coach Plan Audit Scorecard so each race block (`Active · 2XU Singapore Compression Run HM`, `Future · Gold Coast Marathon`) is evaluated independently across `Grade`, `Ramp Rate`, `Long Run`, `Pace Fit`, `Recovery`, and `Durability`.
 
-```text file="day-3-pipeline.txt"
-Post-Run Auto-Sync (`vibe-site` PR #32)
+### 3. `/fitness` Live + Deep COROS MCP Parser & Sync Hardening (`PR #27`, `#39`, `#41`, `#43`, `#44`, `#45`)
+
+- **Dedicated `/fitness` Progression Tab Merged (PR #27):** Graduated the 6-tab `/fitness` hub (`Overview`, `Weight vs. Performance`, `Race Predictions`, `EvoLab Fitness`, `Weight Log`, `Sleep & Recovery`) into `main` with `RunningLoader` Suspense fallbacks.
+- **Human-Readable COROS Prescriptions (PR #39):** Decoded raw COROS Course JSON payloads into readable workout step prescriptions and accurate target segments.
+- **Real-World COROS MCP Reliability (PR #41, #43, #44, #45):** Live account telemetry uncovered diverse formatting edge cases across COROS MCP responses. Across four focused PRs, I added a Gemini-style sync error diagnostics log & 60s timeout (`PR #41`), built parsers for Markdown tables, JSON, and `h/m/s` durations for EvoLab/HRV/RHR (`PR #43`), handled live `Prediction` suffixes + Long-Term Load history + `"No data"` `rawSamples` suppression (`PR #44`), and hardened deterministic MCP sync, transport retries, and parser drift diagnostics (`PR #45`).
+
+### 4. Transparent, Versioned & Calibrated AI Coaching (`PR #37`, `#38`, `#40`, `#42`)
+
+- **Training-Block Calibration & De-Biased Prompts (PR #37):** Tightened ISO week boundaries, calibrated taper & heat/pace warning flags, and de-biased the Gemini training-block audit prompt so sparse or heat-adjusted builds aren't unfairly penalized.
+- **Prompt Versioning (`v2` / cache `v3`), Refresh UI & Point-in-Time Telemetry (PR #38):** Recomputed cumulative shoe distance as of each run's timestamp (`405 km then (415 / 650 km now)` in `/runs/[id]` and Gemini prompts), added unambiguous `openingPaceVsPeakLongRun` verdicts, and shipped prompt versioning with refresh controls.
+- **Gemini Prompt Inspector Modal (PR #40):** Persisted prompt snapshots alongside AI reviews and added a Prompt Inspector modal so any critique's exact inputs can be audited in one click.
+- **Accurate Shoe Easy/Z2 Share (PR #42):** Excluded intervals, structured workouts, races, and Z4+ spikes from each shoe's Easy/Z2 mileage share.
+
+### 5. Webhook Auto-Sync, WMM 7-Star Legacy & Race Forensics (`PR #32`, `#34`, `#35`, `#36`)
+
+- **Strava → COROS → Gemini Webhook Pipeline (PR #32):** Added `/api/strava/webhook` plus an on-demand `/integrations` panel (`Check Status`, `Register Webhook`, token/key readiness badges) that chains Strava splits/weather/gear → COROS lap matching (with a **12s lap retry**) → Gemini AI Coach automatically using encrypted tokens in Neon Postgres.
+- **WMM 7-Star & Singapore Legacy Strip (PR #34):** Refactored from a full-height card into a slim expandable `Details` strip below the Lifetime Medal Wall with target pickers and direct `/runs/[id]` links.
+- **Race-to-Training-Block Forensics & Race Phase Breakdown (PR #35, PR #36):** Added the 10-week pre-race forensic telemetry card + batch `Audit All Training Blocks` runner on `/races`, and replaced mislabeled workout recovery laps on race `/runs/[id]` pages with distance-adapted **Race Phase Breakdowns** (`Marathon Phases`, `1st vs 2nd Half`, `5K Checkpoints`, `Quarters`).
+
+> [!tip] Make AI inputs inspectable and point-in-time accurate
+> Between persisted prompt snapshots (PR #40), prompt versioning (PR #38), historical shoe mileage, calibrated ISO week bounds (PR #37), and COROS parser drift diagnostics (PR #45), Day 3 shifted VibeRun's AI layer from "black-box prompt" to an auditable, debuggable pipeline.
+
+### Day 3 Architecture Snapshot (20 Merged PRs)
+
+```text file="day-3-architecture.txt"
+Post-Run Auto-Sync & Hardened Telemetry (`PR #32, #39, #41, #43, #44, #45`)
   Strava Webhook (`/api/strava/webhook`)
     ──► Strava Splits + Weather + Gear Sync (Neon Postgres)
-    ──► COROS Watch Lap Match (12s retry window · 1:1 enrichment)
-    ──► Gemini AI Coach Debrief (persisted automatically)
+    ──► COROS MCP (deterministic sync, retries, Markdown/JSON/h-m-s & Course JSON decoders, 12s lap retry)
+    ──► Gemini AI Coach (versioned prompts v2/v3 + persisted prompt snapshots for Inspector modal)
 
-Race Intelligence (`vibe-site` PR #34, #35, #36 + Preview Calibration Fixes)
-  ├── /races      → Slim WMM 7-Star & SG Legacy Details bar + 10-Week Training Block Forensic Audit
-  ├── /runs/[id]  → Race Phase Breakdown (replaces workout recovery-lap mislabeling on races)
-  ├── fix/race-block-audit-calibration → ISO week bounds, taper & heat/pace flags, de-biased Gemini prompt
-  └── fix/shoe-mileage-at-run-time     → Point-in-time shoe mileage (`then` vs `now`) in UI + Gemini context
+VibeRun Workspaces (`PR #27, #34–#38, #40, #42, #46–#51`)
+  ├── /           → Soft Bento KPIs + shared Soft Rose Blush Daily Briefing + compact Readiness bar
+  ├── /coaches    → 5-Coach AI Lab (4-distance matrix, per-block 2XU/GC scorecards, archive reviews)
+  ├── /plan       → Active / Future / Archive lifecycle tabs + Today|Tomorrow briefing + post-mortems
+  ├── /fitness    → 6-tab progression hub & Weight vs. Performance correlation (graduated to main)
+  ├── /races      → Slim WMM 7-Star & SG Legacy bar + calibrated 10-Week Training Block Forensics
+  └── /runs/[id]  → Race Phase Breakdown, point-in-time shoe mileage (`then` vs `now`) & Prompt Inspector
 ```
 
 ### Day 3 Takeaway
 
-1. **Automate the last mile with webhooks:** Chaining Strava → COROS (with retry) → Gemini via `/api/strava/webhook` turns VibeRun from an app you remember to sync into a pipeline that runs itself.
-2. **Respect point-in-time truth for historical analytics:** Both training-block ISO week alignment and historical shoe mileage (`km then` vs `km now`) prevent subtle time-travel bugs from corrupting AI coaching critiques.
-3. **Keep dense trackers compact by default:** Refactoring the WMM 7-Star & Singapore Legacy strip into a slim expandable bar kept `/races` fast to scan while preserving deep milestone tracking one click away.
+1. **Multi-coach consensus beats single-voice hype:** Comparing five distinct coaching frameworks (Daniels, Stankovic, Friel/Coggan, COROS agents) on the same race block exposes blind spots immediately—whether on upcoming plans or archived post-mortems.
+2. **Auditability makes AI coaching trustworthy:** Versioned prompts (PR #38), a one-click Prompt Inspector (PR #40), point-in-time shoe mileage, and COROS drift diagnostics (PR #45) turn "why did the AI say that?" into a 5-second check.
+3. **Design tokens + CI guardrails keep a fast-moving UI cohesive:** Pairing the Soft Bento color system (PR #49) and shared Daily Briefing (PR #51) with automated guardrails lets 20 PRs land in a single day without visual drift.
 
 </CollapsibleSection>

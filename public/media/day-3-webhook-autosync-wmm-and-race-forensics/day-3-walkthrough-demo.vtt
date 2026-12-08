@@ -1,106 +1,136 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:01.728
+00:00:00.100 --> 00:00:01.714
 Welcome to Day 3 of VibeRun.
 
-00:00:01.931 --> 00:00:04.535
-Today brings automatic post-run webhook syncing,
+00:00:01.913 --> 00:00:03.527
+Across twenty merged updates,
 
-00:00:04.693 --> 00:00:07.666
-a World Marathon Majors and Singapore legacy tracker,
+00:00:03.600 --> 00:00:05.859
+today brings a Soft Bento dashboard with Daily
 
-00:00:07.800 --> 00:00:10.700
-forensic training-block audits, Race Phase Breakdowns,
+00:00:05.899 --> 00:00:08.515
+Briefings, a five-coach AI Running Lab,
 
-00:00:10.740 --> 00:00:12.750
-and historical shoe mileage at run time.
+00:00:08.776 --> 00:00:10.780
+Active and Archived training plans,
 
-00:00:13.710 --> 00:00:16.491
-First, the Integrations hub now includes an Automatic
+00:00:10.958 --> 00:00:13.881
+hands-off webhook syncing, and deep race forensics.
 
-00:00:16.531 --> 00:00:18.017
-Post-Run Webhook Pipeline.
+00:00:14.740 --> 00:00:17.778
+First, the home screen now opens with a Soft Rose Blush
 
-00:00:18.220 --> 00:00:20.229
-As soon as Strava records a new run,
+00:00:17.818 --> 00:00:19.904
+Daily Briefing showing today's workout,
 
-00:00:20.374 --> 00:00:22.776
-VibeRun automatically chains Strava splits,
+00:00:20.035 --> 00:00:22.368
+tomorrow's session, and fueling guidance.
 
-00:00:22.850 --> 00:00:26.049
-weather, and gear into COROS lap matching and Gemini AI
+00:00:22.567 --> 00:00:25.511
+Below it, uniform Soft Bento metric cards sit right
 
-00:00:26.089 --> 00:00:27.776
-Coach without manual clicks.
+00:00:25.551 --> 00:00:28.176
+above a compact COROS readiness bar linking straight
 
-00:00:28.740 --> 00:00:30.249
-Over on Lifetime Races,
+00:00:28.216 --> 00:00:29.571
+into Fitness and Progression.
 
-00:00:30.347 --> 00:00:32.926
-a slim expandable quest strip tracks your Abbott World
+00:00:30.430 --> 00:00:32.704
+Next is the new AI Running Coaches lab,
 
-00:00:32.966 --> 00:00:35.676
-Marathon Majors seven-star progress alongside your
+00:00:32.753 --> 00:00:35.649
+comparing five methodologies side by side across four
 
-00:00:35.716 --> 00:00:37.809
-Singapore Marathon home legacy,
+00:00:35.689 --> 00:00:36.702
+race distances.
 
-00:00:37.954 --> 00:00:39.487
-complete with finish timings,
+00:00:36.901 --> 00:00:39.574
+Switch to Training Plan Evaluation to grade each race
 
-00:00:39.621 --> 00:00:41.963
-target pickers, and direct race links.
+00:00:39.614 --> 00:00:42.828
+block—like like your 2XU Half Marathon or Gold Coast
 
-00:00:42.930 --> 00:00:45.521
-Inside every race card sits the new Training Block
+00:00:42.868 --> 00:00:44.777
+Marathon—across across ramp rate,
 
-00:00:45.561 --> 00:00:45.987
-Audit.
+00:00:44.991 --> 00:00:46.664
+pace fit, and recovery.
 
-00:00:46.190 --> 00:00:48.209
-It correlates race-day performance against your
+00:00:47.520 --> 00:00:50.004
+Training Plans now split cleanly into Active,
 
-00:00:48.249 --> 00:00:50.520
-preceding build—covering covering weekly volume,
+00:00:50.044 --> 00:00:51.929
+Future, and Archive tabs.
 
-00:00:50.618 --> 00:00:52.068
+00:00:52.128 --> 00:00:55.263
+Open any archived marathon to review execution stats,
+
+00:00:55.312 --> 00:00:56.914
+a five-coach consensus grade,
+
+00:00:57.045 --> 00:00:59.529
+and concrete lessons to carry forward into your active
+
+00:00:59.569 --> 00:00:59.980
+build.
+
+00:01:00.840 --> 00:01:03.359
+Over in Integrations, the Automatic Post-Run Webhook
+
+00:01:03.399 --> 00:01:05.824
+Pipeline listens for new Strava uploads and chains
+
+00:01:05.864 --> 00:01:08.842
+splits, weather, and gear into COROS lap matching and
+
+00:01:08.882 --> 00:01:11.590
+Gemini AI Coach—plus plus hardened COROS sync
+
+00:01:11.630 --> 00:01:14.317
+diagnostics and readable workout prescriptions.
+
+00:01:15.170 --> 00:01:18.326
+On Lifetime Races, a slim expandable quest strip tracks
+
+00:01:18.366 --> 00:01:20.955
+your Abbott World Marathon Majors seven-star chase
+
+00:01:20.995 --> 00:01:23.848
+alongside your Singapore Marathon home legacy,
+
+00:01:23.991 --> 00:01:26.702
+complete with finish timings and direct race links.
+
+00:01:27.550 --> 00:01:30.493
+Inside every race card sits a calibrated Training Block
+
+00:01:30.534 --> 00:01:32.053
+Audit mapping weekly volume,
+
+00:01:32.173 --> 00:01:33.598
 clock and heat overlap,
 
-00:00:52.166 --> 00:00:55.449
-qualifying long runs, calibrated taper ratios,
+00:01:33.694 --> 00:01:37.077
+qualifying long runs, final two-week taper ratios,
 
-00:00:55.523 --> 00:00:57.532
-and a de-biased Gemini forensic audit.
+00:01:37.149 --> 00:01:39.164
+and a de-biased Gemini forensic review.
 
-00:00:58.480 --> 00:01:01.452
-Opening any race in Individual Run Analysis no longer
+00:01:40.030 --> 00:01:42.985
+Finally, individual race runs show exact historical
 
-00:01:01.492 --> 00:01:03.644
-mislabels laps as workout recoveries.
+00:01:43.025 --> 00:01:45.143
+shoe mileage at the time of the race and replace
 
-00:01:03.847 --> 00:01:06.926
-Instead, Race Phase Breakdown grades each battleground
+00:01:45.183 --> 00:01:48.103
+mislabeled recovery laps with a dedicated Race Phase
 
-00:01:06.966 --> 00:01:09.594
-from Opening Restraint through The Wall and Final Push,
+00:01:48.143 --> 00:01:50.379
+Breakdown from Opening Restraint through The Wall and
 
-00:01:09.656 --> 00:01:12.582
-with instant toggles for halves and 5K checkpoints.
+00:01:50.419 --> 00:01:51.290
+Final Push.
 
-00:01:13.550 --> 00:01:16.534
-Finally, the Shoe Worn card now shows exact historical
-
-00:01:16.574 --> 00:01:19.058
-mileage at the time of the run next to current lifetime
-
-00:01:19.098 --> 00:01:22.343
-wear, keeping both your race review and Gemini AI Coach
-
-00:01:22.383 --> 00:01:24.748
-grounded in how fresh the shoe actually was on race
-
-00:01:24.788 --> 00:01:25.154
-day.
-
-00:01:25.357 --> 00:01:26.604
+00:01:51.489 --> 00:01:52.726
 That wraps up Day 3!
