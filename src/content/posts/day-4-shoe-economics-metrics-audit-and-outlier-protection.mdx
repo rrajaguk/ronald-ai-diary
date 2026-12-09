@@ -1,0 +1,185 @@
+---
+title: "Day 4: Full Shoe Economics, Per-Run Depreciation, Metrics Audit & Outlier Guards"
+description: "Day 4 on VibeRun (PRs #52–#57): SG shoe economics & S$/km, Gemini MSRP auto-lookup & inline editor, per-run shoe depreciation, private-run YTD & timezone fixes, and outlier-safe predictions."
+pubDatetime: 2026-12-09T17:00:00+08:00
+timezone: "Asia/Singapore"
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - strava
+  - ai
+  - dataviz
+---
+
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
+
+Day 4 turned **VibeRun**'s shoe closet into a complete end-to-end economics tracker—pairing **Singapore launch dates, retail prices, and discount savings** with **one-click AI retail lookup**, an **inline receipt editor**, and **per-run shoe depreciation costs** across every workout. Alongside the new gear features, a deep metrics audit fixed missing private runs, local-timezone week drift, polluted Zone 2 averages, and outlier-skewed AI race predictions.
+
+> **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
+
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
+>
+  <Fragment slot="heading">
+
+## Part 1: What's New (For Everyone)
+
+  </Fragment>
+
+Watch a narrated walkthrough (with subtitles) of everything shipped across Day 4:
+
+<figure class="my-6">
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster="/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/demo-poster.webp"
+    class="border-border w-full rounded-xl border shadow-sm"
+  >
+    <source
+      src="/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/day-4-walkthrough-demo.mp4"
+      type="video/mp4"
+    />
+    <track
+      kind="subtitles"
+      src="/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/day-4-walkthrough-demo.vtt"
+      srclang="en"
+      label="English"
+    />
+    Your browser does not support embedded MP4 videos. You can{" "}
+    <a href="/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/day-4-walkthrough-demo.mp4">
+      download the Day 4 walkthrough video here
+    </a>
+    .
+  </video>
+  <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+    Narrated live walkthrough with subtitles — Fleet Shoe Economics &amp; S$/km
+    sorting, Gemini MSRP auto-lookup &amp; inline receipt editor, per-run shoe
+    depreciation, Dashboard metrics accuracy, and outlier-protected AI race
+    predictions (recorded on preview sample runs).
+  </figcaption>
+</figure>
+
+### Running Shoe Economics: Real Cost per Kilometer & Bargain Tracking
+
+If you love running shoes—especially waiting for discounts on carbon racers—it is surprisingly hard to tell which pairs actually delivered the best value per kilometer. **Running Shoe Rotation** now pairs every shoe with its **Singapore launch date**, **retail price**, and **actual purchase receipt** to surface three new fleet-wide headline cards:
+
+- **Fleet Cost / km:** Compares your real cost per kilometer against what the same fleet would have cost at full retail price.
+- **Saved via Discounts:** Totals how much patience saved across receipt-matched pairs, along with your average discount percentage.
+- **Avg Wait After SG Launch:** Shows how many months you typically wait after a shoe launches in Singapore before buying it on sale.
+
+![Running Shoe Rotation overview displaying Fleet Cost per km, Saved via Discounts, and Average Wait After SG Launch summary cards](/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/shoes-economics-overview.webp)
+
+Two new sort modes turn the shoe wall into an instant value leaderboard:
+
+- **Sort by Best Value (S$/km):** Surfaces high-mileage workhorses delivering the lowest cost per kilometer—with each card showing retail price, actual purchase price, discount badge, and launch-to-purchase wait time.
+
+![Active running shoes sorted by Best Value per kilometer showing retail price, actual purchase price, discount percentage, and launch wait time](/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/shoes-best-value-cards.webp)
+
+- **Sort by Highest Savings (S$):** Highlights the biggest bargains in the closet, showing exactly how much was saved on flagship super trainers and marathon racers.
+
+![Active running shoes sorted by Highest Savings showing total dollars saved and discount percentages on flagship trainers and race shoes](/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/shoes-highest-savings-cards.webp)
+
+### One-Click Retail Lookup & Inline Receipt Editor
+
+Whenever a new pair of shoes lands in your rotation, you no longer need to hunt down retail prices or edit spreadsheets manually. Missing Singapore launch dates and retail prices are automatically looked up for you, and tapping **Edit** on any shoe card opens an inline **Pricing & Receipt** form with one-click **Auto-lookup SG MSRP** plus fields for purchase date, price paid, store, multi-pair entries, and notes.
+
+![Shoe card showing the open inline Edit Pricing and Receipt editor with Auto-lookup SG MSRP button and receipt fields](/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/shoes-inline-price-editor.webp)
+
+### Per-Run Shoe Depreciation Cost on Every Workout
+
+Shoe economics now follow you straight into your **Run Log** and individual run pages. A new **Shoe Cost** summary card totals the shoe wear across any filtered set of runs, while every run row displays an estimated per-run shoe cost—so you can immediately compare a S$0.61 daily trainer jog against a S$7.38 carbon super-shoe long run.
+
+![Run Log displaying the new Shoe Cost summary card alongside per-run shoe depreciation estimates on each workout row](/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/runs-shoe-depreciation-cost.webp)
+
+Opening any individual run places that exact **Run cost** right inside the **Shoe Worn** card alongside the shoe's per-kilometer lifespan rate and historical mileage at the time of the run.
+
+![Individual Run Analysis showing the Shoe Worn card with Run cost and per-kilometer lifespan rate](/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/run-detail-shoe-cost.webp)
+
+### Cleaner Dashboard Numbers: Private Runs, Local Weeks & Pure Zone 2
+
+A full audit of the home dashboard caught and fixed three quiet inaccuracies that add up over a training cycle:
+
+- **Every Run Counts Toward Year-to-Date Totals:** Private and followers-only workouts are now included cleanly in **YTD Runs** and cycling totals instead of being silently dropped.
+- **True Local Weeks & Recent 7 Days:** Early-morning or late-night runs no longer drift into the wrong calendar week or year, and the **Recent 7 Days** card now uses an exact rolling window.
+- **Unpolluted Zone 2 Pace:** Races and structured interval workouts are excluded from **Recent Zone 2** and **Zone 2 Pace Progression**, so your aerobic base trend reflects genuinely easy running.
+
+![VibeRun Dashboard showing accurate Recent 7 Days, Recent Zone 2, and YTD Runs cards above the local-timezone Weekly Distance chart](/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/dashboard-metrics-accuracy.webp)
+
+### Outlier-Protected AI Race Predictions
+
+Even experienced runners occasionally have a compromised race—whether from heat, illness, cramping, or pacing a friend. The **AI Running Coaches** lab now protects its 4-distance race predictions from compromised or outlier race finishes, keeping all five coaching models grounded in your true fitness rather than letting one rough race day distort your upcoming race targets.
+
+![AI Running Coaches Multi-Coach 4-Distance Prediction Matrix showing grounded predictions across five coaching methodologies benchmarked against Lifetime Race PBs and COROS EvoLab](/media/day-4-shoe-economics-metrics-audit-and-outlier-protection/coaches-outlier-protection.webp)
+
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="All 6 merged PRs (#52–#57): Shoe economics, Gemini Search Grounding, per-run depreciation & metrics audit"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+Day 4 shipped **6 merged PRs** on `vibe-site` (`PR #52`–`PR #57`), building an end-to-end shoe economics pipeline—from static ingestion to live Gemini Search Grounding + Neon Postgres persistence and per-run depreciation—paired with three data-integrity fixes across dashboard aggregation, timezone bucketing, and AI prediction pipelines.
+
+### 1. Singapore Shoe Economics & Cost-per-km (`PR #54`)
+
+- **Structured Economics Ingestion:** Enriched `/shoes` with Singapore launch dates (`SG Launch`), official `SG MSRP`, receipt-matched purchase prices (`Bought`), purchase dates, and multi-pair cost aggregation (e.g., `SG MSRP: S$798 (2 pairs)`).
+- **Graceful Fallback for Unmatched Pairs:** Shoes without a matched receipt fall back transparently to `MSRP est.` (`Est. Cost`) so fleet-wide `S$/km` stays honest without hiding missing data, while `Saved via Discounts` and `Avg Wait After SG Launch` strictly scope to receipt-matched pairs.
+- **Fleet KPIs & Value Sorters:** Added three Soft Bento economics summary cards (`FLEET COST / KM` with strikethrough retail baseline, `SAVED VIA DISCOUNTS` with average `% off`, `AVG WAIT AFTER SG LAUNCH` with matched-pair `S$/km`) plus `Sort: Best Value (S$/km)` and `Sort: Highest Savings (S$)` controls.
+
+### 2. Gemini Search Grounding SG MSRP Auto-Lookup & Inline Price Editor (`PR #57`)
+
+- **DB-Backed Pricing Overrides:** Added Neon Postgres persistence so manual receipt edits and AI-discovered retail prices survive syncs and redeploys without touching hardcoded fixtures.
+- **Auto-Population on Load + On-Demand Lookup:** Missing Singapore MSRP and launch dates auto-populate on load via **Gemini Search Grounding**, while the inline `EDIT PRICING & RECEIPT` form on every `/shoes` card exposes a one-click `✨ Auto-lookup SG MSRP` button alongside `SG Launch (YYYY-MM)`, `SG MSRP / pair (S$)`, `Purchase Date`, `Price Paid`, `Merchant`, `Pairs on Entry`, and `Notes`.
+
+### 3. Hybrid Per-Run Shoe Depreciation Cost (`PR #56`)
+
+- **Why Hybrid Depreciation Matters:** Naive `purchase_price / logged_km` breaks on fresh shoes (a 14 km shakedown run in a S$229 trainer shouldn't claim S$229 of wear in a single morning), whereas pure `purchase_price / expected_lifespan` understates cost if a pair gets retired early. A hybrid depreciation rate (`effective_cost / max(expected_lifespan_km, actual_km)` for active shoes, switching to realized cost-per-km when retired) keeps per-run estimates realistic across both brand-new and heavily worn pairs.
+- **Surfaced Across `/runs` & `/runs/[id]`:** Added a `SHOE COST` KPI card (`S$30` · `S$0.11/km · 15 runs`) to `/runs` that updates dynamically with any filter (year, shoe, HR zone, workout type), per-row `~S$X.XX est.` badges, and a `Run cost` pill + lifespan rate (`S$0.06/km · 650 km lifespan`) inside the `SHOE WORN` card on `/runs/[id]`.
+
+### 4. YTD Totals From Synced Activities — Including Private & Followers-Only Runs (`PR #53`)
+
+- **Root Cause:** Strava's athlete stats summary endpoint omits `only_me` (private) and `followers_only` activities from its pre-aggregated YTD counters, causing the Dashboard's `YTD Runs` and ride totals to undercount whenever workouts weren't marked `Everyone`.
+- **Fix:** Recomputed YTD run & ride totals directly from the synced activities table in Neon Postgres so private, followers-only, and public sessions are all counted consistently across `/` and `/runs`.
+
+### 5. Metrics Accuracy Audit: Local Timezones, Rolling 7D & Zone 2 Filtering (`PR #55`)
+
+- **Timezone Week/Year Shifting:** Fixed UTC vs. local-date conversion bugs where early-morning Singapore runs (`UTC+8`, e.g., 5:00–7:59 AM SGT) fell onto the previous UTC day—shifting Monday runs into the prior ISO week or Jan 1 runs into the previous year.
+- **Exact Recent 7 Days Window:** Normalized the `Recent 7 Days` dashboard window so boundary runs are neither double-counted nor dropped early.
+- **Zone 2 Race & Interval Filtering:** Hardened `Recent Zone 2` and `Zone 2 Pace Progression` selectors to exclude races (`workout_type === 1`) and structured workouts/intervals (`workout_type === 3` or high-intensity spikes), matching the stricter easy-run filter introduced for shoes in `PR #42`.
+
+### 6. Outlier & Compromised Race Protection in `/coaches` (`PR #52`)
+
+- **Problem:** A single blown-up or paced race (e.g., running an easy marathon with a friend or bonking in extreme heat) could drag down recent-race-anchored predictions across the 5-coach matrix in `/coaches`.
+- **Fix:** Added outlier/compromised-race protection in the multi-coach prediction pipeline so anomalous race finishes cannot poison deterministic 5K / 10K / Half Marathon / Marathon estimates or distort coach consensus.
+
+> [!tip] Audit your denominators, timezones, and filters early
+> Every bug fixed in `PR #52`, `PR #53`, and `PR #55` looked "plausible enough" at a glance—slightly lower YTD km, a Monday morning run landing on Sunday night UTC, an interval session nudging Zone 2 pace faster, or one rough race pulling predictions down. Catching silent metric drift matters far more than adding another chart.
+
+### Day 4 Architecture Snapshot (6 Merged PRs)
+
+```text file="day-4-architecture.txt"
+Shoe Economics & Data Integrity Layer (`PR #52–#57`)
+  ├── /shoes     (`PR #54`, `#57`) → SG Launch + MSRP + receipts → Gemini Search Grounding auto-lookup + inline DB editor + S$/km & Savings sorters
+  ├── /runs      (`PR #56`)        → Hybrid per-run shoe depreciation (`SHOE COST` filtered KPI + per-row `~S$X.XX est.` badges)
+  ├── /runs/[id] (`PR #56`)        → `Run cost` + `S$/km · lifespan` surfaced inside `SHOE WORN` alongside point-in-time mileage
+  ├── /          (`PR #53`, `#55`) → Synced-table YTD totals (incl. private runs), local-timezone ISO weeks, exact 7D window & pure Zone 2
+  └── /coaches   (`PR #52`)        → Outlier/compromised race guardrails protecting deterministic 5-coach 4-distance predictions
+```
+
+### Day 4 Takeaway
+
+1. **End-to-end economics beats static spreadsheets:** Combining receipt ingestion (`PR #54`), Gemini Search Grounding auto-lookup + DB editing (`PR #57`), and per-run depreciation (`PR #56`) makes every future shoe added on Strava self-updating from day one.
+2. **Don't blindly trust upstream summary endpoints:** Strava's aggregate stats quietly exclude non-public workouts (`PR #53`); computing KPIs from your own synced source of truth eliminates silent discrepancies.
+3. **Timezone and outlier bugs compound quietly:** Fixing UTC-to-local week boundaries (`PR #55`), keeping races/intervals out of Zone 2 (`PR #55`), and shielding coaches from outlier races (`PR #52`) makes every downstream AI prompt and dashboard card meaningfully sharper.
+
+</CollapsibleSection>

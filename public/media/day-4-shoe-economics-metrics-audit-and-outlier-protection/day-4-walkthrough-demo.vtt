@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.690
+Welcome to Day 4 of VibeRun.
+
+00:00:01.890 --> 00:00:04.397
+Today's six updates turn shoe economics into an
+
+00:00:04.437 --> 00:00:06.543
+end-to-end system—adding adding Singapore retail
+
+00:00:06.583 --> 00:00:09.258
+savings, Gemini MSRP auto-lookup,
+
+00:00:09.449 --> 00:00:10.744
+an inline receipt editor,
+
+00:00:10.887 --> 00:00:12.796
+per-run shoe depreciation costs,
+
+00:00:12.892 --> 00:00:14.294
+a dashboard metrics audit,
+
+00:00:14.566 --> 00:00:16.605
+and outlier-safe AI predictions.
+
+00:00:17.450 --> 00:00:20.181
+First, Running Shoe Rotation now tracks Singapore
+
+00:00:20.221 --> 00:00:22.186
+launch dates, retail prices,
+
+00:00:22.226 --> 00:00:23.463
+and actual receipts.
+
+00:00:23.662 --> 00:00:26.322
+At the top, you immediately see your real fleet cost
+
+00:00:26.362 --> 00:00:28.035
+per kilometer versus retail,
+
+00:00:28.178 --> 00:00:30.052
+total savings from waiting for discounts,
+
+00:00:30.171 --> 00:00:32.021
+and your average wait time after launch.
+
+00:00:32.880 --> 00:00:35.390
+Every shoe card displays its per-kilometer cost,
+
+00:00:35.486 --> 00:00:37.643
+discount percentage, and launch wait time.
+
+00:00:37.842 --> 00:00:40.396
+Sort by Best Value to spot workhorses running under
+
+00:00:40.436 --> 00:00:41.838
+twenty cents per kilometer,
+
+00:00:42.040 --> 00:00:44.252
+or switch to Highest Savings to highlight your biggest
+
+00:00:44.292 --> 00:00:45.435
+super-shoe bargains.
+
+00:00:46.290 --> 00:00:48.376
+Keeping prices up to date is effortless.
+
+00:00:48.575 --> 00:00:51.283
+Tap Edit on any shoe card to open the inline receipt
+
+00:00:51.323 --> 00:00:53.452
+editor—complete complete with one-click Gemini Search
+
+00:00:53.492 --> 00:00:55.870
+auto-lookup for Singapore launch dates and retail
+
+00:00:55.910 --> 00:00:58.208
+prices, plus fields for purchase date,
+
+00:00:58.315 --> 00:01:01.121
+price paid, merchant, and multi-pair entries.
+
+00:01:01.980 --> 00:01:04.997
+Shoe economics now flow directly into every workout.
+
+00:01:05.197 --> 00:01:06.221
+On the Run Log,
+
+00:01:06.388 --> 00:01:08.812
+a new Shoe Cost card totals your filtered runs while
+
+00:01:08.852 --> 00:01:11.657
+each row shows its hybrid shoe depreciation estimate.
+
+00:01:11.859 --> 00:01:14.673
+Open any run to see that exact cost right alongside its
+
+00:01:14.713 --> 00:01:15.643
+lifespan rate.
+
+00:01:16.500 --> 00:01:17.678
+Back on the Dashboard,
+
+00:01:17.868 --> 00:01:20.272
+a metrics audit fixed three quiet bugs at once.
+
+00:01:20.471 --> 00:01:22.695
+Year-to-date totals now include private and
+
+00:01:22.735 --> 00:01:25.573
+followers-only runs, weekly charts align cleanly to
+
+00:01:25.613 --> 00:01:28.297
+your local timezone, and Zone 2 pace progression
+
+00:01:28.337 --> 00:01:30.611
+filters out races and interval workouts.
+
+00:01:31.470 --> 00:01:33.968
+Finally, in the AI Running Coaches lab,
+
+00:01:34.111 --> 00:01:36.571
+race predictions are now shielded from compromised or
+
+00:01:36.611 --> 00:01:39.260
+outlier race finishes—keeping keeping all five coaching
+
+00:01:39.300 --> 00:01:41.681
+models grounded even after a rough race day.
+
+00:01:41.880 --> 00:01:43.152
+That wraps up Day 4!
