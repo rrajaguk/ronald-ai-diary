@@ -1,0 +1,85 @@
+---
+title: "Day 5: Weight Tracking Source Preference (COROS vs. Strava)"
+description: "Day 5 on VibeRun (PR #58): Choose COROS EvoLab or Strava as your single source of truth for body weight across the Dashboard and AI Coach, with automatic fallback."
+pubDatetime: 2026-12-10T09:00:00+08:00
+timezone: "Asia/Singapore"
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - coros
+  - strava
+  - ai
+---
+
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
+
+Day 5 kicks off by eliminating a quiet mismatch when training across two connected running ecosystems: your body weight drifting out of sync between **COROS** and **Strava**. A new **Weight Tracking Source** preference lets you pick which app owns your active body weight across both the **Dashboard** and **AI Coach** analyses, with seamless automatic fallback if the chosen app hasn't synced a weight yet.
+
+> **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
+
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Screenshots & what's new — no tech jargon"
+>
+  <Fragment slot="heading">
+
+## Part 1: What's New (For Everyone)
+
+  </Fragment>
+
+### Pick One Source of Truth for Body Weight
+
+When you sync smart scales or weigh-ins into **COROS** while logging runs on **Strava**, it is easy for one profile to hold an older weight than the other. Under **Integrations & Sync**, a new **Weight Tracking Source** selector lets you choose **COROS** or **Strava** with a single tap—showing each app's current synced weight side by side plus an active badge confirming which reading is live.
+
+- **One-Click Source Toggle:** Switch between your **COROS EvoLab** profile weight and your **Strava** athlete profile weight anytime without losing either record.
+- **Automatic Fallback:** If your preferred app does not have a weight synced yet, **VibeRun** automatically falls back to the other connected source so your stats never go blank.
+
+![Integrations and Sync hub showing the new Weight Tracking Source selector comparing COROS at 71.2 kg and Strava at 68.5 kg](/media/day-5-weight-tracking-source-preference/integrations-weight-source.webp)
+
+### Consistent Weight Across Dashboard & AI Coaching
+
+Once selected, your chosen weight updates immediately in the **Dashboard** header and flows into every **AI Coach** review—keeping fueling notes, efficiency context, and fitness discussions anchored to the exact body weight you actually maintain.
+
+![VibeRun Dashboard header reflecting the active 71.2 kg weight synced from COROS right next to the training log title](/media/day-5-weight-tracking-source-preference/dashboard-active-weight.webp)
+
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="PR #58: Unified weight source preference, fallback resolution & AI Coach alignment"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+Day 5 opens with **PR #58** on `vibe-site` (`feat(integrations): add Weight Tracking Source preference (COROS vs Strava) across Dashboard and AI Coach`).
+
+### 1. Weight Tracking Source Preference & Deterministic Fallback (`PR #58`)
+
+- **Problem:** Runners who update body weight regularly in COROS (or via a smart scale synced into COROS EvoLab) often leave their Strava athlete profile weight stale. Previously, the Dashboard header (`68.5 kg`) and AI Coach prompts defaulted to Strava's athlete profile weight even when newer COROS weight telemetry (`71.2 kg`) was already synced.
+- **Settings UI on `/integrations`:** Added a dedicated `Weight Tracking Source` card right below the Strava and COROS connection cards, displaying both candidate readings (`COROS · 71.2 kg` vs. `Strava · 68.5 kg`), an `Active: 71.2 kg (COROS)` status pill, and a single-click radio selector.
+- **Shared Resolver Across Dashboard & AI Coach:** Centralized active-weight resolution behind the user preference with graceful fallback (`preferredSourceWeight ?? alternateSourceWeight`) so `/` and AI Coach prompts always consume the exact same canonical body weight without ever rendering an empty state when a new user only has one source connected.
+
+> [!tip] Make multi-source conflict resolution explicit
+> Whenever two integrations supply overlapping profile fields (weight, heart-rate zones, resting HR, or workout structure), pick an explicit user-facing source-of-truth toggle with automatic fallback rather than hardcoding precedence in scattered components.
+
+### Day 5 Architecture Snapshot (In Progress — 1 Merged PR So Far)
+
+```text file="day-5-architecture.txt"
+Multi-Source Profile Resolution (`PR #58`)
+  ├── /integrations → Weight Tracking Source selector (`COROS` vs `Strava`) + active badge & live comparison
+  ├── Resolver      → `preferredSource` with automatic fallback if selected provider has no synced weight
+  ├── /             → Dashboard profile weight pill synced to active source (`71.2 kg` from COROS)
+  └── AI Coach      → Uses identical resolved body weight across coaching prompts & context
+```
+
+### Day 5 Takeaway
+
+1. **Multi-integration apps need explicit source-of-truth controls:** Strava stays the canonical run log, while COROS often holds fresher biometric profile data—letting the athlete pick which source owns body weight keeps both the UI and AI coaching honest.
+
+</CollapsibleSection>
