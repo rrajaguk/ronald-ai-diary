@@ -1,6 +1,6 @@
 ---
-title: "Day 5: Weight Tracking Source Preference (COROS vs. Strava)"
-description: "Day 5 on VibeRun (PR #58): Choose COROS EvoLab or Strava as your single source of truth for body weight across the Dashboard and AI Coach, with automatic fallback."
+title: "Day 5: Football Matchday Run Planner, Gemini Shoe Advisor, Adaptive Mobile Dock & Dark Mode"
+description: "Day 5 on VibeRun (12 merged PRs, #58–#69): Football matchday conflict planner + COROS watch sync, Gemini Shoe Advisor, adaptive mobile bottom dock, compact KPIs, dark-mode contrast & collapsible sync."
 pubDatetime: 2026-12-10T09:00:00+08:00
 timezone: "Asia/Singapore"
 featured: true
@@ -8,13 +8,13 @@ draft: false
 tags:
   - vibecoding
   - coros
+  - gemini
   - strava
-  - ai
 ---
 
 import CollapsibleSection from "@/components/CollapsibleSection.astro";
 
-Day 5 kicks off by eliminating a quiet mismatch when training across two connected running ecosystems: your body weight drifting out of sync between **COROS** and **Strava**. A new **Weight Tracking Source** preference lets you pick which app owns your active body weight across both the **Dashboard** and **AI Coach** analyses, with seamless automatic fallback if the chosen app hasn't synced a weight yet.
+Day 5 grew into a 12-PR polish and intelligence sprint across **VibeRun**—adding a **Football Matchday Conflict Checker** that reschedules early-morning runs around late-night European kickoffs (and syncs swaps straight to your **COROS** watch), a **Gemini Shoe Rotation Advisor**, and a **Weight Tracking Source** toggle. On the design side, the app gained an **adaptive floating mobile bottom dock**, a **compact interactive Dashboard**, **collapsible Integrations cards**, and **sitewide dark-mode contrast** guardrails.
 
 > **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
 
@@ -29,27 +29,56 @@ Day 5 kicks off by eliminating a quiet mismatch when training across two connect
 
   </Fragment>
 
-### Pick One Source of Truth for Body Weight
+### Football Matchday Conflict Checker & One-Tap Watch Rescheduling
 
-When you sync smart scales or weigh-ins into **COROS** while logging runs on **Strava**, it is easy for one profile to hold an older weight than the other. Under **Integrations & Sync**, a new **Weight Tracking Source** selector lets you choose **COROS** or **Strava** with a single tap—showing each app's current synced weight side by side plus an active badge confirming which reading is live.
+If you live in Asia and follow European football, a 1:30 AM or 4:00 AM kickoff can wreck a 4:30 AM marathon training run. **VibeRun** now pulls live fixtures for your followed clubs and flags every clash directly on the **Daily Briefing** and **Training Plans** calendar:
 
-- **One-Click Source Toggle:** Switch between your **COROS EvoLab** profile weight and your **Strava** athlete profile weight anytime without losing either record.
-- **Automatic Fallback:** If your preferred app does not have a weight synced yet, **VibeRun** automatically falls back to the other connected source so your stats never go blank.
+- **Guilt-Free Rest Days vs. Direct Clashes:** Rest-day fixtures show a green *"enjoy guilt-free"* badge, while real morning workout clashes surface a clear **Direct Clash** warning showing how little sleep separates full-time from your planned run.
+- **Smart Reschedule & COROS Watch Sync:** Choose to swap a clashing run onto a nearby rest day, shift it to the evening, or keep the morning slot and watch a replay—and push approved day swaps straight to your **COROS** watch with a two-step confirmation so your watch workout schedule stays in sync.
 
-![Integrations and Sync hub showing the new Weight Tracking Source selector comparing COROS at 71.2 kg and Strava at 68.5 kg](/media/day-5-weight-tracking-source-preference/integrations-weight-source.webp)
+![Training Plan day card displaying a Direct Clash alert for a 1:30 AM Liverpool vs Tottenham Hotspur kickoff with one-tap options to move the run to Monday's rest day or Sunday evening](/media/day-5-weight-tracking-source-preference/plan-matchday-direct-clash.webp)
 
-### Consistent Weight Across Dashboard & AI Coaching
+### Gemini Shoe Rotation Advisor & Streamlined Fleet Card
 
-Once selected, your chosen weight updates immediately in the **Dashboard** header and flows into every **AI Coach** review—keeping fueling notes, efficiency context, and fitness discussions anchored to the exact body weight you actually maintain.
+Before buying another pair on sale, **Running Shoe Rotation** now features a dedicated **Advisor** tab powered by **Gemini**:
 
-![VibeRun Dashboard header reflecting the active 71.2 kg weight synced from COROS right next to the training log title](/media/day-5-weight-tracking-source-preference/dashboard-active-weight.webp)
+- **Honest Buy vs. Hold Verdict:** Audits your upcoming race blocks and workout mix against the remaining lifespan in your active shoes, giving you a clear recommendation plus Singapore discount targets.
+- **Cleaner Fleet Summary & Retire Soon Filter:** Seven stacked summary boxes are now unified into one crisp five-metric fleet card, **Rotation Usage Analysis** starts collapsed to cut visual noise, and a new **Retire Soon** chip filters straight to shoes nearing end-of-life.
+
+![Running Shoe Rotation page featuring the unified five-metric fleet summary card, Retire Soon filter, and the dedicated Gemini Shoe Advisor tab](/media/day-5-weight-tracking-source-preference/shoes-gemini-advisor-compact.webp)
+
+### Compact Dashboard Bento & Crisp Dark Mode
+
+The home screen got tighter and calmer without losing a single number:
+
+- **Interactive Volume Card:** Four separate stat boxes now combine into one interactive **7D / YTD / All** volume card paired right beside **Recent Zone 2**, above a quieter **Readiness & EvoLab** bar.
+- **Sitewide Dark-Mode Contrast:** Tinted cards, pills, and amber warning badges across light and dark themes now maintain sharp, effortless readability.
+
+![VibeRun Dashboard showing the Daily Briefing with upcoming football matchday status, the compact 7D/YTD/All volume and Zone 2 row, and the quiet Readiness strip](/media/day-5-weight-tracking-source-preference/dashboard-compact-bento-light.webp)
+
+![VibeRun Dashboard in Dark Mode showcasing crisp contrast across tinted Rose Blush, Emerald, and Navy surfaces](/media/day-5-weight-tracking-source-preference/dashboard-dark-contrast.webp)
+
+### Adaptive Mobile Bottom Dock & Decluttered Mobile Views
+
+On phones, **VibeRun** now feels like a native app:
+
+- **Floating Sticky Bottom Dock That Learns Your Habits:** Replaces the bulky top navigation grid with a thumb-friendly bottom dock where the middle shortcuts automatically adapt based on the pages you visit most over the past week.
+- **Less Clutter on Small Screens:** On mobile, the **Run Log** hides the five-card summary header and redundant count text so you jump straight into filters and recent runs.
+
+![Three mobile views side by side showing the Light Dashboard, Dark Mode Dashboard, and decluttered Run Log anchored by the floating adaptive bottom dock](/media/day-5-weight-tracking-source-preference/mobile-adaptive-dock-trio.webp)
+
+### Weight Source Preference & Collapsible Integrations
+
+Under **Integrations & Sync**, all six connection cards—**Strava**, **COROS**, **Weight Tracking Source**, **Football Matchday Feed**, **Gemini Backfill**, and the **Automatic Post-Run Pipeline**—now collapse cleanly by default with a one-tap **Expand all** toggle. You can also choose whether **COROS** or **Strava** provides your active body weight across the Dashboard and AI Coach (with automatic fallback if one source has no weight synced yet), and **Sign out** now lives neatly in Integrations instead of repeating on every header.
+
+![Integrations and Sync hub showing all six collapsible bento cards including Weight Tracking Source active on COROS and Football Matchday Feed tracking fixtures](/media/day-5-weight-tracking-source-preference/integrations-collapsible-bento.webp)
 
 </CollapsibleSection>
 
 <CollapsibleSection
   panelId="part-2-panel"
   badge="For Engineers"
-  subtitle="PR #58: Unified weight source preference, fallback resolution & AI Coach alignment"
+  subtitle="All 12 merged PRs (#58–#69): Matchday COROS sync, Gemini Advisor, adaptive dock & contrast guardrails"
 >
   <Fragment slot="heading">
 
@@ -57,29 +86,51 @@ Once selected, your chosen weight updates immediately in the **Dashboard** heade
 
   </Fragment>
 
-Day 5 opens with **PR #58** on `vibe-site` (`feat(integrations): add Weight Tracking Source preference (COROS vs Strava) across Dashboard and AI Coach`).
+Day 5 shipped **12 merged PRs** on `vibe-site` (`PR #58`–`PR #69`), spanning multi-source profile resolution, ESPN fixture conflict planning with COROS MCP watch rescheduling, an AI shoe advisor migrated off retired Gemini models, usage-adaptive mobile navigation, and sitewide dark-mode contrast enforcement.
 
-### 1. Weight Tracking Source Preference & Deterministic Fallback (`PR #58`)
+### 1. Football Matchday Conflict Checker & COROS Watch Rescheduling (`PR #60`, `#65`)
 
-- **Problem:** Runners who update body weight regularly in COROS (or via a smart scale synced into COROS EvoLab) often leave their Strava athlete profile weight stale. Previously, the Dashboard header (`68.5 kg`) and AI Coach prompts defaulted to Strava's athlete profile weight even when newer COROS weight telemetry (`71.2 kg`) was already synced.
-- **Settings UI on `/integrations`:** Added a dedicated `Weight Tracking Source` card right below the Strava and COROS connection cards, displaying both candidate readings (`COROS · 71.2 kg` vs. `Strava · 68.5 kg`), an `Active: 71.2 kg (COROS)` status pill, and a single-click radio selector.
-- **Shared Resolver Across Dashboard & AI Coach:** Centralized active-weight resolution behind the user preference with graceful fallback (`preferredSourceWeight ?? alternateSourceWeight`) so `/` and AI Coach prompts always consume the exact same canonical body weight without ever rendering an empty state when a new user only has one source connected.
+- **Configurable Multi-Club Feed (`PR #60`):** Added an ESPN-backed **Football Matchday Feed** configuration card on `/integrations` (supporting up to 8 followed clubs across Premier League, UCL, La Liga, Bundesliga, Serie A & domestic cups) and wired minimal Layout #1 matchday badges into `/` (`DAILY BRIEFING`) and `/plan` (both the week dropdown `· ⚽` markers and individual day cards).
+- **Direct Clash Detection:** Computes exact match end times in `Asia/Singapore` against planned early-morning runs (e.g., 1:30–3:30 AM kickoff leaving ~1.0h before a 4:30 AM run) and surfaces structured actions (`Move to Rest Day`, `Run Evening`, `Keep Morning · Watch Replay`).
+- **Two-Step COROS MCP Watch Reschedule (`PR #65`):** Wired day-swap reschedules directly into COROS via MCP behind a blocking two-step `Confirm → Sync` modal so accidental taps never mutate the athlete's live watch calendar mid-flight.
 
-> [!tip] Make multi-source conflict resolution explicit
-> Whenever two integrations supply overlapping profile fields (weight, heart-rate zones, resting HR, or workout structure), pick an explicit user-facing source-of-truth toggle with automatic fallback rather than hardcoding precedence in scattered components.
+### 2. Gemini Shoe Rotation Advisor, Model Migration & Compact Fleet UI (`PR #59`, `#66`, `#68`)
 
-### Day 5 Architecture Snapshot (In Progress — 1 Merged PR So Far)
+- **Dedicated `✨ Advisor` Tab (`PR #59`):** Moved the plan-aware Gemini Shoe Rotation Advisor into its own tab inside `/shoes`, auditing upcoming race blocks and workout types against active shoe remaining mileage with Singapore discount targets.
+- **Gemini Model Migration (`PR #68`):** Migrated both the Gemini Shoe Advisor and the SG MSRP Search Grounding lookup off retired `gemini-2.5-flash` so production shoe AI endpoints stay reliable.
+- **Compact Fleet Summary & `Retire Soon` Filter (`PR #59`, `#66`):** Consolidated 7 stacked KPI cards into a single 5-column fleet bento card (`ACTIVE`, `FLEET`, `COST / KM`, `SAVED`, `AVG WAIT`), collapsed `Rotation Usage Analysis` by default, and added a `Retire Soon` filter chip.
+
+### 3. Adaptive Mobile Floating Bottom Dock & Mobile Decluttering (`PR #61`, `#62`, `#64`, `#67`)
+
+- **Floating Sticky Bottom Dock (`PR #61`):** Replaced the wrapping mobile top navigation grid with a 5-slot sticky bottom dock (`Home` pinned in slot 1, `More` drawer in slot 5).
+- **Usage-Adaptive Slots 2–4 With Decay & Hysteresis (`PR #62`):** Dynamically ranks slots 2–4 from rolling 7-day tab visits using exponential time decay and hysteresis thresholds so frequently used tabs surface automatically without thrashing on every single tap.
+- **Mobile Viewport Cleanup (`PR #64`, `#67`):** Hid the 5-card summary bento and `'Showing X runs'` count line on mobile `/runs` (keeping full KPIs on desktop), removed redundant HR filter chips and top summary pills, and scoped the `Sign out` button strictly to `/integrations` (`PR #66`).
+
+### 4. Compact Dashboard, Sitewide Dark-Mode Contrast & Collapsible Integrations (`PR #58`, `#63`, `#66`, `#69`)
+
+- **Weight Tracking Source Preference (`PR #58`):** Added a `COROS` vs. `Strava` body-weight source selector on `/integrations` with deterministic fallback (`preferredSource ?? alternateSource`), keeping `/` (`71.2 kg`) and AI Coach prompts aligned.
+- **Compact Dashboard KPI Row (`PR #63`):** Merged 4 separate Dashboard KPI cards into one interactive `7D | YTD | All` volume card beside `Recent Zone 2`, and toned down the `Readiness & EvoLab` CTA into a quiet `Fitness →` link.
+- **Sitewide Dark-Mode Contrast Guardrails (`PR #66`):** Audited and enforced readable dark-mode text/border contrast across tinted surfaces (especially amber, rose, and emerald bento cards).
+- **Collapsible Integration Bento Cards (`PR #69`):** Made all 6 sections on `/integrations` collapsible (`6 sections · 0 expanded` + `Expand all`) so settings stay scannable on both desktop and mobile.
+
+> [!tip] Use decay + hysteresis whenever UI adapts to behavior
+> Adaptive navigation (`PR #62`) feels magical when it settles on your actual weekly workflow—and infuriating when a single accidental click reorders your muscle memory. Combining 7-day decay with a swap hysteresis margin gives you personalization without jitter.
+
+### Day 5 Architecture Snapshot (12 Merged PRs)
 
 ```text file="day-5-architecture.txt"
-Multi-Source Profile Resolution (`PR #58`)
-  ├── /integrations → Weight Tracking Source selector (`COROS` vs `Strava`) + active badge & live comparison
-  ├── Resolver      → `preferredSource` with automatic fallback if selected provider has no synced weight
-  ├── /             → Dashboard profile weight pill synced to active source (`71.2 kg` from COROS)
-  └── AI Coach      → Uses identical resolved body weight across coaching prompts & context
+Adaptive UX, Matchday Sync & AI Shoe Advisory (`PR #58–#69`)
+  ├── /integrations (`PR #58`, `#60`, `#69`) → 6 collapsible cards: Strava, COROS, Weight Source, ESPN Matchday Feed, Gemini Backfill, Webhook + Sign out
+  ├── /plan         (`PR #60`, `#65`)        → Matchday clash detector + 2-step blocking Confirm → Sync COROS MCP workout swapper
+  ├── /shoes        (`PR #59`, `#66`, `#68`) → Unified 5-metric Fleet card + Retire Soon chip + Gemini Shoe Advisor (migrated off retired 2.5-flash)
+  ├── /             (`PR #58`, `#63`, `#66`) → Interactive 7D|YTD|All + Zone 2 bento, quiet Readiness strip, active weight source & dark-mode contrast
+  └── Mobile Shell  (`PR #61`, `#62`, `#64`, `#67`) → Sticky bottom dock with 7-day decay/hysteresis slots + decluttered mobile /runs
 ```
 
 ### Day 5 Takeaway
 
-1. **Multi-integration apps need explicit source-of-truth controls:** Strava stays the canonical run log, while COROS often holds fresher biometric profile data—letting the athlete pick which source owns body weight keeps both the UI and AI coaching honest.
+1. **Personal apps shine when they bridge real life and training:** Detecting a 1:30 AM Liverpool kickoff before a 4:30 AM run—and pushing the swapped workout straight to a COROS watch (`PR #60`, `#65`)—is the exact kind of hyper-personal workflow off-the-shelf fitness apps never build.
+2. **Subtraction scales better than addition:** Collapsing `/integrations` (`PR #69`), collapsing `Rotation Usage Analysis` (`PR #59`), merging 4 Dashboard cards into an interactive `7D | YTD | All` card (`PR #63`), and hiding mobile summary bloat (`PR #64`, `#67`) made the app feel faster and calmer after 69 PRs of feature growth.
+3. **Stay ahead of AI model deprecations:** Migrating Shoe Advisor and MSRP lookup off retired `gemini-2.5-flash` (`PR #68`) highlights why centralizing model config matters once an app has multiple Gemini features.
 
 </CollapsibleSection>
