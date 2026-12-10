@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.856
+Welcome to Day 5 of VibeRun.
+
+00:00:02.055 --> 00:00:03.975
+Across twenty-six merged updates,
+
+00:00:04.024 --> 00:00:06.944
+today brings a schedule-adapted Route Proposer with GPX
+
+00:00:06.984 --> 00:00:10.249
+export, thirty-two interactive 3D shoe models,
+
+00:00:10.321 --> 00:00:11.876
+configurable Heart Rate Zones,
+
+00:00:11.925 --> 00:00:14.648
+next-run weather, football matchday watch sync,
+
+00:00:14.791 --> 00:00:16.015
+a Gemini Strava editor,
+
+00:00:16.288 --> 00:00:17.843
+and an adaptive mobile dock.
+
+00:00:18.700 --> 00:00:21.526
+First, the Daily Briefing compares morning versus
+
+00:00:21.566 --> 00:00:23.816
+evening weather with a clear Keep Morning verdict.
+
+00:00:24.016 --> 00:00:26.676
+Tap Route and GPX to preview curated park-connector
+
+00:00:26.716 --> 00:00:28.932
+routes from Home matched to your scheduled distance,
+
+00:00:29.086 --> 00:00:31.066
+ask Gemini for extra route ideas,
+
+00:00:31.150 --> 00:00:33.271
+and download watch-ready GPX files.
+
+00:00:34.130 --> 00:00:35.387
+Over in Training Plans,
+
+00:00:35.427 --> 00:00:37.887
+live football fixtures flag early-morning workout
+
+00:00:37.927 --> 00:00:41.083
+clashes—like like a 1:30 AM  Liverpool kickoff before a
+
+00:00:41.123 --> 00:00:42.466
+4:30 AM  run.
+
+00:00:42.665 --> 00:00:44.960
+Tap to swap the run onto a rest day and sync
+
+00:00:44.1000 --> 00:00:46.567
+it straight to your COROS watch.
+
+00:00:47.420 --> 00:00:49.797
+Individual run pages now show start-to-finish
+
+00:00:49.837 --> 00:00:52.451
+temperature and humidity, a compact two-by-two
+
+00:00:52.491 --> 00:00:54.977
+telemetry bento with collapsible deep dives,
+
+00:00:55.212 --> 00:00:57.908
+and an Edit in Strava modal where Gemini drafts titles
+
+00:00:57.948 --> 00:01:00.561
+in four styles with an option to mute recovery runs
+
+00:01:00.601 --> 00:01:01.602
+from the home feed.
+
+00:01:02.470 --> 00:01:03.813
+In Running Shoe Rotation,
+
+00:01:03.885 --> 00:01:06.805
+thirty-two shoes now include bundled 3D models you can
+
+00:01:06.845 --> 00:01:10.358
+spin three hundred sixty degrees inside 3D Studio.
+
+00:01:10.557 --> 00:01:13.394
+Right beside a compact fleet card sits the dedicated
+
+00:01:13.434 --> 00:01:15.859
+Gemini Shoe Advisor tab auditing your training plan
+
+00:01:15.899 --> 00:01:17.206
+against active shoe wear.
+
+00:01:18.070 --> 00:01:20.966
+Integrations and Sync now folds all nine cards cleanly
+
+00:01:21.006 --> 00:01:23.620
+by default, adding Google Health Fitbit Aria scale
+
+00:01:23.660 --> 00:01:26.052
+syncing, a three-way Weight Tracking Source,
+
+00:01:26.183 --> 00:01:29.354
+and configurable Heart Rate Zones across COROS LTHR,
+
+00:01:29.462 --> 00:01:32.379
+Karvonen, and manual cutoffs with a live five-zone
+
+00:01:32.419 --> 00:01:32.983
+preview.
+
+00:01:33.840 --> 00:01:36.677
+On phones, a floating sticky bottom dock replaces the
+
+00:01:36.717 --> 00:01:39.248
+old top grid—adapting adapting its middle tabs from
+
+00:01:39.288 --> 00:01:41.583
+your seven-day habits with smooth decay and
+
+00:01:41.623 --> 00:01:44.543
+hysteresis—while while Run Log hides mobile summary
+
+00:01:44.583 --> 00:01:45.985
+clutter for instant scrolling.
+
+00:01:46.850 --> 00:01:49.581
+Finally, Gemini coaching is now calibrated for
+
+00:01:49.621 --> 00:01:52.367
+Singapore's tropical heat and humidity baseline,
+
+00:01:52.569 --> 00:01:55.256
+backed by centralized external API clients,
+
+00:01:55.352 --> 00:01:58.862
+twenty-four-hour fixture caching, and UTC+8 weight
+
+00:01:58.902 --> 00:01:59.396
+pairing.
+
+00:01:59.595 --> 00:02:00.961
+That wraps up Day 5!

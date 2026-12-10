@@ -1,0 +1,208 @@
+---
+title: "Day 5: Route Proposer & GPX, 32 3D Shoes, HR Zones, Weather & Adaptive Mobile UI"
+description: "Day 5 on VibeRun (26 PRs, #58–#83): Route Proposer & GPX, 32 3D shoe models, configurable HR zones, next-run weather, matchday COROS sync, Strava AI editor & adaptive mobile dock."
+pubDatetime: 2026-12-10T09:00:00+08:00
+timezone: "Asia/Singapore"
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - coros
+  - gemini
+  - strava
+---
+
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
+
+Day 5 turned into a 26-PR milestone that connected every part of training on **VibeRun**—adding a **schedule-adapted Upcoming Route Proposer with GPX export**, **32 interactive 3D shoe models**, **configurable Heart Rate Zones**, an **AM vs. PM Next-Run Weather Report**, **football matchday COROS watch rescheduling**, a **Gemini Strava editor**, and **Google Health smart-scale syncing**. Across the interface, the app gained an **adaptive floating mobile bottom dock**, **compact collapsible bentos**, and **sitewide dark-mode contrast** guardrails.
+
+> **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
+
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
+>
+  <Fragment slot="heading">
+
+## Part 1: What's New (For Everyone)
+
+  </Fragment>
+
+Watch a narrated walkthrough (with subtitles) of everything shipped across Day 5:
+
+<figure class="my-6">
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster="/media/day-5-weight-tracking-source-preference/demo-poster.webp"
+    class="border-border w-full rounded-xl border shadow-sm"
+  >
+    <source
+      src="/media/day-5-weight-tracking-source-preference/day-5-walkthrough-demo.mp4"
+      type="video/mp4"
+    />
+    <track
+      kind="subtitles"
+      src="/media/day-5-weight-tracking-source-preference/day-5-walkthrough-demo.vtt"
+      srclang="en"
+      label="English"
+    />
+    Your browser does not support embedded MP4 videos. You can{" "}
+    <a href="/media/day-5-weight-tracking-source-preference/day-5-walkthrough-demo.mp4">
+      download the Day 5 walkthrough video here
+    </a>
+    .
+  </video>
+  <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+    Narrated live walkthrough with subtitles — Next-Run Weather &amp; Upcoming
+    Route Proposer with GPX download, Football Matchday COROS sync, Gemini
+    Strava editor, 32 interactive 3D shoe models &amp; Shoe Advisor,
+    configurable Heart Rate Zones, Google Health scale sync, and the adaptive
+    mobile dock (recorded on privacy-safe sample data).
+  </figcaption>
+</figure>
+
+### Upcoming Route Proposer, Gemini Route Ideas & One-Tap GPX Download
+
+Deciding *where* to run your exact scheduled distance just became effortless. Right from your **Daily Briefing** and **Training Plans**, tapping **Route & GPX** proposes verified running routes starting from your configured **Home Base**—automatically matched to your upcoming workout distances (whether a 4 km shakeout or a 16 km long run):
+
+- **Interactive Map & Watch-Ready Export:** Preview each route in **Street**, **Satellite**, or **Dark** map modes with kilometer pins, ask **Gemini** for extra route ideas grounded in your recent same-distance runs, and download a ready-to-import **GPX** file for your **COROS** or **Garmin** watch.
+
+![Proposed Routes from Home modal showing scheduled distance pills, three curated route options, Ask Gemini button, interactive map with kilometer pins, and Download GPX button](/media/day-5-weight-tracking-source-preference/routes-proposer-gpx.webp)
+
+### Next-Run Weather Report & Singapore Tropical AI Calibration
+
+Your **Daily Briefing** also embeds a **Next-Run Weather Report** comparing the early-morning window against the evening window—giving you an instant **Keep Morning** (or shift-to-evening) verdict, an expandable hourly breakdown, and a one-tap **Check via Gemini** live check. At the same time, **Gemini AI coaching** is now calibrated to Singapore's tropical heat and humidity baseline so heart-rate drift and heat-adjusted pacing are judged fairly.
+
+![VibeRun Daily Briefing featuring the Next-Run Weather Report comparing AM and PM rain probability, feels-like temperature, humidity, and a Keep Morning verdict with one-tap Check via Gemini](/media/day-5-weight-tracking-source-preference/dashboard-next-run-weather.webp)
+
+### Football Matchday Conflict Checker & One-Tap Watch Rescheduling
+
+If you live in Asia and follow European football, a 1:30 AM or 4:00 AM kickoff can wreck a 4:30 AM marathon training run. **VibeRun** pulls live fixtures for your followed clubs and flags every clash directly on the **Daily Briefing** and **Training Plans** calendar:
+
+- **Guilt-Free Rest Days vs. Direct Clashes:** Rest-day fixtures show a green *"enjoy guilt-free"* badge, while real morning workout clashes surface a clear **Direct Clash** warning showing how little sleep separates full-time from your planned run.
+- **Smart Reschedule & COROS Watch Sync:** Swap a clashing run onto a nearby rest day, shift it to the evening, or keep the morning slot and watch a replay—and push approved day swaps straight to your **COROS** watch with a two-step confirmation so your watch calendar stays in sync.
+
+![Training Plan day card displaying a Direct Clash alert for a 1:30 AM Liverpool vs Tottenham Hotspur kickoff with one-tap options to move the run to Monday's rest day or Sunday evening](/media/day-5-weight-tracking-source-preference/plan-matchday-direct-clash.webp)
+
+### Smarter Run Pages: Full-Run Weather, Compact Bento & Gemini Strava Editor
+
+Opening any workout now gives you cleaner weather context, less scrolling, and one-tap Strava publishing:
+
+- **Start-to-Finish Temperature & Humidity:** Every run displays how temperature, feels-like heat, and humidity shifted from start to finish (for example, `26→27°C · feels 30→31°C · 84→80% RH`), alongside a compact 2×2 summary layout with an interactive **Physiology / Output** switcher, collapsible deep-dive sections, and a clean reader popup for long Strava write-ups.
+
+![Individual Run Analysis showing start-to-finish temperature and humidity ranges, the compact 2x2 telemetry bento with Physiology and Output toggle, and collapsible analysis sections](/media/day-5-weight-tracking-source-preference/run-detail-compact-weather.webp)
+
+- **Draft & Push to Strava With Gemini:** Tap **Edit in Strava** to draft a run title and description straight from your workout stats in four tones (**Coach**, **Witty**, **Data Nerd**, or **Minimal**), optionally check **Mute from Home Feed** for quiet recovery jogs, and push straight back to Strava.
+
+![Edit and Push to Strava modal offering four Gemini writing styles, title and description fields, and a Mute from Home Feed toggle](/media/day-5-weight-tracking-source-preference/run-strava-gemini-modal.webp)
+
+### 32 Interactive 3D Shoe Models, Gemini Shoe Advisor & Streamlined Fleet Card
+
+**Running Shoe Rotation** got both a visual upgrade and smarter buying advice:
+
+- **360° Interactive 3D Studio for 32 Shoes:** Inspect 32 pairs in your rotation in live 3D—spin them 360°, flip to inspect the outsole, jump between **3/4 Hero**, **Side Profile**, **Heel Stack**, and **Top Down** angles, and compare foam and plate specs right next to your mileage.
+
+![360-degree Interactive 3D Studio modal displaying a live 3D shoe model with camera angle presets alongside Strava usage profile and lab specs](/media/day-5-weight-tracking-source-preference/shoes-3d-studio-glb.webp)
+
+- **Gemini Shoe Advisor & Compact Fleet Card:** A dedicated **Advisor** tab audits your upcoming race blocks against remaining mileage in your active shoes for an honest buy-vs.-hold verdict with Singapore discount targets, while seven stacked summary boxes collapse into one five-metric fleet card plus a **Retire Soon** filter chip.
+
+![Running Shoe Rotation page featuring the unified five-metric fleet summary card, Retire Soon filter, and the dedicated Gemini Shoe Advisor tab](/media/day-5-weight-tracking-source-preference/shoes-gemini-advisor-compact.webp)
+
+### Configurable Heart Rate Zones, Google Health Scale & Collapsible Integrations
+
+Under **Integrations & Sync**, all nine connection and preference cards now start neatly collapsed with an **Expand all** toggle:
+
+- **Configurable Heart Rate Zones:** Choose between **COROS %LTHR (Joe Friel Running)**, **Karvonen (% Heart Rate Reserve)**, or **Manual Override** with a live 5-zone preview table—updating Zone 2 and intensity cutoffs consistently across runs, shoes, coaches, and Gemini.
+
+![Heart Rate Zones preference card showing COROS EvoLab LTHR, Observed Max HR, Resting HR, three zone methods, and a live 5-zone BPM preview table](/media/day-5-weight-tracking-source-preference/integrations-hr-zones.webp)
+
+- **Google Health (Fitbit Aria), 3-Way Weight Source & Home Base:** Pull smart-scale weigh-ins and body fat via **Google Health**, pick whether **Google Health**, **COROS**, or **Strava** owns your active body weight (with automatic fallback), and set your **Home Base** start pin for route proposals.
+
+![Integrations and Sync hub showing collapsible bento cards including Google Health Fitbit Aria, three-way Weight Tracking Source, and Football Matchday Feed](/media/day-5-weight-tracking-source-preference/integrations-collapsible-bento.webp)
+
+### Compact Dashboard Bento, Crisp Dark Mode & Adaptive Mobile Dock
+
+The home screen merges four stat boxes into one interactive **7D / YTD / All** volume card beside **Recent Zone 2** above a quieter **Readiness & EvoLab** bar, while enforcing sharp **dark-mode contrast** across every tinted surface. On phones, a thumb-friendly **floating sticky bottom dock** adapts its middle shortcuts from your 7-day habits while hiding redundant summary cards on the mobile **Run Log**.
+
+![VibeRun Dashboard in Dark Mode showcasing crisp contrast across tinted Rose Blush, Emerald, and Navy surfaces](/media/day-5-weight-tracking-source-preference/dashboard-dark-contrast.webp)
+
+![Three mobile views side by side showing the Light Dashboard, Dark Mode Dashboard, and decluttered Run Log anchored by the floating adaptive bottom dock](/media/day-5-weight-tracking-source-preference/mobile-adaptive-dock-trio.webp)
+
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="All 26 merged PRs (#58–#83): Route proposer + GPX, 32 bundled .glb models, HR zones, Google Health & guardrails"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+Day 5 shipped **26 merged PRs** on `vibe-site` (`PR #58`–`PR #83`), spanning a schedule-adapted route & GPX generator, 32 static 3D `.glb` shoe assets, unified configurable HR zones, forecast-driven workout planning, Singapore tropical AI prompt calibration, Google Health OAuth reuse, Gemini-powered Strava publishing, COROS MCP watch rescheduling, centralized external clients, and systematic UI subtraction.
+
+### 1. Upcoming Route Proposer, GPX 1.1 Export & Home Base (`PR #83`)
+
+- **Schedule-Adapted Route Proposals + Home Base:** Added a `Home Base & Route Start Location` config card on `/integrations` and a `Proposed Routes from Home` modal accessible from both `/` (`DAILY BRIEFING`) and `/plan`, pre-loaded with upcoming scheduled run pills (`4 km`, `5 km`, `8 km`, `16 km`) and 60-day Strava start-pattern context.
+- **Interactive Map, GPX 1.1 & Optional Gemini AI Routes:** Supports `Street | Satellite | Dark` map tiles with `KM Pins`, exports watch-ready **GPX 1.1** files (trackpoints + turnaround waypoints for COROS/Garmin), and adds an optional `✨ Ask Gemini (+1–2 AI Routes)` generator grounded in same-distance Strava route context.
+
+### 2. 32 Bundled Static 3D `.glb` Shoe Models & Configurable HR Zones (`PR #81`, `#82`)
+
+- **Bundled 3D Shoe Catalog (`PR #81`):** Bundled **32 static `.glb` 3D shoe models** (including catalog backfill and the New Balance FuelCell SC Elite v3) directly into `/shoes`, powering instant zero-latency inspection in the `360° Interactive 3D Studio` modal (`BUNDLED-GLB` badge, camera presets, auto-spin, and custom `.glb` replacement).
+- **Configurable Heart Rate Zones (`PR #82`):** Added a `/integrations` `Heart Rate Zones` card supporting three calculation modes—**COROS %LTHR (Joe Friel Running)** (with optional LTHR override), **Karvonen (% Heart Rate Reserve)**, and **Manual Override** (validated ascending BPM cutoffs with `≥ 3 bpm` gaps)—with a live `Resolved 5-Zone Table Preview` propagated consistently across runs, shoes, coaches, and Gemini prompts.
+
+### 3. Next-Run Weather Report & Singapore Tropical AI Calibration (`PR #79`, `#80`)
+
+- **AM vs. PM Next-Run Forecast + Gemini Live Check (`PR #80`):** Embedded an Open-Meteo next-run weather block inside `DAILY BRIEFING` on `/` and `/plan`, comparing `AM · 04:00–05:00` vs. `PM · 18:00–19:00` rain probability, feels-like temperature, humidity, and precipitation with an actionable verdict (`KEEP MORNING`), an expandable hourly breakdown, and a one-tap `✨ Check via Gemini` live check.
+- **Singapore Tropical Climate Baseline (`PR #79`):** Calibrated Gemini coaching prompts to treat Singapore's year-round `26–30°C` / `80–95% RH` tropical heat as the athlete's baseline environment rather than flagging every humid run as an anomalous heat wave.
+
+### 4. Google Health (Fitbit Aria) Weight Sync & UTC+8 Metric Pairing (`PR #58`, `#73`, `#78`)
+
+- **3-Way Weight Tracking Source (`PR #58`, `#73`):** Expanded the `COROS` vs. `Strava` weight preference (`PR #58`) to include **Google Health (Fitbit Aria)** weigh-ins & body fat by reusing the existing `/api/auth/callback/google` OAuth redirect URI (adding `googlehealth.health_metrics_and_measurements.readonly`; keeping the OAuth app in Production avoids 7-day Testing-mode token expiry).
+- **Consistent Cross-Surface Resolution (`PR #73`, `#78`):** Applied the selected Weight Tracking Source across Dashboard, `/fitness`, and AI Coach, and fixed `UTC+8` date-key misalignment so weight logs pair accurately with COROS EvoLab metrics across every chart range (`PR #78`).
+
+### 5. Run Detail Overhaul: Full-Run Weather, Gemini Strava Editor & Option 3 Bento (`PR #72`, `#74`, `#75`, `#77`)
+
+- **Full-Run Average & Start-to-Finish Weather (`PR #72`):** Replaced start-only weather with full-run averaged temperature plus start-to-finish temperature, feels-like, and humidity ranges (`26→27°C · feels 30→31°C · 84→80% RH`) and range tooltips.
+- **Gemini Strava Title & Description Modal Editor (`PR #74`):** Added `✏️ Edit in Strava` on `/runs/[id]` with 4 tone presets (`Coach`, `Witty`, `Data Nerd`, `Minimal`), telemetry-grounded Gemini drafting, `Mute from Home Feed`, and direct Strava write-back.
+- **Option 3 Compact Telemetry Bento & Collapsible Detail Sections (`PR #75`, `#77`):** Consolidated 6 stacked run stat cards into a 2×2 bento (`DISTANCE & TIME`, `PACE & ADJUSTED`, interactive `EFFORT & TERRAIN` `Physiology | Output` toggle, and compact `Shoe Worn` + depreciation cost card), collapsed all 4 deep-dive sections by default, and collapsed long Strava descriptions into a snippet + reader modal (`PR #77`).
+
+### 6. Matchday COROS Sync, Gemini Shoe Advisor, External Clients & Mobile UX (`PR #59`–`#71`, `#76`)
+
+- **Football Matchday Conflict Checker, ESPN Caching & COROS MCP Sync (`PR #60`, `#65`, `#76`):** Added multi-club ESPN fixture config (24h `app_cache` + canonical external API & caching inventory + CI guardrail), Direct Clash alerts in SGT, and a blocking 2-step `Confirm → Sync` COROS MCP workout swap modal.
+- **Gemini Shoe Advisor & Centralized External Clients (`PR #59`, `#68`, `#71`):** Moved Shoe Advisor into its own `✨ Advisor` tab with a unified 5-metric Fleet card and `Retire Soon` chip; migrated off retired `gemini-2.5-flash` (`PR #68`) and centralized Gemini, Strava, and COROS clients behind CI guardrails (`PR #71`).
+- **Adaptive Mobile Bottom Dock, Sitewide Decluttering & Dark-Mode Contrast (`PR #61`–`#64`, `#66`, `#67`, `#69`, `#70`):** Replaced the mobile top menu with a 5-slot sticky bottom dock (slots 2–4 adapted via 7-day usage decay + hysteresis); merged 4 Dashboard KPIs into an interactive `7D | YTD | All` + `Recent Zone 2` row; hid mobile `/runs` summary bloat; removed eyebrow header pills sitewide; made all 9 `/integrations` cards collapsible; and enforced sitewide dark-mode contrast on tinted surfaces.
+
+> [!tip] Unify personal constants once and propagate everywhere
+> Heart Rate Zones (`PR #82`), Weight Tracking Source (`PR #58`, `#73`), Home Base (`PR #83`), and Singapore's tropical climate baseline (`PR #79`) all live as first-class settings that flow into every downstream chart, route proposal, and Gemini prompt—eliminating conflicting assumptions across pages.
+
+### Day 5 Architecture Snapshot (26 Merged PRs)
+
+```text file="day-5-architecture.txt"
+Platform Guardrails & Shared Athlete Settings (`PR #58`, `#68`, `#71`, `#73`, `#76`, `#79`, `#82`, `#83`)
+  ├── Centralized Gemini, Strava & COROS clients (CI-enforced) + retired model migration + 24h ESPN `app_cache`
+  ├── Unified Athlete Config: 3-way Weight Source (Google Health / COROS / Strava), HR Zones (%LTHR / Karvonen / Manual) & Home Base pin
+  └── Singapore tropical climate baseline calibration across Gemini coaching prompts
+
+VibeRun Workspaces (`PR #59–#67`, `#69–#70`, `#72`, `#74–#75`, `#77–#78`, `#80–#81`, `#83`)
+  ├── /             → Next-Run Weather + Route & GPX Proposer, interactive 7D|YTD|All + Zone 2 bento, quiet Readiness & dark-mode contrast
+  ├── /plan         → ESPN matchday Direct Clash + 2-step Confirm → Sync COROS MCP swapper + Route & GPX Proposer
+  ├── /runs/[id]    → Start-to-finish weather, Option 3 2×2 bento, 4 collapsible deep-dives, snippet modal & Gemini Strava editor w/ feed mute
+  ├── /shoes        → 32 bundled 3D `.glb` models in 360° Studio, unified 5-metric Fleet card, Retire Soon chip & Gemini ✨ Advisor tab
+  ├── /integrations → 9 collapsible cards (Strava, COROS, Google Health, Weight Source, Home Base, HR Zones, ESPN Matchday, Gemini, Webhook)
+  ├── /fitness      → UTC+8 aligned Weight × EvoLab metric pairing across all date ranges & AI Coach
+  └── Mobile Shell  → Sticky bottom dock with 7-day decay/hysteresis slots + decluttered mobile /runs (no eyebrow pills sitewide)
+```
+
+### Day 5 Takeaway
+
+1. **Personal software shines when it connects every step of the run:** Checking 4 AM vs. 6 PM tropical rain (`PR #80`), exporting a home-doorstep GPX route (`PR #83`), pushing a football-clash swap to your COROS watch (`PR #65`), syncing your Fitbit Aria scale (`PR #73`), and drafting a muted Strava recovery post (`PR #74`) turn six separate apps into one calm daily loop.
+2. **Subtraction scales better than addition:** Collapsing `/integrations` (`PR #69`) and `/runs/[id]` (`PR #75`), collapsing long Strava descriptions (`PR #77`), removing eyebrow pills (`PR #70`), merging 4 Dashboard cards (`PR #63`), and hiding mobile summary bloat (`PR #64`, `#67`) kept VibeRun sharper at 83 PRs than it was at 20.
+3. **Encode every operational lesson as a CI guardrail:** Dark-mode contrast (`PR #66`), centralized external clients (`PR #71`), and the external API caching inventory (`PR #76`) keep AI-assisted velocity high without regressions.
+
+</CollapsibleSection>
