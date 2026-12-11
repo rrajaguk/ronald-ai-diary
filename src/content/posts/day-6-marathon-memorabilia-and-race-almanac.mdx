@@ -1,0 +1,121 @@
+---
+title: "Day 6: 3D Marathon Memorabilia Dock (Medal & BIB) & Gemini Race Almanac"
+description: "Day 6 on VibeRun: Interactive 3D finisher medal & race BIB memorabilia dock, Gemini Race Almanac pop-up, plus a quick note on AI quota limits and flying out for vacation."
+pubDatetime: 2026-12-11T09:00:00+08:00
+timezone: "Asia/Singapore"
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - gemini
+  - strava
+  - ai
+---
+
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
+
+Day 6 turns **VibeRun**'s marathon page into a digital keepsake wall—adding an interactive **Marathon Memorabilia Dock** with a **3D finisher medal**, **race BIB photo**, and an edition-anchored **Gemini Race Almanac** pop-up. On a personal note, after six non-stop days of shipping I'm starting to run low on AI quota and I'm flying out tonight for vacation, so build-in-public updates may be a little quieter over the next few days.
+
+> **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
+
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
+>
+  <Fragment slot="heading">
+
+## Part 1: What's New (For Everyone)
+
+  </Fragment>
+
+Watch a narrated walkthrough (with subtitles) of Day 6's new marathon keepsakes and a quick personal update before vacation:
+
+<figure class="my-6">
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster="/media/day-6-marathon-memorabilia-and-race-almanac/demo-poster.webp"
+    class="border-border w-full rounded-xl border shadow-sm"
+  >
+    <source
+      src="/media/day-6-marathon-memorabilia-and-race-almanac/day-6-walkthrough-demo.mp4"
+      type="video/mp4"
+    />
+    <track
+      kind="subtitles"
+      src="/media/day-6-marathon-memorabilia-and-race-almanac/day-6-walkthrough-demo.vtt"
+      srclang="en"
+      label="English"
+    />
+    Your browser does not support embedded MP4 videos. You can{" "}
+    <a href="/media/day-6-marathon-memorabilia-and-race-almanac/day-6-walkthrough-demo.mp4">
+      download the Day 6 walkthrough video here
+    </a>
+    .
+  </video>
+  <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+    Narrated live walkthrough with subtitles — Marathon Memorabilia Dock,
+    interactive 3D Medal Studio, Race BIB Photo viewer, Gemini Race Almanac, and
+    a quick quota &amp; vacation note (recorded on privacy-safe sample data).
+  </figcaption>
+</figure>
+
+### Marathon Memorabilia Dock
+
+Every marathon is more than a finish time and split chart—it is the medal you earned at the finish line and the race bib you pinned on before sunrise. Right inside your marathon summary header, a clean three-card **Marathon Memorabilia Dock** puts your **3D Finisher Medal**, **Race BIB Photo**, and **Race Facts** one tap away without cluttering your splits.
+
+![VibeRun marathon header showing the three-card Marathon Memorabilia Dock with 3D Finisher Medal, Race BIB Photo, and 2026 Race Facts](/media/day-6-marathon-memorabilia-and-race-almanac/memorabilia-dock.webp)
+
+### 3D Medal Studio & Race BIB Photo
+
+Tap **3D Finisher Medal** to open **3D Medal Studio**, where you can spin your medal 360 degrees, drag or pinch to inspect the engraving and ribbon up close, jump straight to **Front**, **3/4 Angle**, **Back**, or **Edge** views, or pause the spin anytime.
+
+![3D Medal Studio modal displaying an interactive spinning gold BYD Singapore International Marathon finisher medal with Front, 3/4 Angle, Back, Edge, and Pause Spin controls](/media/day-6-marathon-memorabilia-and-race-almanac/medal-3d-studio.webp)
+
+Right at the top of the same window, switch to **Race BIB Photo** to zoom into your official race bib—complete with your bib number, start pen, and edition details cleanly framed underneath.
+
+![Race BIB Photo modal displaying BYD Marathon Bib D44668 with start pen D and 2026 Singapore edition metadata](/media/day-6-marathon-memorabilia-and-race-almanac/race-bib-modal.webp)
+
+### Gemini Race Almanac Pop-Up
+
+Tap **2026 Race Facts** to open the **Gemini Race Almanac**—a focused pop-up anchored strictly to that specific race edition so you can look up course highlights and race-day context on demand. And when AI quota runs low, it fails gracefully with a clear notice while keeping all of your saved runs intact.
+
+![Gemini Race Almanac pop-up anchored to the 2026 BYD Singapore International Marathon edition showing Google Search Grounded Gemini footer and a graceful rate-limit fallback notice](/media/day-6-marathon-memorabilia-and-race-almanac/gemini-race-almanac.webp)
+
+### Quick Personal Note: Quota & Vacation Break
+
+After six intense days of vibe coding back-to-back, I'm starting to run low on AI quota—and I'm also flying out tonight for vacation. Build-in-public updates will likely be a little quieter over the next few days while I recharge and let quotas reset. Thanks for following the journey so far, and I'll be back with more updates soon!
+
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="PR #84: Option 3 marathon memorabilia dock (3D medal + BIB) & Gemini Race Almanac pop-up"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+Day 6 ships **PR #84** on `vibe-site` (`feat: add Option 3 marathon memorabilia dock (3D medal + BIB) and Gemini Race Almanac pop-up`), turning marathon run detail headers into an interactive keepsake surface without bloating the primary telemetry layout.
+
+### 1. Option 3 Marathon Memorabilia Dock (`PR #84`)
+
+- **Compact Header Integration:** Placed the three-slot memorabilia strip (`3D Finisher Medal`, `Race BIB Photo`, `2026 Race Facts`) directly inside the marathon hero card with a subtle edition/bib footer (`BYD Singapore International Marathon · World Athletics Road Race` | `Bib #D44668 · Pen D`). Keeping it inline above the telemetry bento avoids pushing distance, pace, and split tables below the fold.
+- **Unified Keepsake Modal Shell:** **3D Medal Studio** and **Race BIB Photo** share a single modal container with a top segmented switcher (`3D Medal Studio` | `Race BIB Photo`), so athletes can flip between spinning the 3D finisher medal and zooming into their race bib without closing and reopening overlays.
+- **Interactive 3D Medal Controls:** Exposed quick camera angle presets (`Front`, `3/4 Angle`, `Back`, `Edge`) alongside `Pause Spin` and drag/scroll-zoom controls, making 3D inspection effortless on both trackpads and touchscreens.
+
+### 2. Edition-Anchored Gemini Race Almanac & Quota Resilience (`PR #84`)
+
+- **Strict Edition Grounding:** The **Gemini Race Almanac** modal anchors lookups explicitly to the race's edition year (`Edition Year: 2026`, `Google Search Grounded · Gemini`) with an explicit `↻ Regenerate` action so historical multi-year races don't blend facts from prior editions.
+- **Graceful Quota-Limit Fallback:** As captured live in today's demo, when Google AI Studio hits a rate limit or daily quota ceiling, the modal surfaces a clean, non-destructive retry state (`Try Again`) and reassures the user that all completed runs remain safely persisted—a great reminder after six heavy days of AI-assisted shipping to always design AI surfaces with graceful degradation.
+
+### 3. Pacing & What's Next
+
+- **Quota & Travel Breather:** Six consecutive days of high-velocity PRs (`#1` through `#84`) naturally bump into AI quota ceilings. Taking a brief vacation pause gives both the builder and quotas time to reset before the next wave of features—including **Day 7**, which will introduce the Android companion app (`viberun-android`).
+
+</CollapsibleSection>
