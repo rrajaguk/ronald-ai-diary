@@ -1,0 +1,66 @@
+---
+title: "Day 6: 3D Marathon Memorabilia Dock (Medal & BIB) & Gemini Race Almanac"
+description: "Day 6 on VibeRun (PR #84): Interactive Option 3 marathon memorabilia dock featuring 3D finisher medals and race BIBs, plus a Gemini Race Almanac pop-up for every race."
+pubDatetime: 2026-12-11T09:00:00+08:00
+timezone: "Asia/Singapore"
+featured: true
+draft: true
+tags:
+  - vibecoding
+  - gemini
+  - strava
+  - ai
+---
+
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
+
+Day 6 turns **VibeRun**'s race history into a tactile trophy case—adding an interactive **Marathon Memorabilia Dock** showcasing **3D finisher medals and race BIBs** alongside a **Gemini Race Almanac** pop-up for every race. *(Draft — screenshots and narrated walkthrough video will be captured as soon as a synthetic preview deployment for PR #84 is available.)*
+
+> **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
+
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
+>
+  <Fragment slot="heading">
+
+## Part 1: What's New (For Everyone)
+
+  </Fragment>
+
+> *Narrated walkthrough video with subtitles & privacy-safe screenshots pending a live synthetic preview deployment of PR #84.*
+
+### 3D Finisher Medal & Race BIB Memorabilia Dock
+
+Every marathon is more than a finish time and split table—it is the medal you earned at the finish line and the race bib you pinned on at 4:00 AM. **VibeRun** now features a dedicated **Marathon Memorabilia Dock** displaying your **3D finisher medal** and **race BIB** right alongside your race story, turning your digital race log into a keepsake wall you can revisit anytime.
+
+### Gemini Race Almanac Pop-Up
+
+Tap into the **Gemini Race Almanac** pop-up on any race to pull up rich race-day context, course character, and historical highlights in one focused overlay—giving every entry in your race history the feel of an official race yearbook without cluttering the main page.
+
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="PR #84: Option 3 marathon memorabilia dock (3D medal + BIB) & Gemini Race Almanac pop-up"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+Day 6 opens with **PR #84** on `vibe-site` (`feat: add Option 3 marathon memorabilia dock (3D medal + BIB) and Gemini Race Almanac pop-up`).
+
+### 1. Option 3 Marathon Memorabilia Dock — 3D Medal + BIB (`PR #84`)
+
+- **Interactive Memorabilia Dock:** Implemented the Option 3 dock layout pairing an interactive **3D finisher medal** viewer with the athlete's **race BIB** artifact so race memorabilia stays prominent without competing with split tables or training-block forensics.
+- **On-Demand Gemini Race Almanac Pop-Up:** Added a modal **Gemini Race Almanac** pop-up that enriches each race with structured race-day and course context while keeping the parent view fast and scannable.
+
+### Day 6 Status
+
+- Ready to expand with additional Day 6 PRs, privacy-safe synthetic screenshots, and the narrated walkthrough video as soon as a `READY` preview deployment is live on Vercel.
+
+</CollapsibleSection>
