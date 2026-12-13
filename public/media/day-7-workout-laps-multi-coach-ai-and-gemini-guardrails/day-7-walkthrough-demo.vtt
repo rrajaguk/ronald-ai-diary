@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.891
+Welcome to Day 7 of VibeRun.
+
+00:00:02.090 --> 00:00:04.597
+Six new updates bring a proportional Workout Laps
+
+00:00:04.637 --> 00:00:07.301
+chart, a five-coach AI Run Coach panel,
+
+00:00:07.432 --> 00:00:10.423
+lap-aware Strava drafts, and sitewide Gemini quota and
+
+00:00:10.463 --> 00:00:11.912
+reliability guardrails.
+
+00:00:12.770 --> 00:00:15.501
+Interval sessions now render as a proportional Workout
+
+00:00:15.541 --> 00:00:17.981
+Laps chart where bar width matches duration,
+
+00:00:18.253 --> 00:00:21.094
+height tracks pace, and the red curve plots heart rate.
+
+00:00:21.293 --> 00:00:23.895
+VibeRun auto-detects intervals, strides,
+
+00:00:23.935 --> 00:00:25.773
+and COROS FIT lap intensities,
+
+00:00:25.975 --> 00:00:28.072
+highlighting each work rep as you inspect it.
+
+00:00:28.940 --> 00:00:30.527
+Even for off-plan workouts,
+
+00:00:30.567 --> 00:00:33.192
+VibeRun detects structured watch laps automatically—
+
+00:00:33.232 --> 00:00:35.601
+color-coding every warm-up, work interval,
+
+00:00:35.744 --> 00:00:38.947
+recovery jog, and cool-down right on your GPS route map
+
+00:00:38.987 --> 00:00:39.858
+and lap chart.
+
+00:00:40.720 --> 00:00:42.511
+Inside Run Analysis Studio,
+
+00:00:42.701 --> 00:00:45.656
+Run Coach v5 brings five independent AI coaches to
+
+00:00:45.696 --> 00:00:48.171
+every workout— combining your structured laps,
+
+00:00:48.279 --> 00:00:51.084
+fourteen-day training lead-in, macro plan block,
+
+00:00:51.274 --> 00:00:53.652
+and point-in-time weight, right beside your instant
+
+00:00:53.692 --> 00:00:54.740
+metrics breakdown.
+
+00:00:55.600 --> 00:00:58.449
+Those classified workout laps also power the Strava
+
+00:00:58.489 --> 00:01:01.456
+editor— so Gemini drafts accurate interval titles and
+
+00:01:01.496 --> 00:01:03.980
+structured rep summaries instead of blending warm-ups
+
+00:01:04.020 --> 00:01:06.318
+and recovery jogs into one average pace.
+
+00:01:07.170 --> 00:01:10.349
+Finally, after hitting AI quota limits on Day 6,
+
+00:01:10.389 --> 00:01:12.708
+three reliability updates add a free-tier grounding
+
+00:01:12.748 --> 00:01:16.001
+fallback, remove silent background shoe-pricing calls,
+
+00:01:16.179 --> 00:01:17.758
+harden caching and timeouts,
+
+00:01:17.913 --> 00:01:20.588
+and lock everything in with automated CI guardrails.
+
+00:01:20.787 --> 00:01:22.130
+That wraps up Day 7!
