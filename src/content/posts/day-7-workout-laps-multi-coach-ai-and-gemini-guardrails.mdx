@@ -1,0 +1,162 @@
+---
+title: "Day 7: Workout Laps Chart, 5-Coach AI Panel v5 & Gemini Quota Guardrails"
+description: "Day 7 on VibeRun (PRs #85–#90): Proportional Workout Laps chart & COROS FIT intervals, 5-Coach Run AI v5, lap-aware Strava drafts, and Gemini quota & CI hardening."
+pubDatetime: 2026-12-13T14:00:00+08:00
+timezone: "Asia/Singapore"
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - gemini
+  - coros
+  - ai
+---
+
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
+
+Day 7 ships six focused upgrades on **VibeRun**—turning interval sessions into a **proportional Workout Laps chart**, upgrading run coaching to a **five-coach AI panel with 14-day context**, and teaching the Strava writer to break down intervals lap by lap. Following straight on from Day 6's quota squeeze, today also adds automatic free-tier fallbacks, removes unnecessary background lookups, and strengthens quota reliability across the app.
+
+> **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
+
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
+>
+  <Fragment slot="heading">
+
+## Part 1: What's New (For Everyone)
+
+  </Fragment>
+
+Watch a narrated walkthrough (with subtitles) of everything shipped on Day 7:
+
+<figure class="my-6">
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster="/media/day-7-workout-laps-multi-coach-ai-and-gemini-guardrails/demo-poster.webp"
+    class="border-border w-full rounded-xl border shadow-sm"
+  >
+    <source
+      src="/media/day-7-workout-laps-multi-coach-ai-and-gemini-guardrails/day-7-walkthrough-demo.mp4"
+      type="video/mp4"
+    />
+    <track
+      kind="subtitles"
+      src="/media/day-7-workout-laps-multi-coach-ai-and-gemini-guardrails/day-7-walkthrough-demo.vtt"
+      srclang="en"
+      label="English"
+    />
+    Your browser does not support embedded MP4 videos. You can{" "}
+    <a href="/media/day-7-workout-laps-multi-coach-ai-and-gemini-guardrails/day-7-walkthrough-demo.mp4">
+      download the Day 7 walkthrough video here
+    </a>
+    .
+  </video>
+  <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+    Narrated live walkthrough with subtitles — Proportional Workout Laps chart,
+    lap-colored route overlays for unstructured watch intervals, five-coach AI
+    Run Coach panel, lap-aware Strava post drafts, and Day 7 quota protections
+    (recorded on privacy-safe sample runs).
+  </figcaption>
+</figure>
+
+### Proportional Workout Laps & Automatic Interval Detection
+
+Every kilometer split chart works fine for steady runs, but it hides the shape of an interval session—lumping a 20-minute warm-up, five hard 1-kilometer repeats, and short 250-meter recovery jogs into uniform bars. Now, **VibeRun** detects structured work reps, strides, and watch intensity labels automatically and renders a **proportional Workout Laps** view:
+
+- **Time-Scaled Bars & Heart-Rate Curve:** Bar width matches the actual duration of each segment, bar height tracks pace, and the overlaid heart-rate curve shows recovery drops between hard efforts.
+- **Synced Hover & Table Inspection:** Hover or tap any interval bar to highlight it in red, reveal the exact lap distance, time, pace, and average heart rate at the top right, and spotlight the matching lap row underneath.
+
+![VibeRun proportional Workout Laps chart for a 5x1.0 km interval session with Lap 2 work rep highlighted in red, heart-rate overlay curve, top-right telemetry pill, and synced watch lap table](/media/day-7-workout-laps-multi-coach-ai-and-gemini-guardrails/workout-laps-proportional-chart.webp)
+
+### Lap-Colored Route Maps for Unplanned Watch Workouts
+
+What if you run cruise intervals or hill repeats that weren't scheduled on your training plan? **VibeRun** still spots structured watch laps automatically—labeling every warm-up, work interval, recovery float, and cool-down on both your **GPS route map** and your **Workout Laps** chart so your hard reps stand out immediately.
+
+![Marina Bay 3x2 km cruise intervals run showing lap-colored GPS route segments for Warm-Up Lap 1, Work Laps 2, 4, and 6, Recovery Laps, and Cool-Down above the 3 Work Reps proportional chart](/media/day-7-workout-laps-multi-coach-ai-and-gemini-guardrails/watch-structured-laps-route-map.webp)
+
+### Five-Coach AI Panel with Full Training Context
+
+Inside **Run Analysis Studio**, AI run reviews step up to a five-coach panel—bringing together **Head Coach (Balanced)**, **Xiaolou (Daniels VDOT)**, **Tomas (80/20 Durability)**, **Stijn (Power & Load)**, and **Liumy (COROS EvoLab)** side by side with your instant plan metrics:
+
+- **Deeper Context Behind Every Review:** Instead of judging one workout in isolation, all five coaches now see your classified interval laps, your 14-day running lead-in, where the session sits in your broader marathon training block, and your point-in-time body weight.
+
+![VibeRun Run Analysis Studio in Compare Both view placing instant Metrics Analysis alongside the 5-Coach AI Panel featuring Head Coach, Xiaolou, Tomas, Stijn, and Liumy](/media/day-7-workout-laps-multi-coach-ai-and-gemini-guardrails/multi-coach-panel-v5-compare.webp)
+
+### Lap-Aware Strava Summaries & Smarter Quota Protection
+
+Those same detected interval laps now flow into the **Edit & Push to Strava** assistant—so drafted post titles and bullet summaries report your exact five work reps and recovery jogs rather than averaging the whole run into one number.
+
+Just as importantly, after hitting **Gemini** quota ceilings during Day 6's marathon almanac demo, Day 7 tightens quota hygiene everywhere behind the scenes: automatic free-tier fallbacks keep live search features resilient, silent background shoe-price lookups no longer run uninvited when you browse your gear closet, and temporary rate-limit messages tell you clearly when to retry.
+
+![Edit and Push to Strava modal with Gemini-drafted title ideas and a lap-aware workout summary referencing 5 x 1.0 km intervals at 4:42/km average pace](/media/day-7-workout-laps-multi-coach-ai-and-gemini-guardrails/strava-draft-workout-laps-v4.webp)
+
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="PRs #85–#90: Proportional Workout Laps, Run Coach v5, Strava v4 prompts, Gemini hardening & CI ESLint"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+Day 7 shipped **6 merged PRs** on `vibe-site` (`PR #85`–`PR #90`), upgrading workout telemetry with proportional interval lap charts and COROS FIT lap intensity enrichment, propagating classified laps into Strava v4 drafts and the 5-Coach Run AI v5 panel, and locking in Gemini quota fallbacks and CI guardrails.
+
+### 1. Proportional Workout Laps, Stride/Interval Detection & COROS FIT Enrichment (`PR #85`)
+
+- **Duration-Proportional SVG Laps Chart:** Added a `Laps (N)` tab inside `Kilometer Splits, Pacing & Cardiac Drift` where bar width scales proportionally to lap duration (`Warm-Up`, `Work`, `Recovery`, `Cool-Down`), bar height encodes pace, and the polyline tracks per-lap heart rate (`Auto-detected from watch laps`).
+- **Multi-Tier Detection & COROS FIT Intensities:** Combined Strava lap structures, COROS `.fit` lap intensity classifications, and multi-tier work/recovery heuristics so both plan-matched intervals (`5×1.0 km w/ 250m jog`) and unplanned off-plan watch workouts (`Marina Bay Cruise Intervals 3×2k`) extract accurate `Work Reps` averages, paint lap-colored Leaflet route overlays (`Warm-Up Lap 1`, `Work Lap 2`, etc.), and display inline `R1`–`R5` pill splits inside `Training Segment Splits`.
+
+### 2. Classified Workout Laps in Gemini Coach & Strava Draft Prompts v4 (`PR #86`)
+
+- **Lap-Aware Prompt Context (`v4`):** Passed classified workout laps and COROS FIT lap intensities directly into both Gemini run coaching and `Edit & Push to Strava` draft prompts (`v4`). Instead of collapsing intervals into whole-run average pace/HR, Gemini drafts accurate work-rep summaries (e.g., `5 × 1.0 km intervals averaging 4:42/km pace with 250m jog recoveries` alongside shoe model and Singapore conditions).
+
+### 3. Gemini Run Coach v5 Multi-Coach Panel & Holistic Context (`PR #87`)
+
+- **Unified 5-Coach Panel in Run Analysis Studio:** Upgraded the `AI Coach` and `Compare Both` studio views on `/runs/[id]` to `Coaching Panel (5 Coaches) v5`, uniting five independent coaching personas (**Head Coach · Balanced**, **Xiaolou · Daniels VDOT**, **Tomas · 80/20 Durability**, **Stijn · Power & Load**, and **Liumy · COROS EvoLab**) with block countdown pills (`Wk 7 · 2XU Singapore (7w out)`).
+- **Full Training & Anthropometric Context (`v5`):** Enriched each coach prompt with classified workout laps, the athlete's **14-day run lead-in**, **macro training plan block** phase/targets, and **point-in-time body weight**.
+
+### 4. Free-Tier Grounding Fallback, Zero Silent Calls & Gemini Hardening (`PR #88`, `#89`)
+
+- **Free-Tier Grounding Fallback & No Silent Shoe Pricing Calls (`PR #88`):** Added a non-grounded fallback path when Google Search Grounding hits free-tier RPM/RPD limits, stopped firing silent background Gemini pricing calls when loading `/shoes` (verified: zero background AI requests on `/shoes` mount), and upgraded `HTTP 429` feedback with explicit rate-limit guidance.
+- **Systemic Parsing, Caching & Timeout Hardening (`PR #89`):** Audited Gemini endpoints across `vibe-site` to standardize response parsing, shared caching, strict timeouts, and quota guards so transient upstream hiccups fail fast without corrupting state.
+
+### 5. Gemini Safety CI Guardrails & Repo-Wide Blocking ESLint (`PR #90`)
+
+- **Automated Safety & Lint Enforcement:** Added CI guardrails enforcing centralized Gemini safety patterns across the codebase and promoted repo-wide ESLint rules to blocking CI checks so unsafe client patterns, unguarded calls, or lint regressions cannot merge unnoticed.
+
+> [!tip] Closing the loop from production bug to CI guardrail
+> Hitting Google AI Studio `HTTP 429` limits in Day 6's Race Almanac surfaced the risk of silent background Gemini calls (`PR #88`). Within 24 hours, that operational signal turned into non-grounded fallbacks (`PR #88`), hardened parsing/timeouts (`PR #89`), and blocking CI rules (`PR #90`) so the same class of quota surprise stays locked out permanently.
+
+### Day 7 Architecture Snapshot (PRs #85–#90)
+
+```text file="day-7-architecture.txt"
+Workout Telemetry & Lap Classification (`PR #85`)
+  ├── Strava Watch Laps + COROS FIT Intensities → Multi-tier Work / Recovery / WU / CD classifier
+  ├── Proportional SVG Chart (bar width = lap duration, height = pace, overlay = HR + synced table)
+  └── Lap-colored Leaflet route map segments + inline rep pills (`R1`–`R5`) in Training Segment Splits
+
+AI Context & Coaching Upgrades (`PR #86`, `#87`)
+  ├── Prompts v4 (`PR #86`) → Classified laps + FIT intensities in Strava Draft & Coach prompts
+  └── Run Coach v5 (`PR #87`) → 5-Coach Panel + 14-day lead-in + macro plan block + point-in-time weight
+
+Quota Resilience & CI Enforcement (`PR #88`, `#89`, `#90`)
+  ├── `PR #88` → Free-tier Search Grounding fallback + removed silent `/shoes` Gemini pricing calls
+  ├── `PR #89` → Hardened Gemini JSON parsing, caching, timeouts & HTTP 429 quota guards
+  └── `PR #90` → Automated Gemini safety CI guardrails + blocking repo-wide ESLint
+```
+
+### Day 7 Takeaways
+
+1. **Time-proportional visualization changes how intervals read at a glance:** Scaling lap bars by duration (`PR #85`) immediately separates a 20-minute warm-up from a crisp 1-kilometer rep and a 90-second jog recovery—something uniform 1-km splits obscure.
+2. **Structured workout context beats raw averages in AI prompts:** Feeding classified work reps, 14-day training load, plan block phase, and weight (`PR #86`, `#87`) turns generic run summaries into coach-grade feedback that actually understands what the session was trying to train.
+3. **Treat rate-limit pain as a trigger for permanent CI guardrails:** Moving from Day 6's `HTTP 429` encounter to removing silent calls, hardening timeouts, and making Gemini safety + ESLint blocking in CI (`PR #88`–`#90`) pays compound reliability dividends.
+
+</CollapsibleSection>
