@@ -1,0 +1,140 @@
+---
+title: "Day 8: Vacation Mode, Strava Weight Sync & Direct Run Analysis Links"
+description: "Day 8 on VibeRun (PRs #91, #92 & #94): Non-destructive Vacation Mode for travel runs & rest, automatic weight sync to Strava, and direct VibeRun run links on Strava."
+pubDatetime: 2026-12-16T15:30:00+08:00
+timezone: "Asia/Singapore"
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - strava
+  - gemini
+  - ai
+---
+
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
+
+Building while actually on vacation paid off on Day 8: **VibeRun** now features a non-destructive **Vacation Mode** that adapts your training plan, daily briefing, local weather, and travel routes anywhere in the world—without erasing your main race block. Alongside Vacation Mode, your preferred smart-scale or watch weight now syncs straight back to your **Strava** profile, and every run pushed to **Strava** appends a direct link back to its full **VibeRun** breakdown.
+
+> **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
+
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
+>
+  <Fragment slot="heading">
+
+## Part 1: What's New (For Everyone)
+
+  </Fragment>
+
+Watch a narrated walkthrough (with subtitles) of everything shipped on Day 8:
+
+<figure class="my-6">
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster="/media/day-8-vacation-mode-strava-weight-and-run-links/demo-poster.webp"
+    class="border-border w-full rounded-xl border shadow-sm"
+  >
+    <source
+      src="/media/day-8-vacation-mode-strava-weight-and-run-links/day-8-walkthrough-demo.mp4"
+      type="video/mp4"
+    />
+    <track
+      kind="subtitles"
+      src="/media/day-8-vacation-mode-strava-weight-and-run-links/day-8-walkthrough-demo.vtt"
+      srclang="en"
+      label="English"
+    />
+    Your browser does not support embedded MP4 videos. You can{" "}
+    <a href="/media/day-8-vacation-mode-strava-weight-and-run-links/day-8-walkthrough-demo.mp4">
+      download the Day 8 walkthrough video here
+    </a>
+    .
+  </video>
+  <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+    Narrated live walkthrough with subtitles — non-destructive Vacation Mode in
+    Training Plans &amp; settings, automatic body weight sync to Strava, and
+    direct run analysis links on every Strava push (recorded on privacy-safe
+    sample data).
+  </figcaption>
+</figure>
+
+### Vacation Mode: Train Anywhere or Pause Cleanly Without Breaking Your Plan
+
+Traveling during a race build usually forces an awkward choice: ignore a training plan built for home roads, or manually delete workouts one by one. **Vacation Mode** solves this as a clean, reversible layer right inside **Training Plans** and **Integrations & Sync**—pick your travel dates (or tap **3d**, **5d**, **1 wk**, or **2 wks**) and choose how you want to handle the trip:
+
+- **No Running (Full Pause):** Marks every day in your trip as **Vacation Rest**, shows exactly how many planned runs and kilometers are paused, switches your morning briefing to recovery focus, and adds a gentle ease-in reminder when you get back.
+- **Keep Running · Max km Cap:** Caps your daily and/or weekly distance in half-kilometer steps—either around home for a staycation or paired with a travel destination.
+- **Keep Running · Custom Start:** Search any city, hotel, park, or landmark worldwide so **VibeRun** automatically adapts your travel workouts, local weather forecast, and nearby running routes to where you're actually staying. Turn Vacation Mode off anytime and your original race plan restores untouched.
+
+![Vacation Mode quick modal inside Training Plans showing duration presets, three vacation running options, and a live preview of paused runs and ease-in cue](/media/day-8-vacation-mode-strava-weight-and-run-links/vacation-mode-plan-modal.webp)
+
+![Vacation Mode settings card with Keep Running Custom Start selected and global location search for travel workouts and local routes](/media/day-8-vacation-mode-strava-weight-and-run-links/vacation-mode-custom-start-settings.webp)
+
+### Automatic Weight Sync to Your Strava Profile
+
+If you track body weight on your smart scale or running watch, your **Strava** athlete profile often drifts out of date. Now, choosing **Google Health** or **COROS** as your active **Weight Tracking Source** automatically keeps your **Strava** profile weight in sync too—flagging any mismatch right in settings with a one-tap prompt whenever extra permission is needed.
+
+![Weight Tracking Source card showing active COROS weight, a Strava weight mismatch notice, and one-tap button to grant profile write access](/media/day-8-vacation-mode-strava-weight-and-run-links/weight-sync-to-strava.webp)
+
+### Direct VibeRun Run Links in Every Strava Description
+
+When you polish a workout in **Edit & Push to Strava**—whether written manually or drafted with **Gemini**—**VibeRun** now appends a clean direct link straight to that specific run's analysis page. One tap from your **Strava** feed jumps right back into your splits, heart-rate drift, shoe cost, and coaching breakdown.
+
+![Edit and Push to Strava modal showing a Gemini-drafted interval summary ending with the direct VibeRun run analysis link](/media/day-8-vacation-mode-strava-weight-and-run-links/strava-description-viberun-link.webp)
+
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="PRs #91, #92 & #94: Non-destructive Vacation Mode overlay, Strava weight write-back & run deep-links"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+Day 8 ships **3 merged PRs** on `vibe-site` (`PR #91`, `PR #92`, and `PR #94`), built right in the middle of vacation to eliminate real travel-week friction across training plans, weight synchronization, and Strava publishing.
+
+### 1. Non-Destructive Vacation Mode Across Settings, Plan, Briefing, Routes & Weather (`PR #94`)
+
+- **Reversible Plan Overlay:** Implemented **Vacation Mode** as a non-destructive overlay configured from both `/integrations` and a quick-access `✈️ Vacation` modal on `/plan`, preserving the underlying race block so toggling Vacation Mode off (or ending early) restores every original workout cleanly.
+- **Three Modes & Global Geocoding:**
+  - `1. Keep Running · Custom Start (Gemini)`: Accepts any global hotel, park, or city via location search + explicit `latitude`/`longitude`, routing travel workouts, Open-Meteo forecasts, and Gemini OSM route generation to the travel coordinates.
+  - `2. Keep Running · Max km Cap`: Enforces optional daily and/or weekly distance caps (`0.5 km` increments) with optional custom start pin (or blank for staycation).
+  - `3. No Running (Full Pause)`: Converts dates in `[startDate, endDate]` to `Vacation Rest`, calculates live paused run/km counts, shifts Dashboard `DAILY BRIEFING` to `Recovery Focus`, and injects a post-trip `Ease-in` cue on return.
+
+### 2. Preferred Weight Sync to Strava Athlete Profile (`PR #92`)
+
+- **Bidirectional Source-of-Truth Write-Back:** Extended the three-way `Weight Tracking Source` (`Google Health`, `COROS`, `Strava`) on `/integrations` so selecting `Google Health` or `COROS` pushes the latest resolved body weight back to the Strava athlete profile (`PUT /athlete`).
+- **Scope-Aware Mismatch Guard:** Detects weight drift between the active source and Strava (e.g., `68.5 kg` vs `71.2 kg` from COROS) and surfaces an explicit `Reconnect Strava (Grant Profile Write)` CTA when the existing OAuth token lacks Strava `profile:write` scope.
+
+### 3. Direct VibeRun Analysis Deep-Link on Strava Descriptions (`PR #91`)
+
+- **Automatic Footer Deep-Link:** Updated `Edit & Push to Strava` (both Gemini-drafted and manual pushes) to append a direct link to the run's canonical VibeRun detail route (`https://viberun-app.vercel.app/runs/<id>`), paired with an inline helper hint under `STRAVA DESCRIPTION` so the athlete knows the footer link is guaranteed on push.
+
+### Day 8 Architecture Snapshot (PRs #91, #92, #94)
+
+```text file="day-8-architecture.txt"
+Travel & Plan Resilience (`PR #94`)
+  ├── Vacation Mode Config (`/integrations` card + `/plan` quick modal)
+  ├── Non-destructive overlay → Full Pause (Recovery Focus + Ease-in), Max km Cap (0.5 km steps), or Custom Start (Global Geocoding)
+  └── Downstream propagation → Training Plan, Daily Briefing, Open-Meteo Weather & Gemini OSM Routes
+
+Strava Loop Closure (`PR #91`, `#92`)
+  ├── `PR #92` → Weight Tracking Source (Google Health / COROS) → Strava profile weight write-back + `profile:write` scope prompt
+  └── `PR #91` → `Edit & Push to Strava` appends canonical `https://viberun-app.vercel.app/runs/<id>` footer deep-link
+```
+
+### Day 8 Takeaways
+
+1. **Dogfooding on vacation exposes real edge cases immediately:** A marathon plan built around Singapore park connectors breaks the day you board a flight; modeling **Vacation Mode** as a non-destructive overlay (`PR #94`) keeps travel flexible without corrupting a 15-week block.
+2. **Close the loop back to Strava:** Syncing smart-scale/COROS weight back to Strava (`PR #92`) and appending deep-links to Strava descriptions (`PR #91`) turn Strava and VibeRun into a tight two-way workflow instead of a one-way import.
+
+</CollapsibleSection>
