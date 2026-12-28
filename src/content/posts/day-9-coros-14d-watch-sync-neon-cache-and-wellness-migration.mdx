@@ -1,0 +1,142 @@
+---
+title: "Day 9: Rolling 14-Day COROS Watch Sync, Daily 05:00 SGT Push, Neon Cache & Wellness Sync"
+description: "Day 9 on VibeRun (PRs #95–#99): Rolling 14-day COROS watch calendar sync + daily 05:00 SGT schedule, Home Base weather fix, gzip + Runtime Cache, and Dec 2026 wellness sync."
+pubDatetime: 2026-12-29T07:00:00+08:00
+timezone: "Asia/Singapore"
+featured: true
+draft: false
+tags:
+  - vibecoding
+  - coros
+  - vercel
+  - ai
+---
+
+import CollapsibleSection from "@/components/CollapsibleSection.astro";
+
+Back from vacation, Day 9 puts **VibeRun** on autopilot—keeping a rolling **14-day training plan** synced straight to your **COROS** watch every morning at 5:00 AM, anchoring post-trip weather back to your **Home Base**, and migrating **COROS** fitness and sleep syncing to the latest tools. Behind the scenes, new compression and smart caching cut database bandwidth sharply so the whole web app stays fast and lean.
+
+> **Jump to:** [Part 1: What's New (For Everyone)](#part-1-whats-new-for-everyone) · [Part 2: Under the Hood (For Engineers)](#part-2-under-the-hood-for-engineers)
+
+<CollapsibleSection
+  panelId="part-1-panel"
+  badge="For Everyone"
+  subtitle="Walkthrough video, screenshots & what's new — no tech jargon"
+>
+  <Fragment slot="heading">
+
+## Part 1: What's New (For Everyone)
+
+  </Fragment>
+
+Watch a narrated walkthrough (with subtitles) of everything shipped on Day 9:
+
+<figure class="my-6">
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster="/media/day-9-coros-14d-watch-sync-neon-cache-and-wellness-migration/demo-poster.webp"
+    class="border-border w-full rounded-xl border shadow-sm"
+  >
+    <source
+      src="/media/day-9-coros-14d-watch-sync-neon-cache-and-wellness-migration/day-9-walkthrough-demo.mp4"
+      type="video/mp4"
+    />
+    <track
+      kind="subtitles"
+      src="/media/day-9-coros-14d-watch-sync-neon-cache-and-wellness-migration/day-9-walkthrough-demo.vtt"
+      srclang="en"
+      label="English"
+    />
+    Your browser does not support embedded MP4 videos. You can{" "}
+    <a href="/media/day-9-coros-14d-watch-sync-neon-cache-and-wellness-migration/day-9-walkthrough-demo.mp4">
+      download the Day 9 walkthrough video here
+    </a>
+    .
+  </video>
+  <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+    Narrated live walkthrough with subtitles — rolling 14-day COROS watch plan
+    sync with automatic 5:00 AM updates, Home Base weather anchoring after
+    travel, refreshed COROS EvoLab and Sleep &amp; Recovery syncing, and
+    faster, leaner app performance (recorded on privacy-safe sample data).
+  </figcaption>
+</figure>
+
+### Rolling 14-Day COROS Watch Plan — Updated Automatically Every Morning
+
+Instead of manually copying upcoming workouts onto your watch week after week, **Training Plans** now includes a dedicated **COROS Watch Plan · Next 14 Days** sync that pushes and updates your next two weeks directly on your **COROS** calendar—including any **Vacation Mode** adjustments and football matchday swaps. Even better, your 14-day window now refreshes automatically whenever you sync and every morning at **5:00 AM Singapore time**, so your wrist always shows today's exact session before you lace up.
+
+![Training Plans page featuring the new COROS Watch Plan Next 14 Days card alongside the Active block switcher, Vacation button, and Daily Briefing](/media/day-9-coros-14d-watch-sync-neon-cache-and-wellness-migration/plan-coros-14d-watch-sync.webp)
+
+### Home Base Weather Anchor After Returning From Travel
+
+Coming home from vacation revealed a sneaky edge case: once **Vacation Mode** was switched off, next-run weather was still checking the location of the last run logged abroad. Now, whenever you are not on vacation, **VibeRun** anchors your morning and evening forecast straight to your configured **Home Base** so you immediately get local conditions the moment you return.
+
+![Integrations and Sync view showing the configured Home Base start location right above Vacation Mode set to Off](/media/day-9-coros-14d-watch-sync-neon-cache-and-wellness-migration/integrations-home-base-weather.webp)
+
+### Seamless COROS EvoLab, Sleep & Recovery Sync — Plus Faster Performance
+
+Behind the scenes, **VibeRun** upgraded its **COROS** wellness integration to match COROS's newest December 2026 health tools—keeping your **VO₂max progression**, **EvoLab Base Fitness**, **Lactate Threshold Pace**, **Recovery Status**, **sleep stages**, **overnight HRV**, and **resting heart rate** flowing smoothly into **Fitness & Progression** and your AI coaches. At the same time, smarter caching and data compression cut backend traffic dramatically so pages feel snappier while staying lightweight.
+
+![Fitness and Progression EvoLab Fitness view showing VO2max Progression, Base Fitness, and Lactate Threshold Pace trend charts](/media/day-9-coros-14d-watch-sync-neon-cache-and-wellness-migration/fitness-evolab-progression.webp)
+
+![Fitness and Progression Sleep and Recovery view showing 86 percent Recovery Status, 7h 52m sleep breakdown, 68 ms overnight HRV, 49 bpm resting heart rate, and 7-day trend cards](/media/day-9-coros-14d-watch-sync-neon-cache-and-wellness-migration/fitness-sleep-and-recovery.webp)
+
+</CollapsibleSection>
+
+<CollapsibleSection
+  panelId="part-2-panel"
+  badge="For Engineers"
+  subtitle="PRs #95–#99: Rolling 14d COROS calendar push, Vercel Schedule (05:00 SGT), Neon gzip + Runtime Cache & Dec 2026 COROS MCP tools"
+>
+  <Fragment slot="heading">
+
+## Part 2: Under the Hood (For Engineers)
+
+  </Fragment>
+
+Day 9 shipped **5 merged PRs** on `vibe-site` (`PR #95`–`PR #99`), automating the COROS watch training calendar end-to-end, eliminating a post-vacation weather location bug, cutting Neon Postgres egress with gzip + Vercel Runtime Cache, and migrating COROS wellness sync to the consolidated December 2026 MCP tools.
+
+### 1. Rolling 14-Day COROS Calendar Push & Daily 05:00 SGT Schedule (`PR #95`, `#97`, `#98`)
+
+- **Rolling 14-Day Watch Calendar Push (`PR #95`):** Added a `COROS Watch Plan · Next 14 Days` card on `/plan` and the backend push/update pipeline so the active training block's next 14 days—already merged with **Vacation Mode** overlays (`PR #94`) and football matchday swaps—stay mirrored onto the athlete's COROS watch calendar idempotently.
+- **Auto-Push on Sync (`PR #97`):** Hooked the 14-day COROS plan push directly into sync flows so plan edits and routine syncs keep the watch calendar fresh without manual triggers.
+- **Daily Vercel Schedule at 05:00 SGT (`PR #98`):** Configured a daily `05:00 SGT` (`21:00 UTC`) **Vercel Schedule** job to advance and refresh the 14-day rolling window automatically before early-morning runs.
+
+### 2. Home Base Weather Anchor When Not on Vacation (`PR #96`)
+
+- **Deterministic Weather Coordinates:** Replaced the fallback that resolved next-run Open-Meteo coordinates from the latest Strava activity's GPS start point when Vacation Mode is off. Returning home from a trip abroad previously kept forecasts pinned to the vacation city until a local run was logged; weather now uses the configured **Home Base** coordinates by default and switches to travel coordinates only while Vacation Mode is active.
+
+### 3. Cutting Neon Postgres Egress with Gzip + Vercel Runtime Cache (`PR #97`)
+
+- **Payload Compression & Edge/Runtime Caching:** Introduced gzip compression for large persisted payloads and layered **Vercel Runtime Cache** in front of hot read paths so repeated dashboard, plan, and run queries avoid hammering Neon Postgres—significantly reducing monthly database egress while improving TTFB.
+
+### 4. Dec 2026 COROS MCP Wellness Tool Migration (`PR #99`)
+
+- **Consolidated Wellness Queries:** Migrated COROS wellness synchronization to the December 2026 consolidated `queryEvoLab` and `queryDailyHealthData` MCP tools so EvoLab metrics (`VO₂max`, `Base Fitness`, `Lactate Threshold Pace`, race predictions) and daily readiness metrics (`Recovery %`, sleep stages/score, overnight `HRV`, `RHR`) stay intact across `/`, `/fitness`, and Gemini coaching prompts without relying on deprecated endpoints.
+
+> [!tip] Dogfooding a full travel-and-return cycle catches stateful assumptions fast
+> Shipping **Vacation Mode** on Day 8 (`PR #94`) solved leaving home; flying back on Day 9 immediately revealed two hidden assumptions—weather still anchored to the last Strava GPS run (`PR #96`) and a watch calendar that needed a rolling daily push (`PR #95`, `#98`) so post-trip transitions happen automatically.
+
+### Day 9 Architecture Snapshot (PRs #95–#99)
+
+```text file="day-9-architecture.txt"
+Automated COROS Watch Loop (`PR #95`, `#97`, `#98`)
+  ├── Active Plan + Vacation Mode Overlay + Matchday Swaps → Rolling 14-Day Window
+  ├── Triggers: Manual push on `/plan` (`PR #95`) + Auto-push on sync (`PR #97`) + Daily 05:00 SGT Vercel Schedule (`PR #98`)
+  └── Target: COROS Watch Training Calendar (idempotent push & update)
+
+Data Layer & External Integrations (`PR #96`, `#97`, `#99`)
+  ├── Weather (`PR #96`)  → Vacation Mode active ? travel coords : configured Home Base (never stale last-run GPS)
+  ├── Storage (`PR #97`)  → Gzip-compressed payloads + Vercel Runtime Cache → drastically lower Neon Postgres egress
+  └── Wellness (`PR #99`) → Migrated to Dec 2026 COROS MCP `queryEvoLab` & `queryDailyHealthData` tools
+```
+
+### Day 9 Takeaways
+
+1. **Automate the rolling window, not the whole season:** Pushing a rolling 14-day slice to COROS every morning at `05:00 SGT` (`PR #95`, `#98`) keeps watch calendars clean while letting Vacation Mode and matchday swaps adapt dynamically upstream.
+2. **Cache + compress early on serverless Postgres:** Pairing gzip storage with Vercel Runtime Cache (`PR #97`) protects free-tier Neon egress budgets before traffic or dataset size becomes a bottleneck.
+3. **Keep MCP integrations aligned with upstream schema consolidations:** Migrating promptly to `queryEvoLab` and `queryDailyHealthData` (`PR #99`) keeps wellness telemetry uninterrupted across Dashboard, Fitness, and AI Coach.
+
+</CollapsibleSection>

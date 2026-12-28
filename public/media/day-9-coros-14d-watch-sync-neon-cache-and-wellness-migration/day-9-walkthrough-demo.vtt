@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.773
+Welcome to Day 9 of VibeRun.
+
+00:00:01.972 --> 00:00:04.668
+Back from vacation, five new updates keep your rolling
+
+00:00:04.708 --> 00:00:07.121
+fourteen-day training plan synced automatically to your
+
+00:00:07.161 --> 00:00:08.657
+COROS watch every morning,
+
+00:00:08.835 --> 00:00:10.579
+anchor weather back to your Home Base,
+
+00:00:10.699 --> 00:00:13.819
+slash database bandwidth, and upgrade COROS wellness
+
+00:00:13.859 --> 00:00:16.593
+sync to the latest December 2026 tools.
+
+00:00:17.450 --> 00:00:18.896
+At the top of Training Plans,
+
+00:00:18.936 --> 00:00:21.644
+the new COROS Watch Plan card keeps your next fourteen
+
+00:00:21.684 --> 00:00:24.320
+days— including Vacation Mode edits and football
+
+00:00:24.360 --> 00:00:27.272
+matchday moves— synced straight to your watch calendar,
+
+00:00:27.521 --> 00:00:30.252
+auto-pushed on sync and refreshed every morning at five
+
+00:00:30.292 --> 00:00:31.588
+AM Singapore time.
+
+00:00:32.450 --> 00:00:34.984
+Coming home from vacation surfaced a subtle bug:
+
+00:00:35.245 --> 00:00:38.062
+weather was still reading GPS from the last run abroad.
+
+00:00:38.261 --> 00:00:40.689
+Now, whenever Vacation Mode is turned off,
+
+00:00:40.843 --> 00:00:43.398
+VibeRun anchors forecasts directly to your configured
+
+00:00:43.438 --> 00:00:44.285
+Home Base.
+
+00:00:45.140 --> 00:00:46.530
+In Fitness and Progression,
+
+00:00:46.602 --> 00:00:48.968
+COROS wellness sync now uses the consolidated
+
+00:00:49.008 --> 00:00:52.957
+December 2026 tools— keeping VO2 max progression,
+
+00:00:53.206 --> 00:00:56.138
+EvoLab base fitness, and lactate threshold pace flowing
+
+00:00:56.178 --> 00:00:56.801
+smoothly.
+
+00:00:57.670 --> 00:01:00.121
+Daily health metrics— recovery readiness,
+
+00:01:00.170 --> 00:01:01.666
+last night's sleep stages,
+
+00:01:01.845 --> 00:01:04.249
+overnight HRV, and resting heart rate—
+
+00:01:04.439 --> 00:01:07.170
+stay cleanly synced alongside your seven-day trend for
+
+00:01:07.210 --> 00:01:09.272
+both your dashboard and AI coaches.
+
+00:01:10.120 --> 00:01:13.146
+Under the hood, gzip compression and Vercel Runtime
+
+00:01:13.186 --> 00:01:16.121
+Cache dramatically cut Neon database egress,
+
+00:01:16.299 --> 00:01:18.983
+while the daily five AM schedule keeps your COROS watch
+
+00:01:19.023 --> 00:01:20.272
+effortlessly up to date.
+
+00:01:20.471 --> 00:01:21.684
+That wraps up Day 9!
